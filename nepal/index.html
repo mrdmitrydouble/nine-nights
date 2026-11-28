@@ -266,7 +266,7 @@ section[id],header[id]{scroll-margin-top:calc(104px + env(safe-area-inset-top,0p
   <p class="eyebrow">Поддержать</p>
   <h2>Поддержать проект</h2>
   <p class="lead">Всё на сайте бесплатно. Если исследование помогло вам собраться в горы или просто понравилось, его можно поддержать: отсканируйте QR или скопируйте реквизиты.</p>
-  <div class="pays"><article class="pay" data-k="sbp"><h3>СБП / Т-Банк</h3><p class="who">из России, по QR или ссылке</p><div class="qr" aria-hidden="true"></div><p class="val"><code></code></p><div class="pay-btns"><button type="button" class="btn-s copy">Скопировать</button><a class="btn-s open" target="_blank" rel="noopener" hidden>Открыть</a></div><p class="soon">Реквизиты скоро появятся</p></article><article class="pay" data-k="usdt"><h3>Крипта USDT</h3><p class="who">из любой страны · только сеть TRC20</p><div class="qr" aria-hidden="true"></div><p class="val"><code></code></p><div class="pay-btns"><button type="button" class="btn-s copy">Скопировать</button><a class="btn-s open" target="_blank" rel="noopener" hidden>Открыть</a></div><p class="soon">Реквизиты скоро появятся</p></article><article class="pay" data-k="kaspi"><h3>Kaspi</h3><p class="who">из Казахстана</p><div class="qr" aria-hidden="true"></div><p class="val"><code></code></p><div class="pay-btns"><button type="button" class="btn-s copy">Скопировать</button><a class="btn-s open" target="_blank" rel="noopener" hidden>Открыть</a></div><p class="soon">Реквизиты скоро появятся</p></article><article class="pay" data-k="paypal"><h3>PayPal</h3><p class="who">из любой страны</p><div class="qr" aria-hidden="true"></div><p class="val"><code></code></p><div class="pay-btns"><button type="button" class="btn-s copy">Скопировать</button><a class="btn-s open" target="_blank" rel="noopener" hidden>Открыть</a></div><p class="soon">Реквизиты скоро появятся</p></article><article class="pay" data-k="boosty"><h3>Boosty</h3><p class="who">подписка или разовая поддержка</p><div class="qr" aria-hidden="true"></div><p class="val"><code></code></p><div class="pay-btns"><button type="button" class="btn-s copy">Скопировать</button><a class="btn-s open" target="_blank" rel="noopener" hidden>Открыть</a></div><p class="soon">Реквизиты скоро появятся</p></article></div>
+  <div class="pays"><article class="pay" data-k="usdt"><h3>Крипта USDT</h3><p class="who">из любой страны · только сеть TRC20</p><div class="qr" aria-hidden="true"></div><p class="val"><code></code></p><div class="pay-btns"><button type="button" class="btn-s copy">Скопировать</button><a class="btn-s open" target="_blank" rel="noopener" hidden>Открыть</a></div><p class="soon">Реквизиты скоро появятся</p></article><article class="pay" data-k="card"><h3>Карта Visa — перевод из-за рубежа</h3><p class="who">Revolut, Wise, Paysend и другие</p><p class="val"><code></code></p><div class="pay-btns"><button type="button" class="btn-s copy">Скопировать</button><a class="btn-s open" target="_blank" rel="noopener" hidden>Открыть</a><button type="button" class="btn-s copy-name" data-v="ALINA SHIKUT">Скопировать получателя</button></div><p class="soon">Реквизиты скоро появятся</p></article><article class="pay" data-k="paypal"><h3>PayPal</h3><p class="who">из любой страны</p><div class="qr" aria-hidden="true"></div><p class="val"><code></code></p><div class="pay-btns"><button type="button" class="btn-s copy">Скопировать</button><a class="btn-s open" target="_blank" rel="noopener" hidden>Открыть</a></div><p class="soon">Реквизиты скоро появятся</p></article><article class="pay" data-k="boosty"><h3>Boosty</h3><p class="who">подписка или разовая поддержка</p><div class="qr" aria-hidden="true"></div><p class="val"><code></code></p><div class="pay-btns"><button type="button" class="btn-s copy">Скопировать</button><a class="btn-s open" target="_blank" rel="noopener" hidden>Открыть</a></div><p class="soon">Реквизиты скоро появятся</p></article></div>
   <p class="trc">Перевод USDT — только в сети <b>TRC20 (Tron)</b>. В другой сети деньги могут не дойти.</p>
 </div></section>
 
@@ -285,15 +285,17 @@ section[id],header[id]{scroll-margin-top:calc(104px + env(safe-area-inset-top,0p
   <p>Исследуем × Непал · Алина Шикуть и Дима</p>
 </div></footer>
 
+<script src="js/qrcode.min.js"></script>
 <script>
 /* ===== Реквизиты: заполнить, когда Алина пришлёт. Пустое значение = «скоро появятся» ===== */
 const PAY = {
-  sbp:    { url: "" },
-  usdt:   { address: "" },
-  kaspi:  { phone: "", note: "" },
-  paypal: { url: "" },
-  boosty: { url: "" }
-};  // реквизиты скрыты до сверки Алиной (настройки: реквизиты_публично)
+  sbp:    { url: "" },   // скрыто: реквизиты_публично.sbp = false
+  usdt:   { address: "TDieH5q1kKngtvKRBgfthzjVnMcGMLKZkM" },  // адрес USDT, сеть TRC20
+  kaspi:  { phone: "", note: "" },   // скрыто: реквизиты_публично.kaspi = false
+  card:   { phone: "4899 9333 8783 9739", note: "Получатель: ALINA SHIKUT" },   // карта Visa для переводов из-за рубежа (настройки: реквизиты.card)
+  paypal: { url: "" },      // ссылка paypal.me
+  boosty: { url: "" }       // ссылка на Boosty
+};
 const STATUS = { date: "28 ноября", place: "Бадал-Данда, 3 250 м", note: "день 7" };     // «Где мы сейчас»
 const CONTACT = { telegram: "@ashikut", whatsapp: "" };      // для записи на март
 
@@ -325,6 +327,11 @@ const CONTACT = { telegram: "@ashikut", whatsapp: "" };      // для запи�
   var links=[].slice.call(document.querySelectorAll('nav.top a.l')), secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
   function spy(){ var y=window.scrollY+120, cur=-1; secs.forEach(function(sct,i){ if(sct&&sct.offsetTop<=y) cur=i; }); links.forEach(function(a,i){ var on=i===cur; if(on!==a.classList.contains('on')){ a.classList.toggle('on',on); if(on){ var c=a.parentNode; if(c.scrollWidth>c.clientWidth) c.scrollLeft=Math.max(0,a.offsetLeft-c.offsetLeft-12); } } }); }
   window.addEventListener('scroll',spy,{passive:true}); spy();
+})();
+</script>
+<script>
+(function(){ var b=document.querySelector('.pay[data-k="card"] .copy-name'); if(!b) return; var t=b.textContent;
+  b.addEventListener('click',function(){ try{ navigator.clipboard.writeText(b.getAttribute('data-v')).then(function(){ b.textContent='Скопировано ✓'; setTimeout(function(){ b.textContent=t; },2000); }); }catch(e){} });
 })();
 </script>
 </body>
