@@ -304,7 +304,6 @@ section.block{padding-block:56px 8px}
     <div>
       <div class="counters">
         <div><div class="num" id="d-start">—</div><div class="lbl">дней до старта (≈15 ноября [?])</div></div>
-        <div><div class="num" id="d-visa">—</div><div class="lbl">дней до визового дедлайна (8 декабря)</div></div>
         <div><div class="num" id="found-n">0</div><div class="lbl">находок отмечено из <span id="total-n">0</span></div></div>
         <div><div class="num" id="kit-n">0</div><div class="lbl">пунктов рюкзака готово из <span id="kit-total">0</span></div></div>
       </div>
@@ -372,7 +371,22 @@ section.block{padding-block:56px 8px}
 
 <div class="rule"></div>
 
-<!-- ================= BESTIARY ================= -->
+<script>/*назад из бестиария*/document.addEventListener("DOMContentLoaded", function(){
+  var pol=document.getElementById("polaroids"), best=document.getElementById("bestiary"); if(!pol||!best) return;
+  var link=document.createElement("a"); link.href="#creatures"; link.className="gf-back"; link.textContent="← назад к журналу"; link.hidden=true;
+  link.style.cssText="display:inline-block;margin:0 0 12px;font-family:var(--mono);font-size:13px;color:var(--ember);text-decoration:underline;text-underline-offset:3px";
+  var head=best.querySelector(".sec-head"); best.insertBefore(link, head? head.nextSibling : best.firstChild);
+  var from=null, busy=false;
+  function show(on){ link.hidden=!on; link.style.display=on?"inline-block":"none"; }
+  function opened(origin){ if(busy) return; from=origin; history.pushState({gfFind:1}, "", location.pathname+location.search+"#bestiary"); show(true); }
+  pol.addEventListener("click", function(e){ var b=e.target.closest(".polaroid"); if(!b||busy) return;
+    setTimeout(function(){ if(pol.querySelector('.polaroid[aria-pressed="true"]')){ if(!from) opened("creatures"); } else if(from){ from=null; show(false); } },0); });
+  document.addEventListener("click", function(e){ if(e.target.closest && e.target.closest(".trs button") && !from) opened("stopcard"); });
+  window.addEventListener("popstate", function(){ if(!from) return; var f=from; from=null; busy=true;
+    var all=document.querySelector("#cat-filters .chip"); if(all) all.click(); busy=false; show(false);
+    var el=document.getElementById(f); if(el) el.scrollIntoView({block:"start"}); });
+  link.addEventListener("click", function(e){ e.preventDefault(); if(from) history.back(); });
+});</script>\n\1
 <section class="block" id="bestiary">
   <div class="sec-head"><span class="glyph" data-g="book"></span><h2>Бестиарий находок</h2><span class="hand">статусы — для конца ноября</span></div>
   <div class="filters" id="cat-filters" role="group" aria-label="Категории"></div>
@@ -407,77 +421,23 @@ section.block{padding-block:56px 8px}
 
 <div class="rule"></div>
 
-<!-- ================= DAY ================= -->
-<section class="block" id="day">
-  <div class="sec-head"><span class="glyph" data-g="sun"></span><h2>Архитектура дня</h2><span class="hand">ретрит в движении, а не марш-бросок</span></div>
-  <div class="day">
-    <div><span class="glyph" data-g="sun"></span><div class="t">УТРО · ~1,5 Ч</div><h3>Настройка</h3><p>Потянуться, медитация, 40 минут дневника и зарисовок на бумаге локта. Завтрак, кофе через V60, термос чая с собой.</p></div>
-    <div><span class="glyph" data-g="trail"></span><div class="t">ПУТЬ · ~3 Ч</div><h3>Тихий ход</h3><p>Мало разговоров, внимание к дыханию. Собираем травы вместо камней. Идея: молчание до большого привала — «випассана в движении».</p></div>
-    <div><span class="glyph" data-g="spiral"></span><div class="t">ПРИВАЛ · 2–3 Ч</div><h3>Пикник в лучшем месте</h3><p>Метафорические карты «Мамы Тантры», варган, ленд-арт из камней, который остаётся горам. V60 на ледниковой воде.</p></div>
-    <div><span class="glyph" data-g="moon"></span><div class="t">ВЕЧЕР</div><h3>Интеграция</h3><p>Раскатка мышц, травяной чай без кофеина, шеринг и фото в лодже, можжевельник на камне. Ранний отбой.</p></div>
-  </div>
-  <p class="arc">Дуга всей экспедиции: отрыв от привычного → испытание тропой → катарсис (баня, церемония) → интеграция (созидание и оставленный артефакт).</p>
-</section>
-
-<div class="rule"></div>
-
 <!-- ================= SQUAD ================= -->
 <section class="block" id="squad">
   <div class="sec-head"><span class="glyph" data-g="fire"></span><h2>Отряд и рюкзак</h2><span class="hand">лагерь для взрослых · галочки сохраняются</span></div>
   <div class="squad">
-    <div class="polaroid"><div class="shot"><svg viewBox="0 0 100 80" class="ln" data-c="dancer"></svg></div><div class="cap">Алина<small>ДИЗАЙНЕР ОПЫТА</small></div><p>Маршрут, ритуалы, смыслы, визуал, набор группы. Получает маржу после всех расходов.</p></div>
-    <div class="polaroid"><div class="shot"><svg viewBox="0 0 100 80" class="ln" data-c="climber"></svg></div><div class="cap">Русский гид<small>БЕЗОПАСНОСТЬ · ИМЯ [?]</small></div><p>Погода, темп, акклиматизация, кошки. Фикс за трек + расходы; +10–15% за приведённых клиентов.</p></div>
-    <div class="polaroid"><div class="shot"><svg viewBox="0 0 100 80" class="ln" data-c="bridge"></svg></div><div class="cap">Непальский друг<small>КУЛЬТУРНЫЙ МОСТ</small></div><p>Местные связи, баня, заброска эвкалипта в Муктинатх, договорённости с лоджами. Щедрая дневная ставка.</p></div>
-    <div class="polaroid"><div class="shot"><svg viewBox="0 0 100 80" class="ln" data-c="circle"></svg></div><div class="cap">Участники<small>ЦЕНА [?]</small></div><p>Приходят через собеседование «зачем тебе в горы» и получают личное задание на тропе.</p></div>
+    <div class="polaroid"><div class="shot"><svg viewBox="0 0 100 80" class="ln" data-c="dancer"></svg></div><div class="cap">Алина<small>ДИЗАЙНЕР ОПЫТА</small></div><p>Маршрут, находки, смыслы, визуал.</p></div>
   </div>
   <div class="two">
-    <div>
-      <div class="eyebrow" style="margin-bottom:12px">Механики лагеря</div>
-      <div class="mech">
-        <div><b>Собеседование «зачем тебе в горы»</b>Из ответа рождается личное задание на тропе.</div>
-        <div><b>Тайный Санта ретрита</b>Каждый везёт что-то из своей страны: ингредиент для какао-церемонии, Роллтон, щепотку редкого чая. Когда всё сойдётся вместе — «будет отвал».</div>
-        <div><b>Пиала из Тхими</b>Каждый лепит пиалу до старта, пьёт из неё чай на высоте и оставляет горам.</div>
-        <div><b>Шифровки в лоджах</b>Идея: оставлять отряду записки с кодом, которые расшифровываются карточкой-дешифратором.</div>
-      </div>
-    </div>
     <div id="kit"></div>
   </div>
 </section>
 
 <div class="rule"></div>
 
-<!-- ================= MYSTERIES ================= -->
-<section class="block" id="mysteries">
-  <div class="sec-head"><span class="glyph" data-g="eye" style="color:var(--q)"></span><h2>Неразгаданное</h2><span class="hand" style="color:var(--q)">это решает Алина, а не журнал</span></div>
-  <div class="notes">
-    <div class="note"><b>Точная дата старта</b><p>«Середина ноября» — после бизнес-трипа 1–11 ноября. Сколько дней отдыха между трипами?</p></div>
-    <div class="note"><b>Цена участия</b><p>Gemini предлагал 1500 € при себестоимости опыта, близкой к нулю. Не посчитано и не решено.</p></div>
-    <div class="note"><b>Торонг-Ла в конце ноября</b><p>5416 м в холодное окно: возможен снег, короткий день. Нужен запасной день на перевал.</p></div>
-    <div class="note"><b>Баня в Муктинатхе</b><p>«Дровяная баня в Bob Marley Hotel» — версия Gemini. Проверить, есть ли и работает ли в конце ноября.</p></div>
-    <div class="note"><b>Сезон облепихи</b><p>Одно исследование: сентябрь–октябрь. Другое: октябрь–ноябрь, после заморозков. Спросить местных.</p></div>
-    <div class="note"><b>Бабочки-аполлоны</b><p>Ритуал с потом на пальце — для тёплого сезона. В конце ноября на 3300 м они скорее всего уже не летают.</p></div>
-    <div class="note"><b>Гранаты</b><p>«Настоящие гранаты можно найти» — из твоих заметок, но в исследованиях мест нет.</p></div>
-    <div class="note"><b>«Попусику» и «клейки»</b><p>Два слова из разговора с Димой, которые не удалось расшифровать.</p></div>
-  </div>
-</section>
-
 <section class="farewell">
   <div class="card">
     <div class="big">До встречи на тропе</div>
     <div class="sig"><span>— Алина</span><span>— гид</span><span>— непальский друг</span><span>— отряд</span></div>
-  </div>
-  <div>
-    <div class="eyebrow" style="margin-bottom:10px">Откуда всё это · Проект/Исходники/</div>
-    <ul class="sources">
-      <li>Секреты Кольца Аннапурны — звёзды, флора, фауна, геология, крафт</li>
-      <li>Дикоросы Кольца Аннапурны — грибы, травы, ферментация, токсикология</li>
-      <li>Промыслы и ремёсла — мёд, ткачество, благовония, чаши</li>
-      <li>Дизайн трансформационного хайкинга — архитектура дня, 4 точки</li>
-      <li>База жилья и необычные отели</li>
-      <li>Голосовые заметки и разговор с Димой</li>
-      <li>Доски Pinterest «GF» и «Annapurna dream track» — визуальный язык</li>
-    </ul>
-    <p class="hand" style="margin-top:14px">Всё с пометкой [?] — гипотеза, пока не проверено на месте.</p>
   </div>
 </section>
 
@@ -627,7 +587,7 @@ var ITEMS = [
   {id:"leopard",cat:"fauna",name:"Снежный барс и леопард",latin:"Panthera uncia · P. pardus",st:"photo",alt:"скалы круче 30°",where:"Верхний Мананг",stn:["yak","pedi"],use:"Протокол встречи: не поворачиваться спиной и не бежать. Поднять палки, говорить уверенно, отходить боком.",warn:"При атаке закрывать горло предплечьями.",secret:"Барс выбирает скалы, волк — пологие долины"},
   {id:"apollo",cat:"fauna",name:"Бабочка-аполлон",latin:"Parnassius epaphus",st:"q",alt:"3000–4000 м",where:"Ущелье перед Верхним Писангом",stn:["pisang"],use:"Смочить палец потом и положить руку в 10–15 см от бабочек на влажной тропе — сама переползёт пить соль. Не трогать крылья.",secret:"Тень не должна падать на крылья"},
   {id:"milky",cat:"sky",name:"Млечный Путь",latin:"небо класса 1 по шкале Бортля",st:"ok",alt:"4600 м",where:"Ice Lake · 28°40′49″N 84°03′41″E",stn:["icelake"],use:"21:00–01:00: ядро галактики, Угольный Мешок, метеоры. Звёзды отбрасывают тени на снег.",secret:"Свет звёзд здесь отбрасывает тени"},
-  {id:"zodiac",cat:"sky",name:"Зодиакальный свет",latin:"Венера, Орион, Плеяды",st:"ok",alt:"~4000 м",where:"Пещера Миларепы · 28°38′15″N 84°01′30″E",stn:["milarepa"],use:"03:00–05:00, до рассвета. Взять телескоп на телефон, который везёт Дима.",secret:"Встать в три ради света, которого нет в городах"},
+  {id:"zodiac",cat:"sky",name:"Зодиакальный свет",latin:"Венера, Орион, Плеяды",st:"ok",alt:"~4000 м",where:"Пещера Миларепы · 28°38′15″N 84°01′30″E",stn:["milarepa"],use:"03:00–05:00, до рассвета.",secret:"Встать в три ради света, которого нет в городах"},
   {id:"m31",cat:"sky",name:"Галактика Андромеды",latin:"M31",st:"ok",alt:"5416 м",where:"Перевал Торонг-Ла",stn:["thorong","pedi"],use:"Видна невооружённым глазом до 05:30. И пепельный свет Луны.",secret:"Два с половиной миллиона лет свету"},
   {id:"skygaze",cat:"sky",name:"Созерцание неба",latin:"практика дзогчен",st:"ok",alt:"4000+ м",where:"Ice Lake, базовый лагерь Тиличо",stn:["icelake","manang"],use:"Расфокусированный взгляд в безоблачное небо и диафрагмальное дыхание. Высота сама смещает мозг в тета-ритм.",secret:"Гипоксия как бесплатная медитация"}
 ];
@@ -639,10 +599,7 @@ var POLAROIDS = [
   {c:"apollo",name:"Аполлон",sub:"ПЬЁТ СОЛЬ С ЛАДОНИ [?]",item:"apollo"}
 ];
 var KIT = [
-  {g:"Мерч",items:[["m-bottle","Бутылки"],["m-hat","Шапки"],["m-socks","Носки с флисом + подошва у сапожника"],["m-stickers","Наклейки"],["m-ceramic","Керамика"],["m-patch","Нашивки отряда: Приключение · Тайна · Отряд"],["m-codecard","Карточки-дешифраторы для участников"]]},
   {g:"Еда и ритуалы",items:[["f-cocoa","Какао для церемонии"],["f-rollton","Роллтон и доширак"],["f-sweets","Мармеладные мишки и шоколад"],["f-v60","Воронки V60 для кемпинга"],["f-tea","Чай для церемоний"],["f-incense","Благовония"],["f-knife","Нож для яблок"]]},
-  {g:"Приборы и съёмка",items:[["g-telescope","Телескоп на телефон (везёт Дима)"],["g-drone","Дрон или оператор с дроном"],["g-polaroid","Полароид для снимков отряда"],["g-cards","Карты «Мамы Тантры»"],["g-vargan","Варган"],["g-lokta","Бумага локта для дневников"]]},
-  {g:"Логистика",items:[["l-guide","Договориться с гидом"],["l-nepali","Найти непальца в команду"],["l-cache","Заброски вещей по маршруту"],["l-eucalyptus","Заброска эвкалипта в Муктинатх"],["l-permits","Пермиты ACAP и TIMS [?]"]]}
 ];
 
 /* ================= STATE ================= */
@@ -714,7 +671,7 @@ function daysTo(y,m,d){ var now = new Date(); var a = Date.UTC(now.getFullYear()
 function renderCounters(){
   var ds = daysTo(2026,11,15), dv = daysTo(2026,12,8);
   document.getElementById("d-start").textContent = ds>0? ds : "в пути";
-  document.getElementById("d-visa").textContent = dv>0? dv : "0";
+  
   var f = ITEMS.filter(function(i){ return state.finds[i.id] && state.finds[i.id].f; }).length;
   document.getElementById("found-n").textContent = f;
   document.getElementById("total-n").textContent = ITEMS.length;

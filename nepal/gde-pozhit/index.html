@@ -210,6 +210,11 @@ footer{margin-top:36px;padding-block:20px 44px;border-top:1px solid var(--line);
 footer a{color:var(--muted)}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;background:var(--fg);color:var(--bg);font-weight:700;font-size:14px;padding:10px 16px;border-radius:999px;transition:.2s;pointer-events:none;z-index:20}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+.totop{position:fixed;z-index:8;right:max(14px,calc(env(safe-area-inset-right,0px) + 10px));bottom:max(14px,calc(env(safe-area-inset-bottom,0px) + 10px));width:42px;height:42px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--fg);display:grid;place-items:center;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .2s,transform .2s,visibility .2s}
+.totop.on{opacity:1;visibility:visible;transform:none}
+.totop:hover{border-color:var(--accent);color:var(--accent)}
+.totop svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-motion:reduce){.totop{transition:none;transform:none}}
 </style>
 </head>
 <body>
@@ -690,5 +695,7 @@ footer a{color:var(--muted)}
   mb.addEventListener('click',function(){var p=document.getElementById('wa-text');copy(p.textContent,p)});
 })();
 </script>
+<button class="totop" type="button" aria-label="Наверх" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<script>(function(){var b=document.querySelector('.totop');if(!b)return;var on=false;function f(){var s=window.scrollY>Math.max(600,innerHeight*0.9);if(s!==on){on=s;b.classList.toggle('on',s);b.tabIndex=s?0:-1;}}window.addEventListener('scroll',f,{passive:true});f();b.addEventListener('click',function(){var r=matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:0,behavior:r?'instant':'smooth'});});})();</script>
 </body>
 </html>
