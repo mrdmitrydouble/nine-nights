@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://mrdmitrydouble.github.io/nine-nights/tropa/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Дневник с тропы · Исследуем × Непал">
+<meta property="og:title" content="Дневник с тропы · Nepal, I love you">
 <meta property="og:description" content="Дима и Алина в Гималаях: день за днём, фото и что дальше">
 <meta property="og:url" content="https://mrdmitrydouble.github.io/nine-nights/tropa/">
 <meta property="og:image" content="https://mrdmitrydouble.github.io/nine-nights/tropa/og.jpg">
@@ -15,11 +15,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="ru_RU">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Дневник с тропы · Исследуем × Непал">
+<meta name="twitter:title" content="Дневник с тропы · Nepal, I love you">
 <meta name="twitter:description" content="Дима и Алина в Гималаях: день за днём, фото и что дальше">
 <meta name="twitter:image" content="https://mrdmitrydouble.github.io/nine-nights/tropa/og.jpg">
 <link rel="preload" as="image" href="photo/covers/2026-11-28-860.jpg" imagesrcset="photo/covers/2026-11-28-860.jpg 860w, photo/covers/2026-11-28-1290.jpg 1290w" imagesizes="100vw" fetchpriority="high">
-<title>Дневник с тропы · Исследуем × Непал</title>
+<title>Дневник с тропы · Nepal, I love you</title>
 <meta name="description" content="Дима и Алина на треке Марди-Химал: где мы сейчас, что прошли и что откроется дальше.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preload" href="fonts/jost-500.woff2" as="font" type="font/woff2" crossorigin>
@@ -466,11 +466,12 @@ html{scroll-snap-type:y proximity}
 .phw{position:relative;display:flex;flex-direction:column;flex:1 0 auto}
 .phw>.slot{flex:1 0 auto}
 .pa{position:absolute;top:50%;width:44px;height:44px;margin-top:-22px;padding:0;border:0;background:none;display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.pa::before{content:"";position:absolute;width:38px;height:38px;border-radius:50%;background:rgba(13,22,19,.5);box-shadow:0 0 0 1px rgba(255,255,255,.3)}   
+.pa::before{content:"";position:absolute;width:38px;height:38px;border-radius:50%;background:rgba(13,22,19,.66);box-shadow:0 0 0 1px rgba(255,255,255,.3)}   
 .pa svg{position:relative;width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .pa-p{left:2px}.pa-n{right:2px}
 .pa:active::before{background:rgba(13,22,19,.75)}
 .pc{position:absolute;top:8px;right:8px;padding:3px 8px;border-radius:var(--r);background:rgba(13,22,19,.55);box-shadow:0 0 0 1px rgba(255,255,255,.3);color:#fff;font-size:var(--t3);line-height:1.3;font-variant-numeric:tabular-nums;pointer-events:none}
+.past.v13 .pc{background:rgba(13,22,19,.72)}   
 .pdt{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);display:flex;justify-content:center;padding:0 3px;border-radius:var(--r);background:rgba(13,22,19,.72);box-shadow:0 0 0 1px rgba(255,255,255,.3)}   
 .pdt i{width:15px;height:16px;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .pdt i::before{content:"";width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.62)}
@@ -478,20 +479,16 @@ html{scroll-snap-type:y proximity}
 .past.v13 .phcap{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}   
 
 .past.v13 .phw,.past.v13 .phw>.slot{flex:0 0 auto}
-.past.v13 .slot.ph{aspect-ratio:4/5;max-height:56vh;max-height:56svh;isolation:isolate;container-type:inline-size}
+.past.v13 .slot.ph{aspect-ratio:4/5;max-height:56vh;max-height:56svh;background:var(--surface);container-type:inline-size}
 .past.v13 .slot.mp{aspect-ratio:4/5;max-height:56vh;max-height:56svh;flex:0 0 auto}
-.past.v13 .slot.ph::before{content:"";position:absolute;inset:-14%;z-index:-1;background:var(--bgi,none) 50% 50%/cover no-repeat;filter:blur(14px) brightness(.9) saturate(1.3);transform:translateZ(0)}
 .past.v13 .slot.ph img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none;user-select:none}
-.past.v13 .slot.ph img.fy{-webkit-mask-image:linear-gradient(transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(transparent,#000 24px,#000 calc(100% - 24px),transparent)}
-.past.v13 .slot.ph img.fx{-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
 .past.v13 .slot.ph img.pan{left:0;top:0;width:auto;height:100%;max-width:none;object-fit:fill}
 @media (prefers-reduced-motion:no-preference){
   .past.v13 .slot.ph img.pan{animation:pan13 var(--pd,16s) ease-in-out 1s infinite alternate}
   @keyframes pan13{0%,6%{transform:translateX(0)}94%,100%{transform:translateX(calc(100cqw - 100%))}}
 }
-.phw[data-n]>.slot{touch-action:pan-y}
 .pz{position:absolute;right:0;bottom:0;width:44px;height:44px;display:flex;align-items:center;justify-content:center;pointer-events:none}
-.pz::before{content:"";position:absolute;width:30px;height:30px;border-radius:50%;background:rgba(13,22,19,.5);box-shadow:0 0 0 1px rgba(255,255,255,.3)}
+.pz::before{content:"";position:absolute;width:30px;height:30px;border-radius:50%;background:rgba(13,22,19,.66);box-shadow:0 0 0 1px rgba(255,255,255,.3)}
 .pz svg{position:relative;width:14px;height:14px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .lbo.slot:active .pz::before{background:rgba(13,22,19,.75)}
 .cvt{width:64px;height:80px;border-radius:var(--r);overflow:hidden}
@@ -532,7 +529,7 @@ html{scroll-snap-type:y proximity}
 <section class="cover v13 hasph" id="обложка" data-bar data-dark>
 <div class="cover-ph"><img style="object-position:50% 0%" data-keep="0.12,0.78,0.07,0.33" src="photo/covers/2026-11-28-860.jpg" srcset="photo/covers/2026-11-28-860.jpg 860w, photo/covers/2026-11-28-1290.jpg 1290w" sizes="100vw" fetchpriority="high" data-cv="1" width="1080" height="1350" alt="Вершина на закате, внизу пасутся мулы"></div>
 <div class="in low">
- <p class="brand13">Исследуем × Непал</p>
+ <p class="brand13">Nepal, I love you</p>
  <p class="by">Дима и Алина в Гималаях · 28 ноября</p>
  <h1>Непал, Гималаи</h1>
  <p class="meta">день 7 на тропе</p>
@@ -553,7 +550,7 @@ html{scroll-snap-type:y proximity}
 </div></section>
 <section class="scr share13" id="делимся" data-bar>
 <div class="in"><h2>Чем мы делимся</h2>
-<div class="shbs"><a class="shb" href="https://mrdmitrydouble.github.io/nine-nights/nepal/" target="_blank" rel="noopener"><span class="shb-t"><span>Исследуем × Непал</span><span class="sm">наш сайт: маршруты, природа, подготовка, жизнь в Непале</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="shb" href="https://mrdmitrydouble.github.io/nine-nights/" target="_blank" rel="noopener"><span class="shb-t"><span>Маршрут этого похода</span><span class="sm">план, из которого вырос наш трек; по ходу меняем</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="shb" href="https://mrdmitrydouble.github.io/nine-nights/nepal/gde-pozhit/" target="_blank" rel="noopener"><span class="shb-t"><span>Где пожить в горах</span><span class="sm">29 тихих мест Непала на месяц-три</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="shb" href="https://mrdmitrydouble.github.io/nine-nights/nepal/#march" target="_blank" rel="noopener"><span class="shb-t"><span>Весной идём снова</span><span class="sm">март 2027, Кольцо Аннапурны, зовём с собой</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
+<div class="shbs"><a class="shb" href="https://mrdmitrydouble.github.io/nine-nights/nepal/" target="_blank" rel="noopener"><span class="shb-t"><span>Nepal, I love you</span><span class="sm">наш сайт: маршруты, природа, подготовка, жизнь в Непале</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="shb" href="https://mrdmitrydouble.github.io/nine-nights/" target="_blank" rel="noopener"><span class="shb-t"><span>Маршрут этого похода</span><span class="sm">план, из которого вырос наш трек; по ходу меняем</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="shb" href="https://mrdmitrydouble.github.io/nine-nights/nepal/gde-pozhit/" target="_blank" rel="noopener"><span class="shb-t"><span>Где пожить в горах</span><span class="sm">29 тихих мест Непала на месяц-три</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="shb" href="https://mrdmitrydouble.github.io/nine-nights/nepal/#march" target="_blank" rel="noopener"><span class="shb-t"><span>Весной идём снова</span><span class="sm">март 2027, Кольцо Аннапурны, зовём с собой</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
 <p class="sm soon13">Скоро: цены с тропы, сказка про яка Чаури, открытые данные для ИИ.</p>
 </div></section>
 <section class="scr money13" id="сбор" data-bar>
@@ -574,7 +571,7 @@ html{scroll-snap-type:y proximity}
 <button class="act sbtn" id="share" type="button" data-ok="Ссылка скопирована"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></svg><span>Скопировать ссылку</span></button>
 <p class="sok" id="share-ok" aria-live="polite"></p><input class="vh" id="share-url" type="text" readonly tabindex="-1" aria-hidden="true" value=""></div>
 <div class="covs"><p class="sm">Обложки</p><ul class="covrow"><li><button class="lbo cvt" type="button" data-g="covers" data-full="photo/covers/2026-11-28.jpg" data-cap="Вершина на закате" aria-label="Открыть фото: Вершина на закате"><img class="lz" data-src="photo/mini/covers/2026-11-28.jpg" loading="lazy" decoding="async" width="1080" height="1350" alt="Вершина на закате"></button><span class="sm">28 ноября</span></li><li><button class="lbo cvt" type="button" data-g="covers" data-full="photo/covers/2026-11-26.jpg" data-cap="По дороге к Бадал-Данде" aria-label="Открыть фото: По дороге к Бадал-Данде"><img class="lz" data-src="photo/mini/covers/2026-11-26.jpg" loading="lazy" decoding="async" width="1080" height="1350" alt="По дороге к Бадал-Данде, кадр 2"></button><span class="sm">26 ноября</span></li></ul></div>
-<p class="foot"><span class="brandf">Исследуем × Непал</span> · Дима и Алина · 28 ноября</p>
+<p class="foot"><span class="brandf">Nepal, I love you</span> · Дима и Алина · 28 ноября</p>
 
 <p class="sm cr13">Кадры в «Что дальше»: Викисклад <a class="ext" href="https://commons.wikimedia.org/wiki/File:Forest_Camp_.._The_way_to_Maardi_Himal.jpg" target="_blank" rel="noopener" title="Binayaksha Sharma, CC BY-SA 4.0" aria-label="Binayaksha Sharma">1</a> <a class="ext" href="https://commons.wikimedia.org/wiki/File:Landruk-20-Terrassen-2013-gje.jpg" target="_blank" rel="noopener" title="Gerd Eichmann, CC BY-SA 4.0" aria-label="Gerd Eichmann">2</a> <a class="ext" href="https://commons.wikimedia.org/wiki/File:Jhinudanda-10-Schneeruecken-2013-gje.jpg" target="_blank" rel="noopener" title="Gerd Eichmann, CC BY-SA 4.0" aria-label="Gerd Eichmann">3</a></p>
 </div></section>
@@ -610,14 +607,20 @@ html{scroll-snap-type:y proximity}
   /* карусель: счётчик «1 / 6» */
   var car=document.getElementById('car');
   var cur=0;
-  /* v17: текущая карточка — по положению на экране (getBoundingClientRect), а не по offsetLeft: не зависит от обёртки страницы */
-  if(car){car.addEventListener('scroll',function(){
-    var c=car.children,best=0,bd=1e9,cl=car.getBoundingClientRect().left+(parseFloat(getComputedStyle(car).paddingLeft)||16);
-    for(var i=0;i<c.length;i++){var d=Math.abs(c[i].getBoundingClientRect().left-cl);if(d<bd){bd=d;best=i}}
-    var cc=document.getElementById('ccount');if(cc)cc.textContent=(best+1)+' / '+c.length;
-    for(var j=0;j<c.length;j++)c[j].classList.toggle('cur',j===best);
-    cur=best;
-  },{passive:true})}
+  /* v17: текущая карточка — по положению на экране (getBoundingClientRect), а не по offsetLeft: не зависит от обёртки страницы.
+     v24: карусель — чистый CSS scroll-snap; скрипт только читает положение (раз в кадр анимации) и меняет счётчик и класс, лишь когда карточка сменилась */
+  if(car){var rq=0,cc=document.getElementById('ccount');
+    function upd(){rq=0;var c=car.children,best=0,bd=1e9,cl=car.getBoundingClientRect().left+(parseFloat(getComputedStyle(car).paddingLeft)||16);
+      for(var i=0;i<c.length;i++){var d=Math.abs(c[i].getBoundingClientRect().left-cl);if(d<bd){bd=d;best=i}}
+      if(best===cur&&c[best].classList.contains('cur'))return;
+      if(cc)cc.textContent=(best+1)+' / '+c.length;
+      for(var j=0;j<c.length;j++)c[j].classList.toggle('cur',j===best);
+      cur=best}
+    car.addEventListener('scroll',function(){if(!rq)rq=requestAnimationFrame(upd)},{passive:true})}
+  /* v24: нажатие по фото открывает просмотр, только если это нажатие, а не протяжка: палец сдвинулся меньше 10 px и карусель не прокрутилась (слушатели только читают) */
+  var tp={x:0,y:0,sl:0};
+  document.addEventListener('pointerdown',function(e){tp={x:e.clientX,y:e.clientY,sl:car?car.scrollLeft:0}},{passive:true,capture:true});
+  function wasDrag(e){return (e.clientX||e.clientY)&&(Math.abs(e.clientX-tp.x)>10||Math.abs(e.clientY-tp.y)>10)||(car&&Math.abs(car.scrollLeft-tp.sl)>2)}
   /* просмотрщик фото: тап по фото — крупно; свайп или кнопки — соседние; крестик, Esc, «назад» — закрыть */
   /* просмотр со вшитыми фото: data-full="#ключ" — копия из img страницы (data-k) или из карты #phmap */
   var PHM={};try{var pm=document.getElementById('phmap');if(pm)PHM=JSON.parse(pm.textContent)}catch(e){}
@@ -646,7 +649,7 @@ html{scroll-snap-type:y proximity}
       if(pushed&&!viaHistory){pushed=false;try{history.back()}catch(e){}}
       pushed=false;if(from)try{from.focus({preventScroll:true})}catch(e){}
     }
-    document.addEventListener('click',function(e){var o=e.target.closest&&e.target.closest('.lbo');if(o){e.preventDefault();
+    document.addEventListener('click',function(e){var o=e.target.closest&&e.target.closest('.lbo');if(o){e.preventDefault();if(e.isTrusted&&wasDrag(e))return;
       /* v21: в карточке листали кадры — просмотрщик открывается на текущем */
       var w=o.closest('.phw'),kk=w?+w.getAttribute('data-k')||0:0;
       if(kk){var fr=document.querySelectorAll('.lbo[data-g="'+o.getAttribute('data-g')+'"]');if(fr[kk])o=fr[kk]}
@@ -674,7 +677,7 @@ html{scroll-snap-type:y proximity}
   }
   /* якорь на свёрнутый блок (цены): раскрыть его */
   document.addEventListener('click',function(e){var l=e.target.closest&&e.target.closest('a[href^="#"]');if(!l)return;var t=document.getElementById(decodeURIComponent(l.getAttribute('href').slice(1)));if(t&&t.tagName==='DETAILS')t.open=true});
-  /* v23: бокс кадра в рамке — подрезка ≤ 8 % с каждой стороны по длинной оси (точка «кадр»), иначе поля с растушёвкой; панорама — проезд */
+  /* v23/v24: бокс кадра в рамке — подрезка ≤ 8 % с каждой стороны по длинной оси (точка «кадр»), остальное — поля цвета карточки; панорама — проезд */
   var PAN=1.9,CUT=0.84,RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,
       CQ=!!(window.CSS&&CSS.supports&&CSS.supports('width','1cqw'));
   function fit(im,r,pos){
@@ -683,17 +686,16 @@ html{scroll-snap-type:y proximity}
     var st=im.style,w=1,h=1;im.classList.toggle('pan',pan);
     if(!pan){if(r>F){if(r*CUT>F)h=F/(r*CUT)}else if(r/CUT<F)w=r/(CUT*F)}
     st.width=pan?'':w*100+'%';st.height=pan?'':h*100+'%';st.left=pan?'':(1-w)*50+'%';st.top=pan?'':(1-h)*50+'%';
-    im.classList.toggle('fy',h<.995);im.classList.toggle('fx',w<.995);st.objectPosition=!pan&&pos?pos:'';
+    st.objectPosition=!pan&&pos?pos:'';
     if(pan){im.style.setProperty('--pd',Math.min(36,Math.max(10,(r/F-1)*6)).toFixed(1)+'s');im.sizes=Math.ceil(s.clientHeight*r)+'px'}
   }
-  function bgOf(im){var s=im.parentNode,u=im.currentSrc||im.getAttribute('src');if(u&&im.naturalWidth)s.style.setProperty('--bgi','url("'+u.replace(/"/g,'%22')+'")')}
   var SL=[].map.call(document.querySelectorAll('.past .slot.ph'),function(s){var im=s.querySelector('img');if(!im)return null;
     im.setAttribute('draggable','false');
     var o={im:im,r:(+im.getAttribute('width')||4)/(+im.getAttribute('height')||3),pos:im.style.objectPosition};fit(im,o.r,o.pos);
-    im.addEventListener('load',function(){bgOf(im)});if(im.complete&&im.naturalWidth)bgOf(im);
     return o}).filter(Boolean);
-  var rT=0;window.addEventListener('resize',function(){clearTimeout(rT);rT=setTimeout(function(){SL.forEach(function(o){fit(o.im,o.r,o.pos)})},120)});
-  /* кадры дня: стрелки, точки, свайп по фото (pan-y); за краем — соседний день */
+  /* resize в Safari приходит и при сворачивании адресной строки во время прокрутки — пересчёт только если поменялась ширина */
+  var rT=0,rW=innerWidth;window.addEventListener('resize',function(){if(innerWidth===rW)return;rW=innerWidth;clearTimeout(rT);rT=setTimeout(function(){SL.forEach(function(o){fit(o.im,o.r,o.pos)})},120)});
+  /* кадры дня листаются только стрелками ‹ › и точками (v24: свайпа по фото нет — горизонтальный жест принадлежит карусели дней) */
   [].forEach.call(document.querySelectorAll('.phw[data-n]'),function(w){
     var slot=w.querySelector('.slot'),im=slot.querySelector('img'),fr=[].slice.call(document.querySelectorAll('.lbo[data-g="'+slot.getAttribute('data-g')+'"]')),kf=0,
         pc=w.querySelector('.pc'),dots=w.querySelectorAll('.pdt i'),cap=w.parentNode.querySelector('.phcap'),
@@ -702,38 +704,20 @@ html{scroll-snap-type:y proximity}
     slot.setAttribute('data-w',first.w||'');slot.setAttribute('data-h',first.h||'');slot.setAttribute('data-alt',first.alt||'');
     function srcOf(i){var b=fr[i];return i===0?first:{src:b.getAttribute('data-m')||full(b.getAttribute('data-full')),ss:b.getAttribute('data-ms')||'',pos:b.getAttribute('data-pos')||'',alt:b.getAttribute('data-alt')||'',w:b.getAttribute('data-w'),h:b.getAttribute('data-h')}}
     function pre(i){var s=srcOf(i),t=new Image();if(s.ss){t.sizes='82vw';t.srcset=s.ss}t.src=s.src}   /* следующий кадр — заранее */
-    function set(i,dir){
+    function set(i){
       kf=(i+fr.length)%fr.length;var s=srcOf(kf),dk=im.getAttribute('data-k');
       if(dk){PHM[dk]=PHM[dk]||im.getAttribute('src');im.removeAttribute('data-k')}   /* просмотр со вшитыми фото: первый кадр остаётся доступен просмотрщику */
       im.classList.remove('lz');im.removeAttribute('srcset');if(s.w&&s.h){im.setAttribute('width',s.w);im.setAttribute('height',s.h)}
       o.r=(+s.w||4)/(+s.h||3);o.pos=s.pos||'';im.sizes='82vw';fit(im,o.r,o.pos);
       if(s.ss)im.srcset=s.ss;im.src=s.src;im.alt=s.alt;
-      if(dir&&!RM&&im.animate)im.animate([{transform:'translateX('+(dir*36)+'px)',opacity:.35},{transform:'none',opacity:1}],{duration:240,easing:'ease-out'});
       w.setAttribute('data-k',kf);if(pc)pc.textContent=(kf+1)+' / '+fr.length;
       [].forEach.call(dots,function(d,j){d.className=j===Math.min(kf,dots.length-1)?'on':''});
       if(cap)cap.textContent=fr[kf].getAttribute('data-cap')||cap.getAttribute('data-def')||'';
       pre((kf+1)%fr.length);
     }
-    w.querySelector('.pa-n').addEventListener('click',function(e){e.preventDefault();e.stopPropagation();set(kf+1,1)});
-    w.querySelector('.pa-p').addEventListener('click',function(e){e.preventDefault();e.stopPropagation();set(kf-1,-1)});
-    [].forEach.call(dots,function(d,j){d.addEventListener('click',function(e){e.stopPropagation();if(j<fr.length)set(j,j>kf?1:-1)})});
-    var pid=null,x0=0,y0=0,t0=0,dx=0,drag=false,moved=0;
-    function day(d){var c=w.closest('.day'),n=d>0?c.nextElementSibling:c.previousElementSibling,car_=c.parentNode;
-      if(!n||car_.classList.contains('list'))return false;
-      car_.scrollTo({left:n.offsetLeft-car_.offsetLeft-(parseFloat(getComputedStyle(car_).paddingLeft)||0),behavior:RM?'auto':'smooth'});return true}
-    function back(){im.style.transition='transform .2s ease-out';im.style.transform=''}
-    slot.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse'&&e.button!==0)return;pid=e.pointerId;x0=e.clientX;y0=e.clientY;t0=Date.now();dx=0;drag=false});
-    slot.addEventListener('pointermove',function(e){if(e.pointerId!==pid)return;var mx=e.clientX-x0,my=e.clientY-y0;
-      if(!drag){if(Math.abs(mx)>8&&Math.abs(mx)>Math.abs(my)*1.1){drag=true;try{slot.setPointerCapture(pid)}catch(_){}}else if(Math.abs(my)>10){pid=null;return}else return}
-      dx=mx;var edge=(kf===fr.length-1&&dx<0)||(kf===0&&dx>0);im.style.transition='none';im.style.transform='translateX('+(edge?dx*.35:dx)+'px)'});
-    function up(e){if(e.pointerId!==pid)return;pid=null;if(!drag)return;drag=false;moved=Date.now();
-      var W_=slot.clientWidth,fast=Math.abs(dx)>30&&Date.now()-t0<260,go_=Math.abs(dx)>W_*.15||fast,d=dx<0?1:-1;
-      if(!go_||e.type==='pointercancel'){back();return}
-      im.style.transition='none';im.style.transform='';
-      if((d>0&&kf===fr.length-1)||(d<0&&kf===0)){if(!day(d))back();return}
-      set(kf+d,d)}
-    slot.addEventListener('pointerup',up);slot.addEventListener('pointercancel',up);
-    slot.addEventListener('click',function(e){if(Date.now()-moved<400){e.preventDefault();e.stopPropagation()}},true);
+    w.querySelector('.pa-n').addEventListener('click',function(e){e.preventDefault();e.stopPropagation();set(kf+1)});
+    w.querySelector('.pa-p').addEventListener('click',function(e){e.preventDefault();e.stopPropagation();set(kf-1)});
+    [].forEach.call(dots,function(d,j){d.addEventListener('click',function(e){e.stopPropagation();if(j<fr.length)set(j)})});
   });
   /* «Скопировать» у реквизитов */
   [].forEach.call(document.querySelectorAll('[data-copy]'),function(b){b.addEventListener('click',function(){
