@@ -29,13 +29,11 @@
 @font-face{font-family:"Golos Text";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/golos-text-400.woff2") format("woff2")}
 @font-face{font-family:"Amatic SC";font-style:normal;font-weight:700;font-display:swap;src:url("fonts/amatic-sc-700.woff2") format("woff2")}</style>
 <style>
-/* Сбор на тропе, v11. Два гротеска: Jost (заголовки, суммы, кнопки) и Golos Text (всё остальное); файлы шрифтов свои, без сторонних адресов.
-   Три роли — три кегля на экран: --t1 заголовок (22 px), --t2 рассказ (17 px), --t3 служебное (13 px, приглушённо).
-   Исключения: название места на обложке (--t0) и сумма сбора (--tsum). Акцент только у кнопок, ссылок, раскрытий и маркера. Один радиус --r. */
+
 @font-face{font-family:"Golos Fallback";src:local("Arial"),local("ArialMT"),local("Liberation Sans"),local("Helvetica Neue"),local("Roboto");size-adjust:105.5%;ascent-override:94%;descent-override:21%;line-gap-override:0%}
 @font-face{font-family:"Jost Fallback";src:local("Arial"),local("ArialMT"),local("Liberation Sans"),local("Helvetica Neue"),local("Roboto");size-adjust:96%;ascent-override:104%;descent-override:30%;line-gap-override:0%}
 :root{
-  /* палитра «своя»: токены сайта Алины (бумага, чернила, мох, охра), сверены пипеткой с фото обложки и 26.11 */
+  
   --bg:#F4F1E8; --surface:#FCFBF6; --fg:#1C2A25; --muted:#5B6A60; --line:#CFC8B6; --line-2:#A59D88; --ph:#ECE7DA;
   --accent:#B87418; --accent-ink:#1C1305; --link:#3E5A36; --here:#8A5A12;
   --give:#15241F; --give-2:#1C2F28; --chalk:#EDEADF; --chalk-soft:#C9CDBF; --give-link:#E3A548;
@@ -70,11 +68,11 @@ button{font:inherit;color:inherit}
 .sm{font-size:var(--t3);line-height:1.45;color:var(--muted)}
 
 .in{max-width:560px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.scr{padding-block:28px 0}   /* F6: между секциями не больше ~48 px пустоты (вместе с отступами карточек) */
+.scr{padding-block:28px 0}   
 .scr h2{font-size:var(--t1);line-height:1.1}
 .lead{color:var(--muted);margin-top:8px;max-width:40ch}
 
-/* ---------- кнопка, ссылка, раскрытие: у каждого типа один вид ---------- */
+
 .btn{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 24px;margin-top:20px;border-radius:var(--r);background:var(--accent);color:var(--accent-ink);
   font:500 var(--t2)/1 var(--f-disp);text-decoration:none;max-width:100%;white-space:nowrap}
 .btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;flex:0 0 18px}
@@ -88,7 +86,7 @@ details>summary::-webkit-details-marker{display:none}
 details>summary::after{content:"";flex:0 0 8px;width:8px;height:8px;margin:-4px 4px 0 auto;border-right:2px solid var(--link);border-bottom:2px solid var(--link);transform:rotate(45deg)}
 details[open]>summary::after{transform:rotate(225deg);margin-top:4px}
 
-/* ---------- 1. обложка: фото во весь экран, текст через затемнение, линия маршрута внизу ---------- */
+
 html{scroll-snap-type:y proximity}
 .scr,.cover{scroll-snap-align:start}
 .cover{position:relative;overflow:hidden;background:var(--night);color:#fff;isolation:isolate;
@@ -102,10 +100,10 @@ html{scroll-snap-type:y proximity}
 .pin line{stroke:#fff;stroke-width:1.2}
 .pin circle{fill:#fff}
 .pin text{font:400 13px var(--f-body);fill:#fff;paint-order:stroke;stroke:rgba(13,22,19,.45);stroke-width:3px}
-.cover.v13 .pin text{font:500 13px var(--f-disp);stroke:rgba(13,22,19,.75);stroke-width:4px;stroke-linejoin:round}   /* v13.1: читаемо на облаках */
+.cover.v13 .pin text{font:500 13px var(--f-disp);stroke:rgba(13,22,19,.75);stroke-width:4px;stroke-linejoin:round}   
 .cover.v13 .pin line{stroke-width:2;filter:drop-shadow(0 0 2px rgba(13,22,19,.6))}
 .cover.v13 .pin circle{r:4px;stroke:rgba(13,22,19,.7);stroke-width:1.5}
-.pin.nol line,.pin.nol circle{display:none}   /* обложка_метка.выноска = false: только слово, без линии и точки */
+.pin.nol line,.pin.nol circle{display:none}   
 .cover .low{width:100%;position:relative}
 .cover .by,.cover .meta{font-size:var(--t3);line-height:1.4;color:rgba(255,255,255,.88)}
 .cover h1{font-size:var(--t0);line-height:1;margin:6px 0 8px;overflow-wrap:anywhere}
@@ -121,33 +119,32 @@ html{scroll-snap-type:y proximity}
 .strip .glow{fill:none;stroke:#FEFBE3;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;opacity:.22}
 .strip .dot{fill:#E3A548;stroke:var(--night);stroke-width:1.2}
 .strip .ring{stroke:#E3A548}
-.strip .endq{font:400 12.7px var(--f-body);fill:var(--chalk-soft)}   /* рисунок растянут на ~2,5 %: на экране 13 px */
+.strip .endq{font:400 12.7px var(--f-body);fill:var(--chalk-soft)}   
 .dot{fill:var(--accent);stroke:var(--bg);stroke-width:1.5}
 .ring{fill:none;stroke:var(--accent);stroke-width:2;transform-box:fill-box;transform-origin:center}
 @media (prefers-reduced-motion:no-preference){.ring{animation:ping 2.2s ease-out infinite}@keyframes ping{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.6);opacity:0}}}
 
-/* ---------- 2. прошли: карусель (единственное горизонтальное место) ---------- */
-.scr.past{}   /* v11.1: после обложки обычный межсекционный отступ */
+
+.scr.past{}   
 .hrowt{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
-.ccount{flex:0 0 auto;display:flex;align-items:center;gap:6px;font-size:var(--t3);color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}   /* «1 / 7» у заголовка секции */
+.ccount{flex:0 0 auto;display:flex;align-items:center;gap:6px;font-size:var(--t3);color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}   
 .car{display:flex;align-items:stretch;gap:10px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;
   margin-top:16px;padding:0 max(16px,env(safe-area-inset-left,0px)) 2px;scroll-padding-inline:max(16px,env(safe-area-inset-left,0px));scrollbar-width:none}
 .car::-webkit-scrollbar{display:none}
 .carr{width:16px;height:10px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-/* выглядывающие карточки приглушены, пока не долистали до них */
+
 .car:not(.list) .day{transition:opacity .25s}
 .car:not(.list) .day:not(.cur){opacity:.6}
 .car:focus-visible{outline-offset:-3px}
 @media (min-width:640px){.car{padding-inline:calc((100% - 528px)/2);scroll-padding-inline:calc((100% - 528px)/2)}}
 .day{position:relative;flex:0 0 88%;max-width:460px;scroll-snap-align:start;background:var(--surface);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
 .lbo{display:block;padding:0;margin:0;border:0;background:var(--ph);cursor:zoom-in;-webkit-tap-highlight-color:transparent}
-/* соседняя карточка выглядывает на ~13 % ширины экрана (88 % ленты); все карточки одной высоты:
-   лишнюю высоту короткой карточки забирает фото (растёт вниз), под карточкой нет полосы фона */
+
 .slot{position:relative;width:100%;aspect-ratio:5/4;overflow:hidden;flex:1 0 auto}
-.thumbs .th[hidden]{display:none}   /* в ленте до трёх; остальные листаются в просмотрщике */
+.thumbs .th[hidden]{display:none}   
 .slot img{width:100%;height:100%;object-fit:cover}
-/* день без фото в карусели: кусок профиля этого дня на месте фото (растягивается по высоте карточки) */
-.slot.mp{background:var(--ph);order:2;aspect-ratio:auto;min-height:120px}   /* под текстом: карточка читается сверху, профиль добирает высоту */
+
+.slot.mp{background:var(--ph);order:2;aspect-ratio:auto;min-height:120px}   
 .slot.mp svg{position:absolute;inset:0;width:100%;height:100%}
 .mp-fill{fill:var(--fg);opacity:.07}
 .mp-line{fill:none;stroke:var(--line-2);stroke-width:1.5;vector-effect:non-scaling-stroke}
@@ -157,12 +154,12 @@ html{scroll-snap-type:y proximity}
 .dbody{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px}
 .day h3{font-size:var(--t1);line-height:1.2}
 .dmeta,.phcap{font-size:var(--t3);line-height:1.4;color:var(--muted)}
-.phcap{padding:6px 16px 0}   /* подпись вплотную к фото, до даты и места — отступ */
+.phcap{padding:6px 16px 0}   
 .day:not(:has(.slot)) .dbody{flex:1 0 auto}
 .dtext,.detail,.bytb{line-height:1.5}
 .quote p{font-family:var(--f-disp);font-weight:500;line-height:1.35}
 .quote cite{display:block;margin-top:2px;font-style:normal;font-size:var(--t3);color:var(--muted)}
-.was{margin-top:8px;font-size:var(--t3);line-height:1.45;color:var(--muted)}   /* «был вопрос / план был» — отдельно, после рассказа, помечен словом */
+.was{margin-top:8px;font-size:var(--t3);line-height:1.45;color:var(--muted)}   
 .was b{font-weight:400;color:var(--fg)}
 .was svg{display:none}
 .thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:4px}
@@ -170,14 +167,14 @@ html{scroll-snap-type:y proximity}
 .thumbs.one{grid-template-columns:1fr}.thumbs.one .th{aspect-ratio:16/9}
 .thumbs img{width:100%;height:100%;object-fit:cover}
 .prelist{display:flex;flex-direction:column;gap:6px}
-/* дни_вид = «список»: те же карточки столбиком, без листания вбок */
+
 .car.list{display:flex;flex-direction:column;gap:16px;overflow:visible;scroll-snap-type:none;padding:0 max(16px,env(safe-area-inset-left,0px))}
 @media (min-width:640px){.car.list{max-width:560px;margin-inline:auto}}
 .car.list .day{flex:0 0 auto;max-width:none}
 .car.list .slot{aspect-ratio:4/3}
 .prelist .pd{color:var(--muted);font-size:var(--t3);margin-right:8px}
 
-/* находки */
+
 .gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;
   margin-top:16px;padding:0 max(16px,env(safe-area-inset-left,0px)) 4px;scroll-padding-inline:max(16px,env(safe-area-inset-left,0px))}
 .gal::-webkit-scrollbar{display:none}
@@ -187,7 +184,7 @@ html{scroll-snap-type:y proximity}
 .gi img{width:100%;height:100%;object-fit:cover}
 .gi figcaption{margin-top:6px;font-size:var(--t3);line-height:1.4;color:var(--muted);padding-right:8px}
 
-/* ---------- 3. путь: профиль и план одной лестницей ---------- */
+
 .mapbox{margin-top:16px}
 .mapbox svg{display:block;width:100%;height:auto}
 .m-net{fill:none;stroke:var(--line-2);stroke-width:1.2}
@@ -258,7 +255,7 @@ html{scroll-snap-type:y proximity}
 .pricesd .pt{flex:1 1 auto}
 .pricesd .pone{flex:1 0 100%;order:3;font-size:var(--t3);color:var(--muted)}
 
-/* ---------- 4. дальше ---------- */
+
 .q{margin-top:20px;display:flex;flex-direction:column;gap:6px}
 .chauri{display:flex;align-items:center;gap:8px;font-size:var(--t3);color:var(--muted)}
 .yak{width:30px;height:22px;fill:var(--yak);flex:0 0 30px}
@@ -267,9 +264,9 @@ html{scroll-snap-type:y proximity}
 .tag svg{display:none}
 .alllink{margin-top:6px}
 
-/* ---------- 5. на что собираем ---------- */
+
 .ask{margin-top:16px}
-/* верх секции сбора: одна строка «сколько и на что» → шкала → кнопка → ступени → что даёт перевод → подробности */
+
 .sumline{margin-top:14px;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px}
 .sumbig{font:500 var(--tsum)/1.1 var(--f-disp);font-variant-numeric:tabular-nums;white-space:nowrap}
 .sumwhat{flex:1 1 14em}
@@ -317,7 +314,7 @@ html{scroll-snap-type:y proximity}
 .srow,.mrow{border-top:1px solid var(--line)}
 .srows .srow:last-child,.more .mrow:last-child{border-bottom:1px solid var(--line)}
 .srow>summary,.mrow>summary{display:grid;grid-template-columns:minmax(0,1fr) auto 16px;gap:2px 12px;align-items:center;padding:10px 0;min-height:56px}
-/* ступени: четыре строки «сумма — что это», подробности по нажатию */
+
 .srows .srow>summary{grid-template-columns:5.6em minmax(0,1fr) 16px;align-items:baseline;min-height:48px}
 .srows .srow>summary::after{align-self:center}
 .srows .srow .ss{grid-column:1;text-align:left}
@@ -334,7 +331,7 @@ html{scroll-snap-type:y proximity}
 .more h3{font-family:var(--f-disp);margin-bottom:4px}
 .more .note{margin:0 0 6px}
 
-/* ---------- 6. поддержать: тёмный фон, без скруглений ---------- */
+
 .give{background:var(--give);color:var(--chalk)}
 .give .lead,.give .under,.give .sm{color:var(--chalk-soft)}
 .give a:not(.btn),.give .lnk{color:var(--give-link)}
@@ -346,7 +343,7 @@ html{scroll-snap-type:y proximity}
 .hints{margin-top:32px}
 .hints h3{font-family:var(--f-disp)}
 .hints dl{margin-top:4px}
-.hrow{display:grid;grid-template-columns:minmax(88px,auto) minmax(0,1fr);gap:14px;align-items:baseline;padding:4px 0;color:inherit;text-decoration:none}   /* обычный список: без линеек и шевронов */
+.hrow{display:grid;grid-template-columns:minmax(88px,auto) minmax(0,1fr);gap:14px;align-items:baseline;padding:4px 0;color:inherit;text-decoration:none}   
 .hints dt{font-family:var(--f-disp);font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}
 .hints dd{color:var(--muted)}
 .give .hints dd{color:var(--chalk-soft)}
@@ -364,28 +361,28 @@ html{scroll-snap-type:y proximity}
 .alt-n{display:block;margin-top:4px;font-size:var(--t3);color:var(--chalk-soft)}
 .alt .ok{font-size:var(--t3);color:var(--chalk-soft);margin-left:8px}
 
-/* ---------- 7. потом ---------- */
+
 .later .news{margin-top:16px}
 .later h3{margin-top:32px;font-family:var(--f-disp)}
-.later .endgive h3{margin-top:0}   /* блок «Поддержать» в конце: заголовки без отступа раздела «потом» */
+.later .endgive h3{margin-top:0}   
 .later .endgive .alt-i h3{margin-top:6px}
 .cook{margin-top:8px;display:flex;flex-direction:column;gap:4px}
 .shelf{margin-top:4px}
 .shelf li{display:flex;flex-direction:column}
 .shelf .sm{margin-top:-6px}
 .foot{margin-top:32px;font-size:var(--t3);color:var(--muted)}
-/* F9. что мы отдаём: строки-ссылки, без рамок и плашек */
+
 .gshelf{margin-top:12px;display:flex;flex-direction:column;gap:10px}
 .gshelf li{display:flex;flex-direction:column}
 .gshelf .sm{margin-top:-8px}
 
 .lic{margin-top:4px;font-size:var(--t3);color:var(--muted)}
 
-/* ---------- v13 (д-свои): лёгкая страница. Без вертикального snap, без раскрытий, без якорей кроме «листайте ↓» ---------- */
+
 .cover.v13 .low{padding-bottom:10px}
 .next13{display:flex;justify-content:flex-end;margin:6px 0 14px}
 .next13 .nextq{position:static}
-.past.v13 .slot{aspect-ratio:4/3;flex:1 0 auto}   /* 4:3, лишнюю высоту короткой карточки забирает фото — без пустого поля внизу */
+.past.v13 .slot{aspect-ratio:4/3;flex:1 0 auto}   
 .past.v13 .slot.mp{order:0;aspect-ratio:4/3;min-height:0}
 .past.v13 .dtext{display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
 .thumbs.hid{display:none}
@@ -404,26 +401,26 @@ html{scroll-snap-type:y proximity}
 .steps13{margin-top:12px;border-top:1px solid var(--line)}
 .steps13 li{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:12px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--line)}
 .steps13 b{font-family:var(--f-disp);font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
-.bonus13{margin-top:10px}   /* v18: под кнопкой, чтобы сделка до кнопки помещалась и на 360×740 */
+.bonus13{margin-top:10px}   
 .soon13{margin-top:8px}
 .share13 .gshelf{margin-top:10px}
 .alt13{margin-top:16px;border:0}
 .alt13 .alt-i{padding:4px 0 0}
 .alt13 .alt-n,.give13 .ok{color:var(--muted)}
-/* v13.1 */
+
 .past.v13 .dbody{padding-top:16px}
-.past.v13 .dmeta{color:var(--fg)}                 /* служебная строка: тот же 13 px, контраст выше */
-.dmeta .new{font-weight:400;color:var(--here)}    /* «новое» — цветом маркера */
+.past.v13 .dmeta{color:var(--fg)}                 
+.dmeta .new{font-weight:400;color:var(--here)}    
 .promise13{margin-top:12px}
 .got13{margin-top:2px}
 .bar13.one{margin:10px 0 0}
 .under13{margin-top:12px}
 .alt13s{margin-top:6px}
-.cp13{display:inline;min-height:0;padding:14px 6px;margin:-14px -6px;font-size:inherit}   /* зона нажатия ≥ 44 px без разрыва строки */
+.cp13{display:inline;min-height:0;padding:14px 6px;margin:-14px -6px;font-size:inherit}   
 .give13 .share{margin-top:0}
 .give13 .cr13{margin-top:6px}
 .give13 .cr13 a{text-decoration:none}
-/* v14: строки шагов с тихой строкой «что даст»; второй ярус — без крупных цифр, сумма справа обычным текстом */
+
 .steps13 li>span{display:flex;flex-direction:column;gap:1px;min-width:0}
 .more14{margin-top:24px}
 .more14 h3{font-family:var(--f-disp)}
@@ -431,13 +428,13 @@ html{scroll-snap-type:y proximity}
 .steps13.t2 li{grid-template-columns:minmax(0,1fr) auto}
 .s14{font-variant-numeric:tabular-nums;white-space:nowrap}
 .past.v13 .car.list{padding-bottom:0}
-.past.v13 .car.list .dbody{padding-bottom:12px}   /* v16, а-вход: дни списком без лишней пустоты перед «Что дальше» */
-.p14{margin-top:20px}   /* v16: второй ярус — абзац рассказа */
+.past.v13 .car.list .dbody{padding-bottom:12px}   
+.p14{margin-top:20px}   
 .cr13{opacity:.85}
-.brand13,.brandf{font:700 1.3125rem/1.1 "Amatic SC","Jost Fallback",sans-serif;letter-spacing:.03em}   /* v15: знак «Исследуем × Непал» шрифтом сайта Алины — единственное место Amatic */
+.brand13,.brandf{font:700 1.3125rem/1.1 "Amatic SC","Jost Fallback",sans-serif;letter-spacing:.03em}   
 .brand13{color:rgba(255,255,255,.92);margin-bottom:4px}
 .brandf{color:var(--fg)}
-/* v17: карта маршрута по высоте внизу обложки — линия растягивается по ширине, маркер и подписи стоят по тем же координатам */
+
 .cprof{position:relative;margin:10px 0 14px;text-shadow:none}
 .cp-line{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .cp-done{fill:none;stroke:#FEFBE3;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
@@ -446,44 +443,62 @@ html{scroll-snap-type:y proximity}
 .cp-pt{position:absolute;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#FEFBE3}
 .cp-l{position:absolute;white-space:nowrap;font-size:var(--t3);line-height:1.3;color:rgba(255,255,255,.9);text-shadow:0 1px 3px rgba(0,0,0,.7)}
 .cp-now{font-family:var(--f-disp);font-weight:500;color:#fff}
-/* v18: «Чем мы делимся» — кнопки во всю ширину (нажимаемое: тонкая рамка, поверхность карточки, радиус 6 px, без подчёркиваний) */
+
 .shbs{margin-top:12px;display:flex;flex-direction:column;gap:8px}
 .shb{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:9px 14px;border:1px solid var(--line-2);border-radius:var(--r);background:var(--surface);color:var(--fg);text-decoration:none}
 .shb-t{display:flex;flex-direction:column;gap:1px;min-width:0}
 .shb svg{width:16px;height:16px;flex:0 0 16px;fill:none;stroke:var(--link);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .shb:active{background:var(--ph)}
 .share13 .soon13{margin-top:10px}
-/* v18: мечта о камерах — без карточки, тонкая линия сверху, миниатюра слева */
+
 .cams14{margin-top:22px;padding-top:14px;border-top:1px solid var(--line);display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:start}
 .cams14.noph{grid-template-columns:minmax(0,1fr)}
 .cam-th{display:block;width:56px;height:56px;border-radius:var(--r);overflow:hidden;background:var(--ph)}
 .cam-th img{width:100%;height:100%;object-fit:cover}
 .cam-h{margin-bottom:2px}
-/* v20: лента обложек внизу — тихий ряд миниатюр 64×80 с датой; нажатие открывает просмотрщик */
+
 .covs{margin-top:22px}
 .covrow{display:flex;gap:10px;margin-top:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .covrow::-webkit-scrollbar{display:none}
 .covrow li{flex:0 0 64px;display:flex;flex-direction:column;gap:3px}
 .covrow li .sm{white-space:nowrap}
-/* v21: фото дня листаются в карточке — стрелки ‹ › (круг 38 px, зона нажатия 44 px), счётчик «1 / N» и точки поверх фото; видны всегда */
+
 .phw{position:relative;display:flex;flex-direction:column;flex:1 0 auto}
 .phw>.slot{flex:1 0 auto}
 .pa{position:absolute;top:50%;width:44px;height:44px;margin-top:-22px;padding:0;border:0;background:none;display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.pa::before{content:"";position:absolute;width:38px;height:38px;border-radius:50%;background:rgba(13,22,19,.5);box-shadow:0 0 0 1px rgba(255,255,255,.3)}   /* светлый ободок: на ночных кадрах круг не сливается с небом */
+.pa::before{content:"";position:absolute;width:38px;height:38px;border-radius:50%;background:rgba(13,22,19,.5);box-shadow:0 0 0 1px rgba(255,255,255,.3)}   
 .pa svg{position:relative;width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .pa-p{left:2px}.pa-n{right:2px}
 .pa:active::before{background:rgba(13,22,19,.75)}
 .pc{position:absolute;top:8px;right:8px;padding:3px 8px;border-radius:var(--r);background:rgba(13,22,19,.55);box-shadow:0 0 0 1px rgba(255,255,255,.3);color:#fff;font-size:var(--t3);line-height:1.3;font-variant-numeric:tabular-nums;pointer-events:none}
-.pdt{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);display:flex;justify-content:center;padding:0 3px;border-radius:var(--r);background:rgba(13,22,19,.72);box-shadow:0 0 0 1px rgba(255,255,255,.3)}   /* точки на своей подложке, как счётчик: читаются на любом кадре — светлом, красном, ночном */
+.pdt{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);display:flex;justify-content:center;padding:0 3px;border-radius:var(--r);background:rgba(13,22,19,.72);box-shadow:0 0 0 1px rgba(255,255,255,.3)}   
 .pdt i{width:15px;height:16px;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .pdt i::before{content:"";width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.62)}
 .pdt i.on::before{width:8px;height:8px;background:#fff}
-.past.v13 .phcap{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}   /* подпись кадра: одна строка, высота карточки не меняется при листании */
+.past.v13 .phcap{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}   
+
+.past.v13 .phw,.past.v13 .phw>.slot{flex:0 0 auto}
+.past.v13 .slot.ph{aspect-ratio:4/5;max-height:56vh;max-height:56svh;isolation:isolate;container-type:inline-size}
+.past.v13 .slot.mp{aspect-ratio:4/5;max-height:56vh;max-height:56svh;flex:0 0 auto}
+.past.v13 .slot.ph::before{content:"";position:absolute;inset:-14%;z-index:-1;background:var(--bgi,none) 50% 50%/cover no-repeat;filter:blur(14px) brightness(.9) saturate(1.3);transform:translateZ(0)}
+.past.v13 .slot.ph img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none;user-select:none}
+.past.v13 .slot.ph img.fy{-webkit-mask-image:linear-gradient(transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(transparent,#000 24px,#000 calc(100% - 24px),transparent)}
+.past.v13 .slot.ph img.fx{-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
+.past.v13 .slot.ph img.pan{left:0;top:0;width:auto;height:100%;max-width:none;object-fit:fill}
+@media (prefers-reduced-motion:no-preference){
+  .past.v13 .slot.ph img.pan{animation:pan13 var(--pd,16s) ease-in-out 1s infinite alternate}
+  @keyframes pan13{0%,6%{transform:translateX(0)}94%,100%{transform:translateX(calc(100cqw - 100%))}}
+}
+.phw[data-n]>.slot{touch-action:pan-y}
+.pz{position:absolute;right:0;bottom:0;width:44px;height:44px;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.pz::before{content:"";position:absolute;width:30px;height:30px;border-radius:50%;background:rgba(13,22,19,.5);box-shadow:0 0 0 1px rgba(255,255,255,.3)}
+.pz svg{position:relative;width:14px;height:14px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.lbo.slot:active .pz::before{background:rgba(13,22,19,.75)}
 .cvt{width:64px;height:80px;border-radius:var(--r);overflow:hidden}
 .cvt img{width:100%;height:100%;object-fit:cover}
 .give13 .covs+.foot{margin-top:18px}
 
-/* ---------- просмотрщик фото ---------- */
+
 .lbon,.lbon body{overflow:hidden}
 .lb{position:fixed;inset:0;z-index:50;background:rgba(13,22,19,.985);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#EEF1EE;display:flex;align-items:center;justify-content:center;overscroll-behavior:contain;touch-action:pinch-zoom;outline:0;
   padding:calc(56px + env(safe-area-inset-top,0px)) env(safe-area-inset-right,0px) calc(16px + env(safe-area-inset-bottom,0px)) env(safe-area-inset-left,0px)}
@@ -491,6 +506,10 @@ html{scroll-snap-type:y proximity}
 .lb-f{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;max-height:100%}
 .lb-w{position:relative;width:100%;display:flex;justify-content:center}
 .lb-f img{width:100%;max-height:80vh;max-height:80svh;height:auto;object-fit:contain;background:#15241F}
+.lb-s{width:100%;display:flex;justify-content:center}
+.lb.pano .lb-s{justify-content:flex-start;overflow-x:auto;overscroll-behavior-x:contain;touch-action:pan-x pinch-zoom;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.lb.pano .lb-s::-webkit-scrollbar{display:none}
+.lb.pano .lb-f img{width:auto;max-width:none;height:min(70vh,100vw);height:min(70svh,100vw);max-height:none;flex:0 0 auto}
 .lb-f figcaption{font-size:var(--t3);line-height:1.4;color:#D5DDDE;text-align:center;max-width:40ch;padding:0 16px}
 .lb-c{text-align:center;font-size:var(--t3);font-variant-numeric:tabular-nums;color:#A9B6B9}
 .lb-b{position:absolute;width:48px;height:48px;border-radius:var(--r);border:0;background:rgba(5,8,11,.55);color:#EEF1EE;display:flex;align-items:center;justify-content:center;cursor:pointer}
@@ -525,7 +544,7 @@ html{scroll-snap-type:y proximity}
 <section class="scr past v13" id="прошли" data-bar>
 <div class="in"><div class="hrowt"><h2>Уже прошли</h2><p class="ccount" aria-hidden="true"><span>листайте вбок · </span><span id="ccount">1 / 7</span> <svg class="carr" viewBox="0 0 16 10" aria-hidden="true"><path d="M1 5h13M10 1l4 4-4 4"/></svg></p></div>
 <p class="lead">День идём, день сидим в классном лагере. Вышли 22 ноября из Покхары, города у озера.</p></div>
-<div class="car" id="car" tabindex="0" aria-label="Дни, сначала сегодняшний"><article class="day cur" aria-label="28 ноября · день 7"><div class="phw" data-n="7"><button class="lbo slot ph" type="button" data-g="d0" data-full="photo/2026-11-28_02.jpg" data-cap="Мулы на склоне, вечер" aria-label="Открыть фото: Мулы на склоне, вечер"><img src="photo/2026-11-28_02-760w.jpg" srcset="photo/2026-11-28_02-760w.jpg 760w, photo/2026-11-28_02-1140w.jpg 1140w" sizes="82vw" loading="eager" decoding="async" fetchpriority="high" width="1472" height="829" alt="Мулы на склоне, вечер"></button><button class="pa pa-p" type="button" aria-label="Предыдущее фото"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="pa pa-n" type="button" aria-label="Следующее фото"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><span class="pc" aria-hidden="true">1 / 7</span><span class="pdt" aria-hidden="true"><i class=on></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><p class="phcap" data-def="Мулы на склоне, вечер">Мулы на склоне, вечер</p><div class="dbody"><p class="dmeta">28 ноября · день 7 · Бадал-Данда, 3 250 м · <b class=new>новое</b></p><h3>Налегке к смотровой</h3><p class="dtext">Пошли к смотровой: думали, на верхнюю, а вышли на нижнюю. Непальцы на тропе показали нам данфи, птицу-символ Непала. К закату вернулись.</p><div class="thumbs hid"><button class="lbo th" type="button" hidden data-g="d0" data-full="photo/2026-11-28_01.jpg" data-m="photo/2026-11-28_01-760w.jpg" data-ms="photo/2026-11-28_01-760w.jpg 760w, photo/2026-11-28_01-1140w.jpg 1140w" data-w="1104" data-h="1472" data-pos="50% 12%" data-cap="Вершина на закате, внизу мулы" data-alt="Вершина на закате, внизу мулы" aria-label="Открыть фото"></button><button class="lbo th" type="button" hidden data-g="d0" data-full="photo/2026-11-28_17.jpg" data-m="photo/2026-11-28_17-760w.jpg" data-ms="photo/2026-11-28_17-760w.jpg 760w, photo/2026-11-28_17-1140w.jpg 1140w" data-w="1016" data-h="1354" data-pos="50% 55%" data-cap="Лестница к вершине в облаке" data-alt="Лестница к вершине в облаке" aria-label="Открыть фото"></button><button class="lbo th" type="button" hidden data-g="d0" data-full="photo/2026-11-28_04.jpg" data-m="photo/2026-11-28_04-760w.jpg" data-ms="photo/2026-11-28_04-760w.jpg 760w, photo/2026-11-28_04-1140w.jpg 1140w" data-w="1600" data-h="901" data-cap="Качели над обрывом, закат" data-alt="Качели над обрывом, закат" aria-label="Открыть фото"></button><button class="lbo th" type="button" hidden data-g="d0" data-full="photo/2026-11-28_06.jpg" data-m="photo/2026-11-28_06-760w.jpg" data-ms="photo/2026-11-28_06-760w.jpg 760w, photo/2026-11-28_06-1140w.jpg 1140w" data-w="1200" data-h="1600" data-pos="50% 70%" data-cap="Мул на закате" data-alt="Мул на закате" aria-label="Открыть фото"></button><button class="lbo th" type="button" hidden data-g="d0" data-full="photo/2026-11-28_14.jpg" data-m="photo/2026-11-28_14-760w.jpg" data-ms="photo/2026-11-28_14-760w.jpg 760w, photo/2026-11-28_14.jpg 1280w" data-w="1280" data-h="720" data-pos="62% 50%" data-cap="Млечный Путь над лоджем" data-alt="Млечный Путь над лоджем" aria-label="Открыть фото"></button><button class="lbo th" type="button" hidden data-g="d0" data-full="photo/2026-11-28_15.jpg" data-m="photo/2026-11-28_15-760w.jpg" data-ms="photo/2026-11-28_15-760w.jpg 760w, photo/2026-11-28_15.jpg 1280w" data-w="1280" data-h="720" data-pos="100% 50%" data-cap="Звёзды и огни долины" data-alt="Звёзды и огни долины" aria-label="Открыть фото"></button></div></div></article><article class="day" aria-label="27 ноября · день 6"><div class="phw"><button class="lbo slot ph" type="button" data-g="d1" data-full="photo/2026-11-27_01.jpg" data-cap="Какао на закате над облаками" aria-label="Открыть фото: Какао на закате над облаками"><img src="photo/2026-11-27_01-760w.jpg" srcset="photo/2026-11-27_01-760w.jpg 760w, photo/2026-11-27_01.jpg 1280w" sizes="82vw" loading="eager" decoding="async" width="1280" height="960" alt="Какао на закате над облаками"></button></div><p class="phcap" data-def="Какао на закате над облаками">Какао на закате над облаками</p><div class="dbody"><p class="dmeta">27 ноября · день 6 · Бадал-Данда, 3 250 м</p><h3>Лучший вид здесь</h3><p class="dtext">Попутчик, который спустился сверху, сказал, что лучший вид здесь. Остались. Алина: «Живём на облачке, из окна видно облачки».</p></div></article><article class="day" aria-label="26 ноября · день 5"><div class="phw" data-n="2"><button class="lbo slot ph" type="button" data-g="d2" data-full="photo/2026-11-26_01.jpg" data-cap="По дороге к Бадал-Данде" aria-label="Открыть фото: По дороге к Бадал-Данде"><img class="lz" data-src="photo/2026-11-26_01-760w.jpg" data-srcset="photo/2026-11-26_01-760w.jpg 760w, photo/2026-11-26_01-1140w.jpg 1140w" sizes="82vw" loading="lazy" decoding="async" width="1600" height="901" alt="По дороге к Бадал-Данде"></button><button class="pa pa-p" type="button" aria-label="Предыдущее фото"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="pa pa-n" type="button" aria-label="Следующее фото"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><span class="pc" aria-hidden="true">1 / 2</span><span class="pdt" aria-hidden="true"><i class=on></i><i></i></span></div><p class="phcap" data-def="По дороге к Бадал-Данде">По дороге к Бадал-Данде</p><div class="dbody"><p class="dmeta">26 ноября · день 5 · Бадал-Данда, 3 250 м</p><h3>Из облака на гребень</h3><p class="dtext">Шли вверх в облаке, к вечеру вышли на гребень, и под нами было море облаков. В лодже бильярд и блюз, Димина любимая музыка.</p><div class="thumbs hid"><button class="lbo th" type="button" hidden data-g="d2" data-full="photo/2026-11-26_02.jpg" data-m="photo/2026-11-26_02-760w.jpg" data-ms="photo/2026-11-26_02-760w.jpg 760w, photo/2026-11-26_02-1140w.jpg 1140w" data-w="1600" data-h="1200" data-cap="Вечер под гребнем, Бадал-Данда" data-alt="Вечер под гребнем, Бадал-Данда" aria-label="Открыть фото"></button></div></div></article><article class="day" aria-label="25 ноября · день 4"><div class="phw" data-n="3"><button class="lbo slot ph tall" type="button" data-g="d3" data-full="photo/2026-11-25_01.jpg" data-cap="Каменные ступени в мшистом лесу" aria-label="Открыть фото: Каменные ступени в мшистом лесу"><img class="lz" data-src="photo/2026-11-25_01-760w.jpg" data-srcset="photo/2026-11-25_01-760w.jpg 760w, photo/2026-11-25_01-1140w.jpg 1140w" sizes="82vw" loading="lazy" decoding="async" width="828" height="1472" alt="Каменные ступени в мшистом лесу"></button><button class="pa pa-p" type="button" aria-label="Предыдущее фото"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="pa pa-n" type="button" aria-label="Следующее фото"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><span class="pc" aria-hidden="true">1 / 3</span><span class="pdt" aria-hidden="true"><i class=on></i><i></i><i></i></span></div><p class="phcap" data-def="Каменные ступени в мшистом лесу">Каменные ступени в мшистом лесу</p><div class="dbody"><p class="dmeta">25 ноября · день 4 · лагерь в лесу, 2 440 м</p><h3>Выше, в лес</h3><p class="dtext">Поднялись в маленький тихий лагерь в лесу, на закате снимали бамбук. Комната на двоих 1 500 рупий, ≈ 850 ₽.</p><div class="thumbs hid"><button class="lbo th" type="button" hidden data-g="d3" data-full="photo/2026-11-25_02.jpg" data-m="photo/2026-11-25_02-760w.jpg" data-ms="photo/2026-11-25_02-760w.jpg 760w, photo/2026-11-25_02-1140w.jpg 1140w" data-w="860" data-h="1146" data-cap="Лес во мху между Форест-кэмпом и Лоу-кэмпом" data-alt="Лес во мху между Форест-кэмпом и Лоу-кэмпом" aria-label="Открыть фото"></button><button class="lbo th" type="button" hidden data-g="d3" data-full="photo/2026-11-25_04.jpg" data-m="photo/2026-11-25_04-760w.jpg" data-ms="photo/2026-11-25_04-760w.jpg 760w, photo/2026-11-25_04-1140w.jpg 1140w" data-w="1600" data-h="900" data-cap="Бамбук на закате у Рест-кэмпа" data-alt="Бамбук на закате у Рест-кэмпа" aria-label="Открыть фото"></button></div></div></article><article class="day" aria-label="24 ноября · день 3"><div class="phw"><button class="lbo slot ph" type="button" data-g="d4" data-full="photo/2026-11-24_01.jpg" data-cap="Рассвет над облаками, Австралийский лагерь" aria-label="Открыть фото: Рассвет над облаками, Австралийский лагерь"><img class="lz" data-src="photo/2026-11-24_01-760w.jpg" data-srcset="photo/2026-11-24_01-760w.jpg 760w, photo/2026-11-24_01-1140w.jpg 1140w" sizes="82vw" loading="lazy" decoding="async" width="1600" height="1200" alt="Рассвет над облаками, Австралийский лагерь"></button></div><p class="phcap" data-def="Рассвет над облаками, Австралийский лагерь">Рассвет над облаками, Австралийский лагерь</p><div class="dbody"><p class="dmeta">24 ноября · день 3 · лагерь на поляне, 2 060 м</p><h3>Придумали ритм</h3><p class="dtext">Вечером Дима надиктовал идею: «Один день ходьбы, один день сидеть в классном лагере». Отсюда и наш ритм.</p></div></article><article class="day" aria-label="22 ноября · день 1"><div class="phw"><button class="lbo slot ph" type="button" data-g="d5" data-full="photo/2026-11-22_01.jpg" data-cap="Палатки Австралийского лагеря на закате" aria-label="Открыть фото: Палатки Австралийского лагеря на закате"><img class="lz" data-src="photo/2026-11-22_01-760w.jpg" data-srcset="photo/2026-11-22_01-760w.jpg 760w, photo/2026-11-22_01-1140w.jpg 1140w" sizes="82vw" loading="lazy" decoding="async" width="1600" height="1200" alt="Палатки Австралийского лагеря на закате"></button></div><p class="phcap" data-def="Палатки Австралийского лагеря на закате">Палатки Австралийского лагеря на закате</p><div class="dbody"><p class="dmeta">22 ноября · день 1 · лагерь на поляне, 2 060 м</p><h3>Вышли на тропу</h3><p class="dtext">Такси из Покхары до Канде 2 000 рупий, дальше час-полтора пешком вверх. Рюкзаки помогает нести носильщик.</p></div></article><article class="day pre" aria-label="До тропы"><div class="phw" data-n="5"><button class="lbo slot ph" type="button" data-g="pre" data-full="photo/galereya_03.jpg" data-cap="Молитвенные флажки на закате" aria-label="Открыть фото: Молитвенные флажки на закате"><img class="lz" data-src="photo/galereya_03-760w.jpg" data-srcset="photo/galereya_03-760w.jpg 760w, photo/galereya_03-1140w.jpg 1140w" sizes="82vw" loading="lazy" decoding="async" width="1600" height="900" alt="Молитвенные флажки на закате"></button><button class="pa pa-p" type="button" aria-label="Предыдущее фото"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="pa pa-n" type="button" aria-label="Следующее фото"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><span class="pc" aria-hidden="true">1 / 5</span><span class="pdt" aria-hidden="true"><i class=on></i><i></i><i></i><i></i><i></i></span></div><p class="phcap" data-def="Молитвенные флажки на закате">Молитвенные флажки на закате</p><div class="dbody"><p class="dmeta">19–21 ноября · Покхара, город у озера, 830 м</p><h3>До тропы</h3><ul class="prelist"><li><span class="pd">19 ноября</span>Автобусом в Покхару</li><li><span class="pd">20 ноября</span>Разрешения на трек и еда в дорогу</li><li><span class="pd">21 ноября</span>Лодка по озеру, тёплые вещи, носильщик</li></ul><div class="thumbs hid"><button class="lbo th" type="button" hidden data-g="pre" data-full="photo/galereya_04.jpg" data-m="photo/galereya_04-760w.jpg" data-ms="photo/galereya_04-760w.jpg 760w, photo/galereya_04-1140w.jpg 1140w" data-w="1600" data-h="900" data-cap="Молитвенные флажки на закате" data-alt="Молитвенные флажки на закате, кадр 2" aria-label="Открыть фото"></button><button class="lbo th" type="button" hidden data-g="pre" data-full="photo/galereya_05.jpg" data-m="photo/galereya_05-760w.jpg" data-ms="photo/galereya_05-760w.jpg 760w, photo/galereya_05-1140w.jpg 1140w" data-w="900" data-h="1600" data-cap="Катманду в огнях, до выхода на тропу" data-alt="Катманду в огнях, до выхода на тропу" aria-label="Открыть фото"></button><button class="lbo th" type="button" hidden data-g="pre" data-full="photo/galereya_06.jpg" data-m="photo/galereya_06-760w.jpg" data-ms="photo/galereya_06-760w.jpg 760w, photo/galereya_06-1140w.jpg 1140w" data-w="1600" data-h="900" data-cap="Катманду в огнях, до выхода на тропу" data-alt="Катманду в огнях, до выхода на тропу, кадр 2" aria-label="Открыть фото"></button><button class="lbo th" type="button" hidden data-g="pre" data-full="photo/galereya_07.jpg" data-m="photo/galereya_07-760w.jpg" data-ms="photo/galereya_07-760w.jpg 760w, photo/galereya_07-1140w.jpg 1140w" data-w="900" data-h="1600" data-cap="В монастыре" data-alt="В монастыре" aria-label="Открыть фото"></button></div></div></article></div>
+<div class="car" id="car" tabindex="0" aria-label="Дни, сначала сегодняшний"><article class="day cur" aria-label="28 ноября · день 7"><div class="phw" data-n="7"><button class="lbo slot ph" type="button" data-g="d0" data-full="photo/2026-11-28_02.jpg" data-cap="Мулы на склоне, вечер" aria-label="Открыть фото: Мулы на склоне, вечер"><img src="photo/2026-11-28_02-760w.jpg" srcset="photo/2026-11-28_02-760w.jpg 760w, photo/2026-11-28_02-1140w.jpg 1140w" sizes="82vw" loading="eager" decoding="async" fetchpriority="high" width="1472" height="829" alt="Мулы на склоне, вечер"><span class="pz" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5"/></svg></span></button><button class="pa pa-p" type="button" aria-label="Предыдущее фото"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="pa pa-n" type="button" aria-label="Следующее фото"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><span class="pc" aria-hidden="true">1 / 7</span><span class="pdt" aria-hidden="true"><i class=on></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><p class="phcap" data-def="Мулы на склоне, вечер">Мулы на склоне, вечер</p><div class="dbody"><p class="dmeta">28 ноября · день 7 · Бадал-Данда, 3 250 м · <b class=new>новое</b></p><h3>Налегке к смотровой</h3><p class="dtext">Пошли к смотровой: думали, на верхнюю, а вышли на нижнюю. Непальцы на тропе показали нам данфи, птицу-символ Непала. К закату вернулись.</p><div class="thumbs hid"><button class="lbo th" type="button" hidden data-g="d0" data-full="photo/2026-11-28_01.jpg" data-m="photo/2026-11-28_01-760w.jpg" data-ms="photo/2026-11-28_01-760w.jpg 699w, photo/2026-11-28_01-1140w.jpg 888w" data-w="1104" data-h="1472" data-pos="50% 12%" data-cap="Вершина на закате, внизу мулы" data-alt="Вершина на закате, внизу мулы" aria-label="Открыть фото"></button><button class="lbo th" type="button" hidden data-g="d0" data-full="photo/2026-11-28_17.jpg" data-m="photo/2026-11-28_17-760w.jpg" data-ms="photo/2026-11-28_17-760w.jpg 643w, photo/2026-11-28_17-1140w.jpg 752w" data-w="1016" data-h="1354" data-pos="50% 55%" data-cap="Лестница к вершине в облаке" data-alt="Лестница к вершине в облаке" aria-label="Открыть фото"></button><button class="lbo th" type="button" hidden data-g="d0" data-full="photo/2026-11-28_04.jpg" data-m="photo/2026-11-28_04-760w.jpg" data-ms="photo/2026-11-28_04-760w.jpg 760w, photo/2026-11-28_04-1140w.jpg 1140w" data-w="1600" data-h="901" data-cap="Качели над обрывом, закат" data-alt="Качели над обрывом, закат" aria-label="Открыть фото"></button><button class="lbo th" type="button" hidden data-g="d0" data-full="photo/2026-11-28_06.jpg" data-m="photo/2026-11-28_06-760w.jpg" data-ms="photo/2026-11-28_06-760w.jpg 760w, photo/2026-11-28_06-1140w.jpg 1140w" data-w="1200" data-h="1600" data-pos="50% 70%" data-cap="Мул на закате" data-alt="Мул на закате" aria-label="Открыть фото"></button><button class="lbo th" type="button" hidden data-g="d0" data-full="photo/2026-11-28_14.jpg" data-m="photo/2026-11-28_14-760w.jpg" data-ms="photo/2026-11-28_14-760w.jpg 760w, photo/2026-11-28_14.jpg 1280w" data-w="1280" data-h="720" data-pos="62% 50%" data-cap="Млечный Путь над лоджем" data-alt="Млечный Путь над лоджем" aria-label="Открыть фото"></button><button class="lbo th" type="button" hidden data-g="d0" data-full="photo/2026-11-28_15.jpg" data-m="photo/2026-11-28_15-760w.jpg" data-ms="photo/2026-11-28_15-760w.jpg 760w, photo/2026-11-28_15.jpg 1280w" data-w="1280" data-h="720" data-pos="100% 50%" data-cap="Звёзды и огни долины" data-alt="Звёзды и огни долины" aria-label="Открыть фото"></button></div></div></article><article class="day" aria-label="27 ноября · день 6"><div class="phw"><button class="lbo slot ph" type="button" data-g="d1" data-full="photo/2026-11-27_01.jpg" data-cap="Какао на закате над облаками" aria-label="Открыть фото: Какао на закате над облаками"><img src="photo/2026-11-27_01-760w.jpg" srcset="photo/2026-11-27_01-760w.jpg 760w, photo/2026-11-27_01.jpg 1280w" sizes="82vw" loading="eager" decoding="async" width="1280" height="960" alt="Какао на закате над облаками"><span class="pz" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5"/></svg></span></button></div><p class="phcap" data-def="Какао на закате над облаками">Какао на закате над облаками</p><div class="dbody"><p class="dmeta">27 ноября · день 6 · Бадал-Данда, 3 250 м</p><h3>Лучший вид здесь</h3><p class="dtext">Попутчик, который спустился сверху, сказал, что лучший вид здесь. Остались. Алина: «Живём на облачке, из окна видно облачки».</p></div></article><article class="day" aria-label="26 ноября · день 5"><div class="phw" data-n="2"><button class="lbo slot ph" type="button" data-g="d2" data-full="photo/2026-11-26_01.jpg" data-cap="По дороге к Бадал-Данде" aria-label="Открыть фото: По дороге к Бадал-Данде"><img class="lz" data-src="photo/2026-11-26_01-760w.jpg" data-srcset="photo/2026-11-26_01-760w.jpg 760w, photo/2026-11-26_01-1140w.jpg 1140w" sizes="82vw" loading="lazy" decoding="async" width="1600" height="901" alt="По дороге к Бадал-Данде"><span class="pz" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5"/></svg></span></button><button class="pa pa-p" type="button" aria-label="Предыдущее фото"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="pa pa-n" type="button" aria-label="Следующее фото"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><span class="pc" aria-hidden="true">1 / 2</span><span class="pdt" aria-hidden="true"><i class=on></i><i></i></span></div><p class="phcap" data-def="По дороге к Бадал-Данде">По дороге к Бадал-Данде</p><div class="dbody"><p class="dmeta">26 ноября · день 5 · Бадал-Данда, 3 250 м</p><h3>Из облака на гребень</h3><p class="dtext">Шли вверх в облаке, к вечеру вышли на гребень, и под нами было море облаков. В лодже бильярд и блюз, Димина любимая музыка.</p><div class="thumbs hid"><button class="lbo th" type="button" hidden data-g="d2" data-full="photo/2026-11-26_02.jpg" data-m="photo/2026-11-26_02-760w.jpg" data-ms="photo/2026-11-26_02-760w.jpg 760w, photo/2026-11-26_02-1140w.jpg 1140w" data-w="1600" data-h="1200" data-cap="Вечер под гребнем, Бадал-Данда" data-alt="Вечер под гребнем, Бадал-Данда" aria-label="Открыть фото"></button></div></div></article><article class="day" aria-label="25 ноября · день 4"><div class="phw" data-n="3"><button class="lbo slot ph tall" type="button" data-g="d3" data-full="photo/2026-11-25_01.jpg" data-cap="Каменные ступени в мшистом лесу" aria-label="Открыть фото: Каменные ступени в мшистом лесу"><img class="lz" data-src="photo/2026-11-25_01-760w.jpg" data-srcset="photo/2026-11-25_01-760w.jpg 501w, photo/2026-11-25_01-1140w.jpg 645w" sizes="82vw" loading="lazy" decoding="async" width="828" height="1472" alt="Каменные ступени в мшистом лесу"><span class="pz" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5"/></svg></span></button><button class="pa pa-p" type="button" aria-label="Предыдущее фото"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="pa pa-n" type="button" aria-label="Следующее фото"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><span class="pc" aria-hidden="true">1 / 3</span><span class="pdt" aria-hidden="true"><i class=on></i><i></i><i></i></span></div><p class="phcap" data-def="Каменные ступени в мшистом лесу">Каменные ступени в мшистом лесу</p><div class="dbody"><p class="dmeta">25 ноября · день 4 · лагерь в лесу, 2 440 м</p><h3>Выше, в лес</h3><p class="dtext">Поднялись в маленький тихий лагерь в лесу, на закате снимали бамбук. Комната на двоих 1 500 рупий, ≈ 850 ₽.</p><div class="thumbs hid"><button class="lbo th" type="button" hidden data-g="d3" data-full="photo/2026-11-25_02.jpg" data-m="photo/2026-11-25_02-760w.jpg" data-ms="photo/2026-11-25_02-760w.jpg 545w, photo/2026-11-25_02-1140w.jpg 692w" data-w="860" data-h="1146" data-cap="Лес во мху между Форест-кэмпом и Лоу-кэмпом" data-alt="Лес во мху между Форест-кэмпом и Лоу-кэмпом" aria-label="Открыть фото"></button><button class="lbo th" type="button" hidden data-g="d3" data-full="photo/2026-11-25_04.jpg" data-m="photo/2026-11-25_04-760w.jpg" data-ms="photo/2026-11-25_04-760w.jpg 760w, photo/2026-11-25_04-1140w.jpg 1140w" data-w="1600" data-h="900" data-cap="Бамбук на закате у Рест-кэмпа" data-alt="Бамбук на закате у Рест-кэмпа" aria-label="Открыть фото"></button></div></div></article><article class="day" aria-label="24 ноября · день 3"><div class="phw"><button class="lbo slot ph" type="button" data-g="d4" data-full="photo/2026-11-24_01.jpg" data-cap="Рассвет над облаками, Австралийский лагерь" aria-label="Открыть фото: Рассвет над облаками, Австралийский лагерь"><img class="lz" data-src="photo/2026-11-24_01-760w.jpg" data-srcset="photo/2026-11-24_01-760w.jpg 760w, photo/2026-11-24_01-1140w.jpg 1140w" sizes="82vw" loading="lazy" decoding="async" width="1600" height="1200" alt="Рассвет над облаками, Австралийский лагерь"><span class="pz" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5"/></svg></span></button></div><p class="phcap" data-def="Рассвет над облаками, Австралийский лагерь">Рассвет над облаками, Австралийский лагерь</p><div class="dbody"><p class="dmeta">24 ноября · день 3 · лагерь на поляне, 2 060 м</p><h3>Придумали ритм</h3><p class="dtext">Вечером Дима надиктовал идею: «Один день ходьбы, один день сидеть в классном лагере». Отсюда и наш ритм.</p></div></article><article class="day" aria-label="22 ноября · день 1"><div class="phw"><button class="lbo slot ph" type="button" data-g="d5" data-full="photo/2026-11-22_01.jpg" data-cap="Палатки Австралийского лагеря на закате" aria-label="Открыть фото: Палатки Австралийского лагеря на закате"><img class="lz" data-src="photo/2026-11-22_01-760w.jpg" data-srcset="photo/2026-11-22_01-760w.jpg 760w, photo/2026-11-22_01-1140w.jpg 1140w" sizes="82vw" loading="lazy" decoding="async" width="1600" height="1200" alt="Палатки Австралийского лагеря на закате"><span class="pz" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5"/></svg></span></button></div><p class="phcap" data-def="Палатки Австралийского лагеря на закате">Палатки Австралийского лагеря на закате</p><div class="dbody"><p class="dmeta">22 ноября · день 1 · лагерь на поляне, 2 060 м</p><h3>Вышли на тропу</h3><p class="dtext">Такси из Покхары до Канде 2 000 рупий, дальше час-полтора пешком вверх. Рюкзаки помогает нести носильщик.</p></div></article><article class="day pre" aria-label="До тропы"><div class="phw" data-n="5"><button class="lbo slot ph" type="button" data-g="pre" data-full="photo/galereya_03.jpg" data-cap="Молитвенные флажки на закате" aria-label="Открыть фото: Молитвенные флажки на закате"><img class="lz" data-src="photo/galereya_03-760w.jpg" data-srcset="photo/galereya_03-760w.jpg 760w, photo/galereya_03-1140w.jpg 1140w" sizes="82vw" loading="lazy" decoding="async" width="1600" height="900" alt="Молитвенные флажки на закате"><span class="pz" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5"/></svg></span></button><button class="pa pa-p" type="button" aria-label="Предыдущее фото"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="pa pa-n" type="button" aria-label="Следующее фото"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><span class="pc" aria-hidden="true">1 / 5</span><span class="pdt" aria-hidden="true"><i class=on></i><i></i><i></i><i></i><i></i></span></div><p class="phcap" data-def="Молитвенные флажки на закате">Молитвенные флажки на закате</p><div class="dbody"><p class="dmeta">19–21 ноября · Покхара, город у озера, 830 м</p><h3>До тропы</h3><ul class="prelist"><li><span class="pd">19 ноября</span>Автобусом в Покхару</li><li><span class="pd">20 ноября</span>Разрешения на трек и еда в дорогу</li><li><span class="pd">21 ноября</span>Лодка по озеру, тёплые вещи, носильщик</li></ul><div class="thumbs hid"><button class="lbo th" type="button" hidden data-g="pre" data-full="photo/galereya_04.jpg" data-m="photo/galereya_04-760w.jpg" data-ms="photo/galereya_04-760w.jpg 760w, photo/galereya_04-1140w.jpg 1140w" data-w="1600" data-h="900" data-cap="Молитвенные флажки на закате" data-alt="Молитвенные флажки на закате, кадр 2" aria-label="Открыть фото"></button><button class="lbo th" type="button" hidden data-g="pre" data-full="photo/galereya_05.jpg" data-m="photo/galereya_05-760w.jpg" data-ms="photo/galereya_05-760w.jpg 760w, photo/galereya_05-1140w.jpg 900w" data-w="900" data-h="1600" data-cap="Катманду в огнях, до выхода на тропу" data-alt="Катманду в огнях, до выхода на тропу" aria-label="Открыть фото"></button><button class="lbo th" type="button" hidden data-g="pre" data-full="photo/galereya_06.jpg" data-m="photo/galereya_06-760w.jpg" data-ms="photo/galereya_06-760w.jpg 760w, photo/galereya_06-1140w.jpg 1140w" data-w="1600" data-h="900" data-cap="Катманду в огнях, до выхода на тропу" data-alt="Катманду в огнях, до выхода на тропу, кадр 2" aria-label="Открыть фото"></button><button class="lbo th" type="button" hidden data-g="pre" data-full="photo/galereya_07.jpg" data-m="photo/galereya_07-760w.jpg" data-ms="photo/galereya_07-760w.jpg 760w, photo/galereya_07-1140w.jpg 900w" data-w="900" data-h="1600" data-cap="В монастыре" data-alt="В монастыре" aria-label="Открыть фото"></button></div></div></article></div>
 </section>
 <section class="scr ahead13" id="впереди" data-bar>
 <div class="in"><h2>Что дальше</h2>
@@ -553,7 +572,7 @@ html{scroll-snap-type:y proximity}
 <p class="sm cr13">Кадры в «Что дальше»: Викисклад <a class="ext" href="https://commons.wikimedia.org/wiki/File:Forest_Camp_.._The_way_to_Maardi_Himal.jpg" target="_blank" rel="noopener" title="Binayaksha Sharma, CC BY-SA 4.0" aria-label="Binayaksha Sharma">1</a> <a class="ext" href="https://commons.wikimedia.org/wiki/File:Landruk-20-Terrassen-2013-gje.jpg" target="_blank" rel="noopener" title="Gerd Eichmann, CC BY-SA 4.0" aria-label="Gerd Eichmann">2</a> <a class="ext" href="https://commons.wikimedia.org/wiki/File:Jhinudanda-10-Schneeruecken-2013-gje.jpg" target="_blank" rel="noopener" title="Gerd Eichmann, CC BY-SA 4.0" aria-label="Gerd Eichmann">3</a></p>
 </div></section>
 </main>
-<div class="lb" id="lb" hidden tabindex="-1" role="dialog" aria-modal="true" aria-label="Фото крупно"><figure class="lb-f"><div class="lb-w"><img id="lb-img" alt=""><button class="lb-b lb-p" type="button" aria-label="Предыдущее фото"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="lb-b lb-n" type="button" aria-label="Следующее фото"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><figcaption id="lb-cap"></figcaption><p class="lb-c" id="lb-c" aria-live="polite"></p><p class="lb-d" id="lb-d" aria-hidden="true"></p></figure><button class="lb-b lb-x" type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="lb" id="lb" hidden tabindex="-1" role="dialog" aria-modal="true" aria-label="Фото крупно"><figure class="lb-f"><div class="lb-w"><div class="lb-s"><img id="lb-img" alt=""></div><button class="lb-b lb-p" type="button" aria-label="Предыдущее фото"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="lb-b lb-n" type="button" aria-label="Следующее фото"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><figcaption id="lb-cap"></figcaption><p class="lb-c" id="lb-c" aria-live="polite"></p><p class="lb-d" id="lb-d" aria-hidden="true"></p></figure><button class="lb-b lb-x" type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <script>
 (function(){
   var root=document.documentElement;
@@ -603,8 +622,9 @@ html{scroll-snap-type:y proximity}
         bx=lb.querySelector('.lb-x'),bp=lb.querySelector('.lb-p'),bn=lb.querySelector('.lb-n'),list=[],k=0,from=null,pushed=false;
     function show(){
       var o=list[k],im=o.querySelector('img');
-      li.removeAttribute('src');li.width=+(im?im.getAttribute('width'):o.getAttribute('data-w'))||0;li.height=+(im?im.getAttribute('height'):o.getAttribute('data-h'))||0;
-      li.src=full(o.getAttribute('data-full'))||(im&&(im.getAttribute('src')||im.getAttribute('data-src')))||'';li.alt=im?im.alt||'':o.getAttribute('data-alt')||'';lc.textContent=o.getAttribute('data-cap')||'';lc.hidden=!lc.textContent;
+      li.removeAttribute('src');li.width=+(o.getAttribute('data-w')||(im&&im.getAttribute('width')))||0;li.height=+(o.getAttribute('data-h')||(im&&im.getAttribute('height')))||0;
+      var rw=+li.width,rh=+li.height,pano=rw&&rh&&rw/rh>1.9;lb.classList.toggle('pano',!!pano);if(li.parentNode)li.parentNode.scrollLeft=0;
+      li.src=full(o.getAttribute('data-full'))||(im&&(im.getAttribute('src')||im.getAttribute('data-src')))||'';li.alt=o.getAttribute('data-alt')||(im?im.alt||'':'');lc.textContent=o.getAttribute('data-cap')||'';lc.hidden=!lc.textContent;
       ln.textContent=list.length>1?(k+1)+' / '+list.length:'';lb.classList.toggle('one',list.length<2);
       var ld_=document.getElementById('lb-d');if(ld_){var h_='';for(var j=0;j<Math.min(list.length,7)&&list.length>1;j++)h_+='<i'+(j===Math.min(k,6)?' class="on"':'')+'></i>';ld_.innerHTML=h_}
     }
@@ -635,35 +655,78 @@ html{scroll-snap-type:y proximity}
       else if(e.key==='Tab'){var f=[bx,bp,bn].filter(function(b){return b.offsetParent!==null}),i=f.indexOf(document.activeElement);
         e.preventDefault();f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus()}
     });
-    var x0=null,y0=0;
-    lb.addEventListener('touchstart',function(e){if(e.touches.length===1){x0=e.touches[0].clientX;y0=e.touches[0].clientY}else x0=null},{passive:true});
+    var x0=null,y0=0,ps=null,pl=0;
+    lb.addEventListener('touchstart',function(e){if(e.touches.length===1){x0=e.touches[0].clientX;y0=e.touches[0].clientY;
+      ps=lb.classList.contains('pano')&&e.target.closest&&e.target.closest('.lb-s');pl=ps?ps.scrollLeft:0}else x0=null},{passive:true});
     lb.addEventListener('touchend',function(e){
       if(x0===null)return;var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;
+      if(ps&&Math.abs(dx)>Math.abs(dy)&&!((dx<0&&pl>=ps.scrollWidth-ps.clientWidth-2)||(dx>0&&pl<=2)))return;
       if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.2)go(dx<0?1:-1);
       else if(dy>90&&dy>Math.abs(dx)*1.5)close(false);
     },{passive:true});
   }
   /* якорь на свёрнутый блок (цены): раскрыть его */
   document.addEventListener('click',function(e){var l=e.target.closest&&e.target.closest('a[href^="#"]');if(!l)return;var t=document.getElementById(decodeURIComponent(l.getAttribute('href').slice(1)));if(t&&t.tagName==='DETAILS')t.open=true});
-  /* v21: кадры дня листаются прямо в карточке — стрелками ‹ › и точками. Жесты по фото не трогаем: свайп по карточке листает дни. */
+  /* v23: бокс кадра в рамке — подрезка ≤ 8 % с каждой стороны по длинной оси (точка «кадр»), иначе поля с растушёвкой; панорама — проезд */
+  var PAN=1.9,CUT=0.84,RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,
+      CQ=!!(window.CSS&&CSS.supports&&CSS.supports('width','1cqw'));
+  function fit(im,r,pos){
+    var s=im.parentNode,F=s.clientWidth/(s.clientHeight||1);if(!r||!s.clientHeight)return;
+    var pan=r>PAN&&r/F>1.25&&!RM&&CQ;
+    var st=im.style,w=1,h=1;im.classList.toggle('pan',pan);
+    if(!pan){if(r>F){if(r*CUT>F)h=F/(r*CUT)}else if(r/CUT<F)w=r/(CUT*F)}
+    st.width=pan?'':w*100+'%';st.height=pan?'':h*100+'%';st.left=pan?'':(1-w)*50+'%';st.top=pan?'':(1-h)*50+'%';
+    im.classList.toggle('fy',h<.995);im.classList.toggle('fx',w<.995);st.objectPosition=!pan&&pos?pos:'';
+    if(pan){im.style.setProperty('--pd',Math.min(36,Math.max(10,(r/F-1)*6)).toFixed(1)+'s');im.sizes=Math.ceil(s.clientHeight*r)+'px'}
+  }
+  function bgOf(im){var s=im.parentNode,u=im.currentSrc||im.getAttribute('src');if(u&&im.naturalWidth)s.style.setProperty('--bgi','url("'+u.replace(/"/g,'%22')+'")')}
+  var SL=[].map.call(document.querySelectorAll('.past .slot.ph'),function(s){var im=s.querySelector('img');if(!im)return null;
+    im.setAttribute('draggable','false');
+    var o={im:im,r:(+im.getAttribute('width')||4)/(+im.getAttribute('height')||3),pos:im.style.objectPosition};fit(im,o.r,o.pos);
+    im.addEventListener('load',function(){bgOf(im)});if(im.complete&&im.naturalWidth)bgOf(im);
+    return o}).filter(Boolean);
+  var rT=0;window.addEventListener('resize',function(){clearTimeout(rT);rT=setTimeout(function(){SL.forEach(function(o){fit(o.im,o.r,o.pos)})},120)});
+  /* кадры дня: стрелки, точки, свайп по фото (pan-y); за краем — соседний день */
   [].forEach.call(document.querySelectorAll('.phw[data-n]'),function(w){
     var slot=w.querySelector('.slot'),im=slot.querySelector('img'),fr=[].slice.call(document.querySelectorAll('.lbo[data-g="'+slot.getAttribute('data-g')+'"]')),kf=0,
         pc=w.querySelector('.pc'),dots=w.querySelectorAll('.pdt i'),cap=w.parentNode.querySelector('.phcap'),
-        first={src:im.getAttribute('src')||im.getAttribute('data-src'),ss:im.getAttribute('srcset')||im.getAttribute('data-srcset')||'',pos:im.style.objectPosition,alt:im.alt};
-    function srcOf(i){var b=fr[i];return i===0?first:{src:b.getAttribute('data-m')||full(b.getAttribute('data-full')),ss:b.getAttribute('data-ms')||'',pos:b.getAttribute('data-pos')||'',alt:b.getAttribute('data-alt')||''}}
+        o=SL.filter(function(x){return x.im===im})[0]||{im:im,r:1},
+        first={src:im.getAttribute('src')||im.getAttribute('data-src'),ss:im.getAttribute('srcset')||im.getAttribute('data-srcset')||'',pos:o.pos||'',alt:im.alt,w:im.getAttribute('width'),h:im.getAttribute('height')};
+    slot.setAttribute('data-w',first.w||'');slot.setAttribute('data-h',first.h||'');slot.setAttribute('data-alt',first.alt||'');
+    function srcOf(i){var b=fr[i];return i===0?first:{src:b.getAttribute('data-m')||full(b.getAttribute('data-full')),ss:b.getAttribute('data-ms')||'',pos:b.getAttribute('data-pos')||'',alt:b.getAttribute('data-alt')||'',w:b.getAttribute('data-w'),h:b.getAttribute('data-h')}}
     function pre(i){var s=srcOf(i),t=new Image();if(s.ss){t.sizes='82vw';t.srcset=s.ss}t.src=s.src}   /* следующий кадр — заранее */
-    function set(i){
+    function set(i,dir){
       kf=(i+fr.length)%fr.length;var s=srcOf(kf),dk=im.getAttribute('data-k');
       if(dk){PHM[dk]=PHM[dk]||im.getAttribute('src');im.removeAttribute('data-k')}   /* просмотр со вшитыми фото: первый кадр остаётся доступен просмотрщику */
-      im.classList.remove('lz');im.removeAttribute('srcset');if(s.ss)im.srcset=s.ss;im.src=s.src;im.style.objectPosition=s.pos||'';im.alt=s.alt;
+      im.classList.remove('lz');im.removeAttribute('srcset');if(s.w&&s.h){im.setAttribute('width',s.w);im.setAttribute('height',s.h)}
+      o.r=(+s.w||4)/(+s.h||3);o.pos=s.pos||'';im.sizes='82vw';fit(im,o.r,o.pos);
+      if(s.ss)im.srcset=s.ss;im.src=s.src;im.alt=s.alt;
+      if(dir&&!RM&&im.animate)im.animate([{transform:'translateX('+(dir*36)+'px)',opacity:.35},{transform:'none',opacity:1}],{duration:240,easing:'ease-out'});
       w.setAttribute('data-k',kf);if(pc)pc.textContent=(kf+1)+' / '+fr.length;
       [].forEach.call(dots,function(d,j){d.className=j===Math.min(kf,dots.length-1)?'on':''});
       if(cap)cap.textContent=fr[kf].getAttribute('data-cap')||cap.getAttribute('data-def')||'';
       pre((kf+1)%fr.length);
     }
-    w.querySelector('.pa-n').addEventListener('click',function(e){e.preventDefault();e.stopPropagation();set(kf+1)});
-    w.querySelector('.pa-p').addEventListener('click',function(e){e.preventDefault();e.stopPropagation();set(kf-1)});
-    [].forEach.call(dots,function(d,j){d.addEventListener('click',function(e){e.stopPropagation();if(j<fr.length)set(j)})});
+    w.querySelector('.pa-n').addEventListener('click',function(e){e.preventDefault();e.stopPropagation();set(kf+1,1)});
+    w.querySelector('.pa-p').addEventListener('click',function(e){e.preventDefault();e.stopPropagation();set(kf-1,-1)});
+    [].forEach.call(dots,function(d,j){d.addEventListener('click',function(e){e.stopPropagation();if(j<fr.length)set(j,j>kf?1:-1)})});
+    var pid=null,x0=0,y0=0,t0=0,dx=0,drag=false,moved=0;
+    function day(d){var c=w.closest('.day'),n=d>0?c.nextElementSibling:c.previousElementSibling,car_=c.parentNode;
+      if(!n||car_.classList.contains('list'))return false;
+      car_.scrollTo({left:n.offsetLeft-car_.offsetLeft-(parseFloat(getComputedStyle(car_).paddingLeft)||0),behavior:RM?'auto':'smooth'});return true}
+    function back(){im.style.transition='transform .2s ease-out';im.style.transform=''}
+    slot.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse'&&e.button!==0)return;pid=e.pointerId;x0=e.clientX;y0=e.clientY;t0=Date.now();dx=0;drag=false});
+    slot.addEventListener('pointermove',function(e){if(e.pointerId!==pid)return;var mx=e.clientX-x0,my=e.clientY-y0;
+      if(!drag){if(Math.abs(mx)>8&&Math.abs(mx)>Math.abs(my)*1.1){drag=true;try{slot.setPointerCapture(pid)}catch(_){}}else if(Math.abs(my)>10){pid=null;return}else return}
+      dx=mx;var edge=(kf===fr.length-1&&dx<0)||(kf===0&&dx>0);im.style.transition='none';im.style.transform='translateX('+(edge?dx*.35:dx)+'px)'});
+    function up(e){if(e.pointerId!==pid)return;pid=null;if(!drag)return;drag=false;moved=Date.now();
+      var W_=slot.clientWidth,fast=Math.abs(dx)>30&&Date.now()-t0<260,go_=Math.abs(dx)>W_*.15||fast,d=dx<0?1:-1;
+      if(!go_||e.type==='pointercancel'){back();return}
+      im.style.transition='none';im.style.transform='';
+      if((d>0&&kf===fr.length-1)||(d<0&&kf===0)){if(!day(d))back();return}
+      set(kf+d,d)}
+    slot.addEventListener('pointerup',up);slot.addEventListener('pointercancel',up);
+    slot.addEventListener('click',function(e){if(Date.now()-moved<400){e.preventDefault();e.stopPropagation()}},true);
   });
   /* «Скопировать» у реквизитов */
   [].forEach.call(document.querySelectorAll('[data-copy]'),function(b){b.addEventListener('click',function(){
