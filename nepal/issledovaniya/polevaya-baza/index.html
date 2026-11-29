@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Полевая база</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Lora:ital,wght@0,400;0,600;1,400&family=PT+Mono&display=swap">
+<style>
+/* Раскладка: полевой журнал. Тёмный мох как у лендинга Кольца; итог конструктора лежит бумажным ярлыком справа и идёт за чтением. */
+:root{
+  color-scheme:dark;
+  --night:#0D1613; --moss:#15241F; --moss-2:#1C2F28; --line:#3C5149; --mist:#9DB2A6; --chalk:#EDEADF; --chalk-soft:#C9CDBF;
+  --ember:#96402C; --ember-hi:#E29A7C; --paper:#E8DEC5; --paper-2:#DCCFAF; --paper-ink:#2B241B; --paper-pencil:#6A5B47;
+  --ok:#8FCB8A; --city:#4E8C7E; --trek:#D9A441;
+  --display:"Amatic SC","Marker Felt",cursive; --body:"Lora",Georgia,serif; --mono:"PT Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+body{background:var(--night);color:var(--chalk);font-family:var(--body);font-size:17px;line-height:1.55}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--ember-hi)}
+h1,h2,h3{margin:0;text-wrap:balance}
+h1{font-family:var(--display);font-size:clamp(3.4rem,9vw,6rem);line-height:.95;letter-spacing:.01em}
+h2{font-family:var(--display);font-size:clamp(2.3rem,5vw,3.2rem);line-height:1}
+h3{font-family:var(--body);font-weight:600;font-size:1.05rem}
+.mono{font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mist)}
+p{margin:0}
+.lead{max-width:62ch;color:var(--chalk-soft)}
+button,input{font:inherit}
+:focus-visible{outline:2px solid var(--ember-hi);outline-offset:2px}
+
+.top{background:linear-gradient(180deg,var(--moss) 0%,var(--night) 100%);border-bottom:1px solid var(--line)}
+.top .wrap{padding-block:44px 30px;display:grid;gap:18px}
+.now{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.tagcard{flex:1 1 280px;min-width:0;background:var(--paper);color:var(--paper-ink);padding:12px 16px 14px;border-radius:3px;transform:rotate(-.4deg);box-shadow:0 6px 18px rgba(0,0,0,.35);text-decoration:none;display:block}
+.tagcard:nth-child(2){transform:rotate(.5deg)}
+.tagcard .mono{color:var(--paper-pencil)}
+.tagcard b{display:block;font-family:var(--display);font-size:1.9rem;line-height:1.05}
+.tagcard span{font-size:.92rem;color:var(--paper-pencil)}
+nav.jump{display:flex;flex-wrap:wrap;gap:8px 18px}
+nav.jump a{font-family:var(--mono);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--chalk-soft);text-decoration:none;border-bottom:1px dashed var(--line);padding-bottom:2px}
+nav.jump a:hover{color:var(--chalk);border-color:var(--ember-hi)}
+
+section .wrap{padding-block:48px 8px}
+.sec-head{display:grid;gap:10px;margin-bottom:22px}
+
+/* конструктор */
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.presets button{background:var(--moss-2);color:var(--chalk);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;font-size:.92rem}
+.presets button[aria-pressed="true"]{background:var(--ember);border-color:var(--ember)}
+.presets button:hover{border-color:var(--ember-hi)}
+.build{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:26px;align-items:start}
+.blocks{display:grid;gap:10px;min-width:0}
+.blk{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:start;background:var(--moss);border:1px solid var(--line);border-radius:6px;padding:12px 14px;cursor:pointer}
+.blk:hover{border-color:var(--mist)}
+.blk.on{background:var(--moss-2);border-color:var(--trek)}
+.blk input{margin:5px 0 0;width:18px;height:18px;accent-color:var(--trek)}
+.blk .nm{font-weight:600}
+.blk .sb{display:block;font-family:var(--mono);font-size:.72rem;letter-spacing:.04em;color:var(--mist);text-transform:uppercase}
+.blk .tx{grid-column:2/4;font-size:.93rem;color:var(--chalk-soft)}
+.blk .pr{font-family:var(--mono);font-size:.86rem;color:var(--chalk);white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+.blk .pr small{display:block;color:var(--mist);font-size:.7rem}
+.sub-h{margin:16px 0 2px}
+.ex{grid-template-columns:auto minmax(0,1fr) auto;padding:9px 14px}
+.ex.on{border-color:var(--city)}
+.ex input{accent-color:var(--city)}
+
+.sum{position:sticky;top:calc(env(safe-area-inset-top,0px) + 14px);background:var(--paper);color:var(--paper-ink);border-radius:4px;padding:18px 18px 20px;box-shadow:0 10px 30px rgba(0,0,0,.45);display:grid;gap:14px;min-width:0}
+.sum .mono{color:var(--paper-pencil)}
+.total{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.total b{font-family:var(--display);font-size:4.2rem;line-height:.9;font-variant-numeric:tabular-nums}
+.total span{font-size:.95rem;color:var(--paper-pencil)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--paper-pencil);border-radius:999px;overflow:hidden}
+.seg button{background:transparent;border:0;padding:6px 4px;cursor:pointer;color:var(--paper-ink);font-size:.86rem}
+.seg button[aria-pressed="true"]{background:var(--paper-ink);color:var(--paper)}
+.daysbar{display:grid;grid-template-columns:repeat(17,1fr);gap:2px}
+.daysbar i{height:14px;border-radius:2px;background:var(--city)}
+.daysbar i.t{background:var(--trek)}
+.daysbar i.r{background:var(--paper-pencil)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.82rem;color:var(--paper-pencil)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;background:var(--city)}
+.legend i.t{background:var(--trek)} .legend i.r{background:var(--paper-pencil)}
+.rows{display:grid;gap:4px;font-size:.93rem}
+.rows div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dotted var(--paper-2);padding-bottom:3px}
+.rows div span:last-child{font-family:var(--mono);font-size:.86rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.facts div{background:var(--paper-2);border-radius:3px;padding:7px 9px;min-width:0}
+.facts b{display:block;font-family:var(--mono);font-size:.95rem;font-variant-numeric:tabular-nums}
+.facts small{font-size:.74rem;color:var(--paper-pencil);line-height:1.25;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chips span{font-size:.8rem;padding:2px 9px;border-radius:999px;border:1px dashed var(--paper-pencil);color:var(--paper-pencil)}
+.chips span.y{background:var(--paper-ink);color:var(--paper);border:1px solid var(--paper-ink)}
+.warn{font-size:.88rem;color:var(--ember);font-weight:600}
+.risks{margin:0;padding-left:18px;font-size:.88rem;display:grid;gap:5px}
+.note{font-size:.84rem;color:var(--paper-pencil)}
+
+.daylist{margin-top:26px;background:var(--moss);border:1px solid var(--line);border-radius:6px;padding:16px 18px}
+.daylist h3{margin-bottom:10px}
+.daylist ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.daylist li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;font-size:.95rem}
+.daylist li b{font-family:var(--mono);font-size:.82rem;color:var(--trek);padding-top:2px}
+.src{margin-top:16px;font-size:.88rem;color:var(--mist);max-width:75ch}
+
+/* полка */
+.group{margin-top:26px}
+.group-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.card{display:grid;gap:4px;align-content:start;background:var(--moss);border:1px solid var(--line);border-radius:6px;padding:12px 14px;text-decoration:none;color:var(--chalk);min-width:0}
+.card:hover{border-color:var(--ember-hi);background:var(--moss-2)}
+.card b{font-weight:600}
+.card span{font-size:.9rem;color:var(--chalk-soft)}
+.card i{font-style:normal;font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ember-hi);margin-top:4px}
+
+/* март */
+.march{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.box{background:var(--moss);border:1px solid var(--line);border-radius:6px;padding:16px 18px;display:grid;gap:8px;align-content:start}
+.btn{display:inline-block;background:var(--ember);color:var(--chalk);text-decoration:none;padding:8px 16px;border-radius:999px;justify-self:start;font-size:.95rem}
+.btn:hover{filter:brightness(1.15)}
+.soon{font-family:var(--mono);font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mist)}
+footer .wrap{padding-block:40px 48px;font-size:.86rem;color:var(--mist);display:grid;gap:6px;max-width:1120px}
+
+@media (max-width:860px){
+  .build{grid-template-columns:minmax(0,1fr)}
+  .sum{position:static}
+  .blk{grid-template-columns:auto minmax(0,1fr)}
+  .blk .pr{grid-column:2;text-align:left}
+  .blk .pr small{display:inline;margin-left:6px}
+  .blk .tx{grid-column:2}
+  .daylist li{grid-template-columns:78px minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:no-preference){.blk,.card,.presets button{transition:border-color .15s,background .15s}}
+</style>
+<style id="nily-back-css">.nily-back.nily-back{display:block!important;box-sizing:border-box;width:100%;margin:0;padding:7px max(16px,env(safe-area-inset-left,0px)) 7px;font:500 12px/1.3 "Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;letter-spacing:.02em;color:inherit!important;opacity:.72;text-decoration:none!important;font-weight:500!important;background:none!important;border:0!important;border-radius:0!important;position:relative;z-index:60;text-transform:none!important}a.nily-back.nily-back:hover{opacity:1}</style>
+</head>
+<body>
+<a class="nily-back" href="../../">← Nepal, I love you</a>
+<header class="top"><div class="wrap">
+  <p class="mono">Аннапурна · открытые полевые данные</p>
+  <h1>Полевая база</h1>
+  <p class="lead">Всё, что мы собрали про горы вокруг Аннапурны: маршруты, цены, карты, каталоги находок и списки снаряжения. Проверено по источникам 2025–2026 годов. Пользуйтесь, даже если не едете с нами.</p>
+  <div class="now">
+    <a class="tagcard" href="#constructor"><span class="mono">сейчас · 18.11 – 4.12.2026</span><b>Покхара и горы вокруг</b><span>Короткие треки налегке: соберите свой маршрут и посмотрите, сколько он стоит</span></a>
+    <a class="tagcard" href="#march"><span class="mono">март 2027</span><b>Кольцо Аннапурны</b><span>Экспедиция на 16 дней через перевал 5 416 м. Можно поехать с нами</span></a>
+  </div>
+  <nav class="jump" aria-label="Разделы"><a href="#constructor">Конструктор</a><a href="#shelf">Материалы</a><a href="#march">Поехать и поддержать</a></nav>
+</div></header>
+
+<section id="constructor"><div class="wrap">
+  <div class="sec-head">
+    <p class="mono">Конструктор маршрута</p>
+    <h2>17 дней вокруг Покхары: что выбрать и сколько это стоит</h2>
+    <p class="lead">Отметьте выходы в горы. Остальные дни вы живёте в Покхаре: озеро, пещеры, тибетские посёлки. Цены на двоих, с автобусом из Катманду и обратно.</p>
+  </div>
+  <div class="presets" id="presets" role="group" aria-label="Готовые варианты"></div>
+  <div class="build">
+    <div class="blocks">
+      <p class="mono">Выходы в горы</p>
+      <div id="blocks" class="blocks"></div>
+      <p class="mono sub-h">В городе</p>
+      <div id="extras" class="blocks"></div>
+    </div>
+    <aside class="sum" aria-live="polite">
+      <p class="mono">Вся поездка на двоих</p>
+      <div class="total"><b id="tot">$0</b><span id="pp"></span></div>
+      <div class="seg" role="group" aria-label="Режим расходов">
+        <button type="button" data-m="0" aria-pressed="false">бережливо</button><button type="button" data-m="1" aria-pressed="true">обычно</button><button type="button" data-m="2" aria-pressed="false">с запасом</button>
+      </div>
+      <p class="note" id="modeNote"></p>
+      <div>
+        <div class="daysbar" id="daysbar"></div>
+        <div class="legend" id="legend" style="margin-top:6px"></div>
+        <p class="warn" id="warn" hidden></p>
+      </div>
+      <div class="rows" id="rows"></div>
+      <div class="facts" id="facts"></div>
+      <div><p class="mono" style="margin-bottom:6px">Что получится</p><div class="chips" id="chips"></div></div>
+      <div id="riskbox"><p class="mono" style="margin-bottom:6px">Проверить на месте</p><ul class="risks" id="risks"></ul></div>
+    </aside>
+  </div>
+  <div class="daylist" id="daylist" hidden><h3 id="dayh"></h3><ol id="dayol"></ol></div>
+  <p class="src">Откуда цифры: официальный курс 13.11.2026 (150,5 рупий за доллар), цены лоджей, автобусов и входов из отчётов путешественников и непальских новостей 2025–2026 годов. «Бережливо» — комната за 1 500 рупий и местные столовые; «обычно» — с запасом на цены лоджей; «с запасом» — такси и рестораны. Пермит в заповедник Аннапурны: 3 000 рупий с человека, один вход. Гида на постах не спрашивают, но формально правило о гиде действует с 2023 года.</p>
+</div></section>
+
+<section id="shelf"><div class="wrap">
+  <div class="sec-head">
+    <p class="mono">Материалы</p>
+    <h2>Всё открыто: смотрите и берите себе</h2>
+    <p class="lead">Карты, каталоги, калькуляторы и гиды, которые мы сделали для своих экспедиций. Ссылки открываются в новой вкладке. Если страница просит доступ, значит, автор её ещё не открыл.</p>
+  </div>
+  <div id="shelfbox"></div>
+</div></section>
+
+<section id="march"><div class="wrap">
+  <div class="sec-head">
+    <p class="mono">Март 2027</p>
+    <h2>Кольцо Аннапурны: поехать с нами или поддержать</h2>
+    <p class="lead">Осенью экспедицию перенесли: группа не набралась. Весной идём тем же маршрутом, когда цветут рододендроны. То, что мы проверяем сейчас вокруг Покхары, войдёт в программу.</p>
+  </div>
+  <div class="march">
+    <div class="box"><h3>Поехать</h3><p>Малая группа до восьми человек, 16 дней, перевал Торонг-Ла 5 416 м, баня в Муктинатхе. Программа, цена и условия — на странице экспедиции.</p><a class="btn" href="../programma/">Страница экспедиции</a><p class="soon">Даты марта и предзапись появятся там же</p></div>
+    <div class="box"><h3>Поддержать</h3><p>Эти данные бесплатны. Если они сэкономили вам время или деньги, экспедицию можно поддержать.</p><p class="soon">Реквизиты появятся здесь</p></div>
+    <div class="box"><h3>Собраться самому</h3><p>Конструктор рюкзака подскажет, что взять, что арендовать в Непале и сколько это стоит.</p><a class="btn" href="../rjukzak/">Открыть рюкзак</a></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <p>Цены и правила проверены 13 ноября 2026 года. На месте они могут отличаться: дороги и источники этой осенью пострадали от паводков, перед выходом спросите в лодже или в кассе заповедника.</p>
+  <p>Собирать растения, минералы и окаменелости в заповеднике Аннапурны нельзя. Смотрим, рисуем, фотографируем.</p>
+</div></footer>
+
+<script>
+const C={"rate": 150.5, "nights": 16, "reserve": 0.1, "fixed": {"road": [31.89, 39.87, 47.84], "misc": [33.89, 56.48, 90.37], "fun": [9.96, 15.29, 26.58]}, "night": [9.97, 13.29, 16.61], "food": [13.29, 19.93, 29.9], "local": [1.99, 3.99, 7.97], "extras": [{"id": "massage", "name": "Массаж", "sub": "час, на двоих", "on": true, "wish": "massage", "cost": [23.92, 29.9, 37.21]}, {"id": "steam", "name": "Сауна и парная в Лейксайде", "sub": "45 минут, на двоих", "on": true, "wish": "steam", "cost": [10.63, 15.95, 19.93]}, {"id": "massage2", "name": "Второй массаж", "sub": "если повезёт", "on": false, "wish": "massage", "cost": [23.92, 29.9, 37.21]}, {"id": "panorama", "name": "Баня Panorama Inn без ночёвки", "sub": "пускают ли — не подтверждено", "on": false, "wish": "steam", "cost": [70.0, 70.0, 70.0]}], "blocks": [{"id": "aus", "name": "Австралийский лагерь", "sub": "ночь над долиной, 2 060 м", "text": "Самый лёгкий вид на Аннапурну и Мачапучаре: подъём через Данпус, ночь, рассвет. Костёр по вечерам устраивают сами лоджи.", "sleep": 2060, "top": 2060, "cold": "+3…+8 °C", "permit": 0, "wishes": ["hike", "view", "fire"], "risks": [], "conflicts": [], "cost": [61.8, 88.7, 132.56], "nights": 1}, {"id": "poon", "name": "Поон-Хилл и источники Джину", "sub": "классика, 5 дней, до 3 210 м", "text": "Каменные ступени, лоджи с печкой, рассвет над Дхаулагири, потом вниз к горячим бассейнам у реки.", "sleep": 2870, "top": 3210, "cold": "около 0 °C", "permit": 1, "wishes": ["hike", "view", "cocoa", "spring"], "risks": ["Мост у Гхурджунга между Тадапани и Чомронгом смыло в июле: спросить в Тадапани, запасной путь через Гандрук.", "Работают ли бассейны Джину после июльского паводка, узнать в лодже."], "conflicts": ["through"], "cost": [233.23, 295.35, 409.64], "nights": 4}, {"id": "mardi", "name": "Марди и источники Джину", "sub": "гребень под Мачапучаре, 6 дней, сон до 3 550 м", "text": "Самые близкие горы из коротких треков. Ночь полнолуния на гребне, на рассвете смотровая, потом спуск через Ландрук к источникам.", "sleep": 3550, "top": 4200, "cold": "−5…−10 °C", "permit": 1, "wishes": ["hike", "close", "view", "cocoa", "spring", "monal"], "risks": ["После снега конца октября выше 3 600 м возможен лёд: спросить в лоджах Лоу-кэмпа, взять ледоступы.", "В столовых холодно: дрова в заповеднике запрещены. Можно остановиться на Бадал-Данде (3 250 м).", "Работают ли бассейны Джину после июльского паводка, узнать в лодже."], "conflicts": ["warm"], "cost": [275.08, 367.12, 501.33], "nights": 5}, {"id": "through", "name": "Поон-Хилл → Татопани → Муктинатх", "sub": "сквозной, 7 дней, один пермит", "text": "Рассвет на Поон-Хилле, пешком вниз к источникам Татопани, автобусом в Кагбени и Муктинатх, назад через яблочную Марфу.", "sleep": 2870, "top": 3800, "cold": "до −5 °C в Кагбени", "permit": 1, "wishes": ["hike", "view", "cocoa", "spring", "stones"], "risks": ["Дорога Бени–Джомсом после сентябрьского паводка с однополосными участками: Джомсом–Покхара 10–13 часов.", "Самолётов из Джомсома до весны нет. Если дорогу закроет оползень, ждать на месте.", "Спать в Кагбени (2 810 м), в Муктинатх подниматься днём: иначе набор высоты вдвое выше нормы.", "Спуск Горепани → Татопани: 1 750 м вниз за день, беречь колени или ночевать в Сикхе."], "conflicts": ["poon", "mustbus", "mustjeep"], "cost": [306.97, 412.29, 564.46], "nights": 6}, {"id": "mustbus", "name": "Мустанг автобусом из Покхары", "sub": "4 дня, Кагбени и Муктинатх", "text": "Отдельный выезд: Татопани с источниками, Кагбени, храм Муктинатх с 108 струями, шалиграмы в русле Кали-Гандаки.", "sleep": 2810, "top": 3800, "cold": "до −5 °C в Кагбени", "permit": 1, "wishes": ["spring", "stones"], "risks": ["Дорога Бени–Джомсом после паводка: закладывать 10–13 часов и запасной день.", "Самолётов из Джомсома до весны нет.", "Пермит ACAP на один вход: после другого трека нужен новый."], "conflicts": ["through", "mustjeep"], "cost": [199.99, 268.11, 351.16], "nights": 3}, {"id": "mustjeep", "name": "Мустанг на джипах с баней Panorama Inn", "sub": "6 дней, как в первом плане", "text": "То же направление на джипах, с ночью и баней в Panorama Inn. Самый дорогой способ.", "sleep": 3700, "top": 3800, "cold": "до −12 °C", "permit": 1, "wishes": ["spring", "stones", "steam"], "risks": ["Ночь в Муктинатхе после одной ночи в Джомсоме: +980 м высоты сна при норме 500 м.", "Дорога Бени–Джомсом после паводка; самолётов нет."], "conflicts": ["through", "mustbus"], "cost": [439.1, 536.45, 654.73], "nights": 5}, {"id": "warm", "name": "Петля Ландрук – Джину – Гандрук", "sub": "тёплая, 4 дня, до 2 100 м", "text": "Без холода и в кроссовках: гурунгские деревни, источники Джину, музей и ткачихи Гандрука.", "sleep": 1940, "top": 2100, "cold": "+3…+8 °C", "permit": 1, "wishes": ["hike", "view", "spring", "wool"], "risks": ["Работают ли бассейны Джину после июльского паводка, узнать в лодже."], "conflicts": ["mardi"], "cost": [184.06, 232.23, 310.64], "nights": 3}, {"id": "panchase", "name": "Панчасе", "sub": "тихий хребет над озером, 3 дня, 2 500 м", "text": "Начинается лодкой от набережной. Панорама от Дхаулагири до Манаслу, лес с орхидеями, почти никого. Пермит, по всей видимости, не нужен.", "sleep": 2065, "top": 2500, "cold": "+3…+7 °C", "permit": 0, "wishes": ["hike", "view", "boat"], "risks": ["Слабая тропа в лесу: нужна офлайн-карта.", "Лоджи в будни могут быть закрыты: позвонить заранее."], "conflicts": [], "cost": [37.21, 57.81, 98.01], "nights": 2}], "presets": [{"id": "v", "name": "В. Марди + Джину", "blocks": ["mardi"], "extras": ["massage", "steam"], "note": "Горы вплотную за цену классики."}, {"id": "g", "name": "Г. С Муктинатхом", "blocks": ["aus", "through"], "extras": ["massage", "steam"], "note": "Шалиграмы и 108 струй без джип-тура."}, {"id": "a", "name": "А. Классика", "blocks": ["aus", "poon"], "extras": ["massage", "steam"], "note": "Поон-Хилл и Джину, как в первом плане."}, {"id": "e", "name": "Е. Тёплый", "blocks": ["warm", "panchase"], "extras": ["massage", "steam"], "note": "Всё ниже 2 500 м, можно в кроссовках."}, {"id": "d", "name": "Д. Всё сразу", "blocks": ["mardi", "mustbus"], "extras": ["massage"], "note": "Марди, источники и Мустанг автобусом."}], "wishes": [["hike", "Хайки"], ["close", "Горы вплотную"], ["view", "Рассвет с панорамой"], ["cocoa", "Какао в полнолуние"], ["spring", "Горячие источники"], ["steam", "Сауна и парная"], ["massage", "Массаж"], ["boat", "Лодка"], ["stones", "Шалиграмы и камни"], ["wool", "Шерсть и крапива"], ["monal", "Монал"], ["fire", "Костёр"], ["caves", "Пещеры"], ["herbs", "Травы и чай"], ["stars", "Звёзды"]], "city_wishes": ["boat", "caves", "herbs", "stars", "wool"], "days": {"v": [["18.11", "Автобус из Катманду, 9–12 часов"], ["19.11", "Отдых и работа. Пермит ACAP, аренда пуховиков"], ["20.11", "Разминка: лодка через Фева → Пагода мира → Пумдикот"], ["21.11", "Пещеры, тибетский посёлок, вечером массаж"], ["22.11", "Автобус в Канде → Австралийский лагерь → Форест-кэмп"], ["23.11", "Лоу-кэмп, 3 000 м: закат на Мачапучаре"], ["24.11", "Хай-кэмп, 3 550 м. Луна встаёт в 16:44, ночь полнолуния на гребне"], ["25.11", "Рассвет с какао, полная луна над хребтом. К смотровой, если сухо. Спуск в Форест-кэмп"], ["26.11", "Ландрук → Джину-Данда, вечером источники"], ["27.11", "Утром источники ещё раз, джип в Покхару"], ["28.11", "Отдых и работа"], ["29.11–3.12", "Покхара: сауна и парная, Саранкот, озеро Бегнас, ткачихи Таши-Палкхела, звёзды"], ["4.12", "Автобус в Катманду"]], "g": [["18.11", "Автобус из Катманду, 9–12 часов"], ["19.11", "Отдых и работа. Пермит ACAP, аренда пуховиков"], ["20.11", "Пхеди → Данпус → Австралийский лагерь, вечером костёр у лоджа"], ["21.11", "Рассвет, спуск. Вечером массаж"], ["22.11", "Автобус в Найапул → Улери"], ["23.11", "Горепани, вечер у печки"], ["24.11", "Поон-Хилл: выйти в 05:00, какао на рассвете. Спуск в Татопани, вечером источники под полной луной"], ["25.11", "Автобус в Джомсом и Кагбени; по пути сланцы с гранатами у Даны"], ["26.11", "Муктинатх днём: 108 струй, огонь Джвала-Май. Вниз пешком, галечники с шалиграмами"], ["27.11", "Марфа: яблоки, бренди, тибетская деревня"], ["28.11", "Автобус в Покхару, 10–13 часов"], ["29.11", "Отдых и работа"], ["30.11–3.12", "Покхара: сауна и парная, лодка, пещеры, Бегнас, звёзды"], ["4.12", "Автобус в Катманду"]], "a": [["18.11", "Автобус из Катманду"], ["19.11", "Отдых и работа. Пермит, аренда"], ["20.11", "Данпус → Австралийский лагерь"], ["21.11", "Рассвет, спуск. Вечером массаж"], ["22.11", "Найапул → Улери"], ["23.11", "Горепани, вечер у печки"], ["24.11", "Поон-Хилл: выйти в 05:00, какао. Дальше Тадапани"], ["25.11", "Чомронг → Джину, вечером источники. Если мост закрыт — через Гандрук"], ["26.11", "Утром источники, джип в Покхару"], ["27.11", "Отдых и работа"], ["28.11–3.12", "Покхара: сауна и парная, лодка, пещеры, Бегнас, по желанию Панчасе"], ["4.12", "Автобус в Катманду"]], "e": [["18.11", "Автобус из Катманду"], ["19.11", "Отдых и работа. Пермит"], ["20–21.11", "Покхара: лодка, пещеры, массаж"], ["22.11", "Канде → Австралийский лагерь → Толка"], ["23.11", "Ландрук → Джину, источники"], ["24.11", "Утром источники, подъём в Гандрук: музей, ткачихи, полнолуние над Аннапурной Южной"], ["25.11", "Автобус в Покхару"], ["26–27.11", "Отдых и работа"], ["28–30.11", "Панчасе: лодка → Пагода мира → Бхумди → рассвет на пике → Бхадауре"], ["1–3.12", "Покхара: сауна и парная, Бегнас, звёзды"], ["4.12", "Автобус в Катманду"]], "d": [["18–21.11", "Покхара: отдых, пермит, разминка до Пумдикота, массаж"], ["22–27.11", "Марди и Джину, как в варианте В"], ["28.11", "Отдых и работа"], ["29.11", "Автобус в Татопани, вечером источники"], ["30.11", "Джомсом → Кагбени"], ["1.12", "Муктинатх днём, ночь в Кагбени"], ["2.12", "Автобус в Покхару, 10–13 часов"], ["3.12", "Покхара, запасной день"], ["4.12", "Автобус в Катманду"]]}, "shelf": [{"group": "Сейчас: Покхара и горы вокруг", "note": "18 ноября – 4 декабря 2026", "items": [["Карта «Бичевское Кольцо» v6", "Девять маршрутов, дни, высоты, 52 находки и хотелки на одной карте; после аудита 13.11", ""], ["Карта «Бичевское Кольцо» v5", "Прежняя версия от 12.11, до аудита: шесть маршрутов, 46 находок", ""], ["Горы вокруг Покхары", "Шесть мест в фотографиях: что увидишь, как идёшь, что надеть", "../gory-pokhary/"], ["Находки вокруг Покхары", "Птицы, звери, пещеры, камни: где искать и как найти", "../nahodki/"]]}, {"group": "Март 2027: Кольцо Аннапурны", "note": "та же экспедиция, перенесена на весну", "items": [["Кольцо Аннапурны", "Главная страница экспедиции: маршрут, программа, цена, как поехать", "../programma/"], ["Annapurna Circuit", "The same page in English", ""], ["Презентация", "Экспедиция мечты коротко и с картинками", ""], ["Распорядок по часам", "Когда идём, едим и спим; что надеть на каждый день", "../rasporyadok/"], ["Карта-скетчбук", "Человечек идёт по Кольцу день за днём", ""], ["Кто живёт на Кольце", "Полевой каталог: травы, камни, птицы, звери, ремёсла", "../katalog/"], ["Витрина Покхары", "Где жить и что делать в городе перед тропой", "../pokhara-oteli/"]]}, {"group": "Конструкторы и деньги", "note": "посчитать самому", "items": [["Рюкзак", "Что взять, что арендовать, сколько это весит и стоит", "../rjukzak/"], ["Штаб Аннапурны", "Калькулятор экспедиции: участники, расходы, цена места", ""], ["Экономика по-простому", "Куда идут деньги участника, без таблиц", ""], ["Прозрачная экономика", "Офферы и разбивка расходов", ""]]}, {"group": "Другие маршруты", "note": "архив идей", "items": [["Марди Химал", "Страница экспедиции под Мачапучаре", "../mardi-himal/"], ["Журнал Gravity Falls", "Полевой журнал и семь треков на выбор", "../gravity-falls/"], ["Штаб EBC", "Базовый лагерь Эвереста, весна 2027: расчёт", ""]]}]};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=n=>'$'+String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+const S={sel:new Set(['mardi']),ext:new Set(C.extras.filter(e=>e.on).map(e=>e.id)),mode:1,preset:'v'};
+try{const v=JSON.parse(localStorage.getItem('base-v1')||'null');if(v&&Array.isArray(v.sel)){S.sel=new Set(v.sel.filter(id=>C.blocks.some(b=>b.id===id)));S.ext=new Set(v.ext||[]);S.mode=[0,1,2].includes(v.mode)?v.mode:1;S.preset=v.preset||null}}catch(e){}
+const save=()=>{try{localStorage.setItem('base-v1',JSON.stringify({sel:[...S.sel],ext:[...S.ext],mode:S.mode,preset:S.preset}))}catch(e){}};
+const B=Object.fromEntries(C.blocks.map(b=>[b.id,b]));
+
+function calc(m){
+  const blocks=C.blocks.filter(b=>S.sel.has(b.id));
+  const trekN=blocks.reduce((a,b)=>a+b.nights,0), n=C.nights-trekN;
+  const road=C.fixed.road[m], misc=C.fixed.misc[m];
+  const city=C.night[m]*n+C.food[m]*Math.max(0,n-1)+C.local[m]*n/2+C.fixed.fun[m];
+  const trek=blocks.reduce((a,b)=>a+b.cost[m],0);
+  const fun=C.extras.filter(e=>S.ext.has(e.id)).reduce((a,e)=>a+e.cost[m],0);
+  return {n,trekN,road,misc,city,trek,fun,total:road+misc+city+trek+fun,blocks};
+}
+function render(){
+  const r=calc(S.mode), lo=calc(0).total, hi=calc(2).total;
+  $('#tot').textContent=fmt(r.total);
+  $('#pp').textContent=fmt(r.total/2)+' с человека';
+  $('#modeNote').textContent='От '+fmt(lo)+' бережливо до '+fmt(hi)+' с запасом. Резерв на непредвиденное, 10%: ещё '+fmt(r.total*C.reserve)+'.';
+  document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.m===S.mode)));
+  // дни: 17 клеток — дорога, город, трек
+  const trekDays=r.blocks.reduce((a,b)=>a+b.nights+1,0);
+  let cells='';const cityDays=Math.max(0,17-2-trekDays);
+  cells+='<i class="r"></i>'+'<i></i>'.repeat(Math.min(cityDays,2));
+  cells+='<i class="t"></i>'.repeat(Math.min(trekDays,15));
+  cells+='<i></i>'.repeat(Math.max(0,cityDays-2))+'<i class="r"></i>';
+  $('#daysbar').innerHTML=cells;
+  $('#legend').innerHTML='<span><i class="t"></i>в горах: '+trekDays+'</span><span><i></i>в Покхаре: '+cityDays+'</span><span><i class="r"></i>дорога: 2</span>';
+  const w=$('#warn');
+  if(r.n<3){w.hidden=false;w.textContent='Не помещается: на Покхару остаётся меньше трёх ночей. Уберите один выход.'}
+  else if(r.n<5){w.hidden=false;w.textContent='Плотно: запаса на оползни и отдых почти нет.'}
+  else w.hidden=true;
+  $('#rows').innerHTML=[['Автобус Катманду ↔ Покхара',r.road],['Покхара: '+r.n+' ночей, еда, лодка, пещеры',r.city],['Выходы в горы',r.trek],['Массаж и пар',r.fun],['Вода, связь, мелочи',r.misc]]
+    .map(x=>'<div><span>'+x[0]+'</span><span>'+fmt(x[1])+'</span></div>').join('');
+  const sleep=Math.max(820,...r.blocks.map(b=>b.sleep)), top=Math.max(1590,...r.blocks.map(b=>b.top));
+  const perm=r.blocks.reduce((a,b)=>a+b.permit,0);
+  const cold=r.blocks.slice().sort((a,b)=>b.sleep-a.sleep)[0];
+  $('#facts').innerHTML='<div><b>'+sleep.toLocaleString('ru-RU')+' м</b><small>самая высокая ночёвка'+(cold?', '+esc(cold.cold):'')+'</small></div><div><b>'+top.toLocaleString('ru-RU')+' м</b><small>самая высокая точка</small></div><div><b>'+perm+'</b><small>'+(perm===1?'пермит':'пермита')+' ACAP, '+fmt(perm*C.pc)+'</small></div>';
+  const got=new Set(C.city_wishes);r.blocks.forEach(b=>b.wishes.forEach(x=>got.add(x)));
+  C.extras.forEach(e=>{if(S.ext.has(e.id)&&e.wish)got.add(e.wish)});
+  $('#chips').innerHTML=C.wishes.map(x=>'<span class="'+(got.has(x[0])?'y':'')+'">'+esc(x[1])+'</span>').join('');
+  const risks=[...new Set(r.blocks.flatMap(b=>b.risks))];
+  $('#riskbox').hidden=!risks.length;
+  $('#risks').innerHTML=risks.map(x=>'<li>'+esc(x)+'</li>').join('');
+  // блоки
+  document.querySelectorAll('#blocks .blk').forEach(el=>{const on=S.sel.has(el.dataset.id);el.classList.toggle('on',on);el.querySelector('input').checked=on;
+    el.querySelector('.pr').innerHTML='+'+fmt(B[el.dataset.id].cost[S.mode])+'<small>'+(B[el.dataset.id].nights+1)+' дн.</small>'});
+  document.querySelectorAll('#extras .blk').forEach(el=>{const e=C.extras.find(x=>x.id===el.dataset.id),on=S.ext.has(e.id);el.classList.toggle('on',on);el.querySelector('input').checked=on;el.querySelector('.pr').textContent='+'+fmt(e.cost[S.mode])});
+  document.querySelectorAll('#presets button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.p===S.preset)));
+  const dl=$('#daylist'),p=C.presets.find(x=>x.id===S.preset);
+  if(p&&C.days[p.id]){dl.hidden=false;$('#dayh').textContent=p.name+': по дням. '+p.note;$('#dayol').innerHTML=C.days[p.id].map(d=>'<li><b>'+esc(d[0])+'</b><span>'+esc(d[1])+'</span></li>').join('')}else dl.hidden=true;
+  save();
+}
+function matchPreset(){const k=a=>[...a].sort().join();const p=C.presets.find(p=>k(p.blocks)===k(S.sel));S.preset=p?p.id:null}
+function init(){
+  C.pc=6000/C.rate;
+  $('#presets').innerHTML=C.presets.map(p=>'<button type="button" data-p="'+p.id+'" aria-pressed="false">'+esc(p.name)+'</button>').join('');
+  $('#blocks').innerHTML=C.blocks.map(b=>'<label class="blk" data-id="'+b.id+'"><input type="checkbox" id="b-'+b.id+'"><span><span class="nm">'+esc(b.name)+'</span><span class="sb">'+esc(b.sub)+'</span></span><span class="pr"></span><span class="tx">'+esc(b.text)+'</span></label>').join('');
+  $('#extras').innerHTML=C.extras.map(e=>'<label class="blk ex" data-id="'+e.id+'"><input type="checkbox" id="e-'+e.id+'"><span><span class="nm">'+esc(e.name)+'</span><span class="sb">'+esc(e.sub)+'</span></span><span class="pr"></span></label>').join('');
+  $('#blocks').addEventListener('change',ev=>{const id=ev.target.closest('.blk').dataset.id;
+    if(ev.target.checked){S.sel.add(id);B[id].conflicts.forEach(c=>S.sel.delete(c))}else S.sel.delete(id);matchPreset();render()});
+  $('#extras').addEventListener('change',ev=>{const id=ev.target.closest('.blk').dataset.id;ev.target.checked?S.ext.add(id):S.ext.delete(id);render()});
+  $('#presets').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const p=C.presets.find(x=>x.id===b.dataset.p);S.sel=new Set(p.blocks);S.ext=new Set(p.extras);S.preset=p.id;render()});
+  document.querySelector('.seg').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;S.mode=+b.dataset.m;render()});
+  $('#shelfbox').innerHTML=C.shelf.map(g=>'<div class="group"><div class="group-h"><h3>'+esc(g.group)+'</h3><span class="mono">'+esc(g.note)+'</span></div><div class="cards">'+
+    g.items.map(i=>i[2]?'<a class="card" href="'+esc(i[2])+'"><b>'+esc(i[0])+'</b><span>'+esc(i[1])+'</span><i>открыть</i></a>':'<div class="card"><b>'+esc(i[0])+'</b><span>'+esc(i[1])+'</span></div>').join('')+'</div></div>').join('');
+  render();
+}
+init();
+</script>
+
+</body>
+</html>

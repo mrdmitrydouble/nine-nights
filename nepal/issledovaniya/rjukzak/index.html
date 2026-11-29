@@ -1,0 +1,1056 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Рюкзак Gravity Falls</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Jost:wght@400;500;600&family=PT+Mono&display=swap">
+<style>
+:root{
+  --bg:#FAF6EC;
+  --surface:#FFFFFF;
+  --surface-soft:#F3EBDA;
+  --text:#3A2A17;
+  --text-soft:#7A6A51;
+  --heading:#4A2E1B;
+  --line:rgba(58,42,23,.16);
+  --warn:#96402C;
+  --warn-soft:#F3E2DA;
+  --calm:#5B6B45;
+  --calm-soft:#E7EADC;
+  --chip-bg:#F0E4CB;
+  --shadow:0 1px 2px rgba(58,42,23,.06);
+  --display:"Amatic SC","Segoe UI",cursive;
+  --body:"Lora",Georgia,serif;
+  --ui:"Jost","Segoe UI",sans-serif;
+  --mono:"PT Mono",Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1E160F;
+    --surface:#2A2016;
+    --surface-soft:#352A1C;
+    --text:#EFE4CE;
+    --text-soft:#B9A484;
+    --heading:#F1E2BE;
+    --line:rgba(239,228,206,.16);
+    --warn:#E08264;
+    --warn-soft:#3B241D;
+    --calm:#9FB382;
+    --calm-soft:#2A3121;
+    --chip-bg:#3B2E1C;
+    --shadow:0 1px 2px rgba(0,0,0,.3);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1E160F;
+  --surface:#2A2016;
+  --surface-soft:#352A1C;
+  --text:#EFE4CE;
+  --text-soft:#B9A484;
+  --heading:#F1E2BE;
+  --line:rgba(239,228,206,.16);
+  --warn:#E08264;
+  --warn-soft:#3B241D;
+  --calm:#9FB382;
+  --calm-soft:#2A3121;
+  --chip-bg:#3B2E1C;
+  --shadow:0 1px 2px rgba(0,0,0,.3);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--body);
+  font-size:15px;
+  line-height:1.5;
+  padding:0 16px 120px;
+}
+.wrap{max-width:720px;margin:0 auto}
+header.hero{padding:28px 0 8px}
+h1{
+  font-family:var(--display);
+  font-weight:700;
+  font-size:52px;
+  line-height:1;
+  margin:0 0 6px;
+  color:var(--heading);
+  text-wrap:balance;
+}
+.lede{
+  font-family:var(--ui);
+  font-size:15px;
+  color:var(--text-soft);
+  max-width:56ch;
+  margin:0 0 4px;
+}
+.lede strong{color:var(--text)}
+.legend{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px 16px;
+  margin:18px 0 14px;
+  font-family:var(--ui);
+  font-size:12px;
+  color:var(--text-soft);
+}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
+.dot.need{background:var(--warn)}
+.dot.have{background:var(--calm)}
+.dot.skip{background:var(--line)}
+
+.region-pick{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin:0 0 22px;
+  font-family:var(--ui);
+  font-size:12.5px;
+  color:var(--text-soft);
+}
+.region-btns{display:flex;gap:6px;flex-wrap:wrap}
+.region-btns button{
+  font-family:var(--ui);
+  font-size:12px;
+  padding:5px 12px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  background:var(--surface);
+  color:var(--text-soft);
+  cursor:pointer;
+}
+.region-btns button.active{background:var(--heading);color:var(--bg);border-color:var(--heading)}
+
+section.cat{margin:0 0 26px}
+.cat-head{margin:0 0 4px}
+.cat-head h2{
+  font-family:var(--display);
+  font-weight:700;
+  font-size:28px;
+  color:var(--heading);
+  margin:0;
+  display:flex;
+  align-items:baseline;
+  gap:10px;
+}
+.cat-head .count{
+  font-family:var(--mono);
+  font-size:13px;
+  color:var(--text-soft);
+  font-weight:400;
+}
+.cat-tag{
+  display:inline-block;
+  font-family:var(--ui);
+  font-size:11px;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  padding:3px 9px;
+  border-radius:999px;
+  margin-bottom:8px;
+}
+.cat-tag.safety{background:var(--warn-soft);color:var(--warn)}
+.cat-tag.optional{background:var(--calm-soft);color:var(--calm)}
+.cat-intro{
+  font-family:var(--ui);
+  font-size:13.5px;
+  color:var(--text-soft);
+  margin:0 0 14px;
+  max-width:58ch;
+}
+
+.list{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:14px;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+}
+.row{
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  gap:4px 14px;
+  align-items:start;
+  padding:13px 16px;
+  border-top:1px solid var(--line);
+}
+.list .row:first-child{border-top:none}
+.toggle{
+  grid-row:1 / 3;
+  display:flex;
+  gap:4px;
+  margin-top:2px;
+}
+.toggle button{
+  width:26px;height:26px;
+  border-radius:50%;
+  border:1px solid var(--line);
+  background:var(--surface-soft);
+  color:var(--text-soft);
+  font-family:var(--ui);
+  font-size:13px;
+  cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:transform .12s ease;
+}
+.toggle button:hover{transform:scale(1.08)}
+.toggle button.active[data-s="need"]{background:var(--warn);color:#fff;border-color:var(--warn)}
+.toggle button.active[data-s="have"]{background:var(--calm);color:#fff;border-color:var(--calm)}
+.toggle button.active[data-s="skip"]{background:var(--line);color:var(--text)}
+.item-name{
+  font-family:var(--ui);
+  font-weight:500;
+  font-size:14.5px;
+  color:var(--text);
+}
+.item-why{
+  grid-column:2;
+  font-size:13px;
+  color:var(--text-soft);
+  margin-top:2px;
+}
+.item-note{
+  grid-column:2;
+  font-size:12px;
+  color:var(--warn);
+  margin-top:3px;
+  font-family:var(--ui);
+}
+.meta{
+  text-align:right;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  gap:4px;
+}
+.badge{
+  font-family:var(--ui);
+  font-size:10.5px;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  background:var(--chip-bg);
+  color:var(--text-soft);
+  padding:2px 8px;
+  border-radius:999px;
+  white-space:nowrap;
+}
+.price{
+  font-family:var(--mono);
+  font-size:12.5px;
+  color:var(--text);
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+.shop-hint{
+  font-family:var(--ui);
+  font-size:10.5px;
+  color:var(--calm);
+  white-space:nowrap;
+}
+
+@media (max-width:480px){
+  .row{grid-template-columns:auto 1fr}
+  .meta{grid-column:2;align-items:flex-start;flex-direction:row;flex-wrap:wrap;gap:8px;margin-top:4px}
+}
+
+.guide-toggle{
+  grid-column:2;
+  margin-top:4px;
+  background:none;
+  border:none;
+  padding:0;
+  font-family:var(--ui);
+  font-size:12px;
+  color:var(--text-soft);
+  text-decoration:underline;
+  text-underline-offset:2px;
+  cursor:pointer;
+}
+.guide-toggle:hover{color:var(--heading)}
+.guide{
+  grid-column:1 / -1;
+  border-top:1px dashed var(--line);
+  background:var(--surface-soft);
+  margin:10px -16px -13px;
+  padding:14px 16px;
+}
+.guide-body{
+  display:flex;
+  gap:18px;
+  flex-wrap:wrap;
+  align-items:flex-start;
+}
+.guide-svg{flex:0 0 auto;width:200px;max-width:100%}
+.guide-svg svg{display:block;width:100%;height:auto}
+.guide-photo{flex:0 0 auto;width:180px;max-width:100%}
+.guide-photo img{display:block;width:100%;height:auto;border-radius:8px;box-shadow:var(--shadow)}
+.guide-photo .cap{font-family:var(--ui);font-size:10.5px;color:var(--text-soft);margin-top:5px;text-align:center}
+
+.pick-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(150px, 1fr));
+  gap:14px;
+  margin:0 0 16px;
+}
+.pick-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+  display:flex;
+  flex-direction:column;
+}
+.pick-card .ph{
+  aspect-ratio:4/3;
+  background:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+.pick-card .ph img{width:100%;height:100%;object-fit:contain;padding:8px}
+.pick-card .body{padding:9px 11px 12px}
+.pick-card .role{
+  display:inline-block;
+  font-family:var(--ui);
+  font-size:9.5px;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  padding:2px 7px;
+  border-radius:999px;
+  margin-bottom:6px;
+}
+.pick-card .role.top{background:var(--warn-soft);color:var(--warn)}
+.pick-card .role.alt{background:var(--chip-bg);color:var(--text-soft)}
+.pick-card .role.local{background:var(--calm-soft);color:var(--calm)}
+.pick-card .name{font-family:var(--ui);font-weight:600;font-size:13px;color:var(--heading);line-height:1.25;margin-bottom:2px}
+.pick-card .sub{font-family:var(--ui);font-size:10.5px;color:var(--text-soft);margin-bottom:5px}
+.pick-card .verdict{font-size:12px;color:var(--text-soft);line-height:1.35;margin-bottom:6px}
+.pick-card .price{font-family:var(--mono);font-size:11.5px;color:var(--text);font-variant-numeric:tabular-nums}
+.guide-points{
+  flex:1 1 220px;
+  margin:0;
+  padding-left:16px;
+  font-size:12.5px;
+  color:var(--text-soft);
+}
+.guide-points li{margin-bottom:6px}
+.guide-example{
+  flex:1 1 100%;
+  font-family:var(--ui);
+  font-size:12px;
+  font-style:italic;
+  color:var(--calm);
+  margin-top:2px;
+  padding-top:10px;
+  border-top:1px solid var(--line);
+}
+
+.note-card{
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+  background:var(--calm-soft);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:14px 16px;
+  margin-top:12px;
+  font-size:13px;
+  color:var(--text);
+}
+.note-card b{color:var(--heading)}
+.note-card .emoji{font-size:19px;line-height:1.3}
+
+.custom-list, .shop-list{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:14px;
+  box-shadow:var(--shadow);
+}
+.custom-list{padding:14px 16px}
+.custom-list ul{margin:0;padding-left:18px}
+.custom-list li{margin-bottom:8px;font-size:13.5px}
+.custom-list li b{color:var(--heading)}
+.custom-note{
+  font-family:var(--ui);
+  font-size:12.5px;
+  color:var(--text-soft);
+  margin-top:10px;
+  border-top:1px solid var(--line);
+  padding-top:10px;
+}
+
+.shop-list{overflow:hidden}
+.shop-row{padding:13px 16px;border-top:1px solid var(--line)}
+.shop-list .shop-row:first-child{border-top:none}
+.shop-name{
+  font-family:var(--ui);
+  font-weight:600;
+  font-size:14.5px;
+  color:var(--heading);
+  display:flex;
+  align-items:baseline;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.shop-addr{font-family:var(--ui);font-size:11.5px;color:var(--text-soft);font-weight:400}
+.shop-tag{
+  display:inline-block;
+  font-family:var(--ui);
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+  background:var(--chip-bg);
+  color:var(--text-soft);
+  padding:2px 8px;
+  border-radius:999px;
+}
+.shop-note{font-size:13px;color:var(--text-soft);margin-top:5px}
+.shop-warn{
+  font-family:var(--ui);
+  font-size:12.5px;
+  color:var(--warn);
+  margin-top:10px;
+  max-width:58ch;
+}
+
+footer.note{
+  font-family:var(--ui);
+  font-size:12.5px;
+  color:var(--text-soft);
+  text-align:center;
+  margin:30px 0 10px;
+}
+
+.bar{
+  position:fixed;
+  left:0;right:0;bottom:0;
+  background:var(--surface);
+  border-top:1px solid var(--line);
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+  box-shadow:0 -2px 10px rgba(58,42,23,.08);
+}
+.bar-inner{
+  max-width:720px;margin:0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.bar-sums{
+  display:flex;
+  gap:16px;
+  font-family:var(--mono);
+  font-size:13px;
+}
+.bar-sums .n{font-size:15px;font-weight:700}
+.bar-sums .k{display:block;font-family:var(--ui);font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--text-soft);font-weight:400}
+.bar-msg{
+  font-family:var(--ui);
+  font-size:12.5px;
+  color:var(--calm);
+  flex:1 1 180px;
+  text-align:right;
+}
+</style>
+<style id="nily-back-css">.nily-back.nily-back{display:block!important;box-sizing:border-box;width:100%;margin:0;padding:7px max(16px,env(safe-area-inset-left,0px)) 7px;font:500 12px/1.3 "Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;letter-spacing:.02em;color:inherit!important;opacity:.72;text-decoration:none!important;font-weight:500!important;background:none!important;border:0!important;border-radius:0!important;position:relative;z-index:60;text-transform:none!important}a.nily-back.nily-back:hover{opacity:1}</style>
+</head>
+<body>
+<a class="nily-back" href="../../">← Nepal, I love you</a>
+<div class="wrap">
+  <header class="hero">
+    <h1>Рюкзак Gravity Falls</h1>
+    <p class="lede"><strong>Снаряжения нужно меньше, чем кажется.</strong> Отмечайте, что уже есть, что нужно купить и что можно пропустить — калькулятор внизу сам посчитает, сколько осталось докупить в Непале и сколько дома.</p>
+    <div class="legend">
+      <span><i class="dot have"></i>уже есть</span>
+      <span><i class="dot need"></i>нужно купить</span>
+      <span><i class="dot skip"></i>не беру</span>
+    </div>
+    <div class="region-pick">
+      <span>Домашние цены считаем для:</span>
+      <div class="region-btns" id="region-btns">
+        <button data-r="ru" type="button">Россия</button>
+        <button data-r="th" type="button">Таиланд / ЮВА</button>
+        <button data-r="eu" type="button">Европа</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="cat" data-cat="base">
+    <div class="cat-head"><h2>База <span class="count"></span></h2></div>
+    <p class="cat-intro">Это знает любой турист — но держать весь список в голове не нужно, он тут.</p>
+    <div class="list" id="list-base"></div>
+  </section>
+
+  <section class="cat" data-cat="cold">
+    <div class="cat-head"><h2>Холода и высота <span class="count"></span></h2></div>
+    <span class="cat-tag safety">безопасность — тут не экономим</span>
+    <p class="cat-intro">Несколько позиций, где подделка или «и так сойдёт» реально опасны на перевале Торонг-Ла.</p>
+    <div class="list" id="list-cold"></div>
+  </section>
+
+  <section class="cat" data-cat="comfort">
+    <div class="cat-head"><h2>Комфорт, если хочется <span class="count"></span></h2></div>
+    <span class="cat-tag optional">необязательно</span>
+    <p class="cat-intro">Без этого вы точно дойдёте. Это не гора обязательного снаряжения, а мелочи, которые по опыту прошедших трек экономят нервы — берите то, что откликается.</p>
+    <div class="list" id="list-comfort"></div>
+  </section>
+
+  <section class="cat" data-cat="shops">
+    <div class="cat-head"><h2>Проверенные магазины Тамеля</h2></div>
+    <p class="cat-intro">По отчётам гидов и треккеров 2024–2026. Список предварительный — Сайлеш и Андрей дополнят и проверят на месте.</p>
+    <div class="shop-list" id="shop-list"></div>
+    <p class="shop-warn" style="color:var(--calm)">🏔️ У самого входа в Тамель — отдельная «брендовая улица»: кластер фирменных магазинов North Face, Mountain Hardwear, Marmot, Rab. Это не только Тамель с контрафактом — оригиналы там по отзывам реальных треккеров ощутимо дешевле, чем аналоги в России. Стоит пройтись, если хочется купить фирменное и не возиться с проверкой подлинности.</p>
+    <p class="shop-warn">⚠️ В поиске часто всплывает «The Designer Tailors» с отличными отзывами — это ателье мужских костюмов рядом с Тамелем, снаряжение они не шьют и не продают. Терять на него время перед треком не стоит.</p>
+  </section>
+
+  <section class="cat" data-cat="custom">
+    <div class="cat-head"><h2>Апгрейд у местных мастеров</h2></div>
+    <span class="cat-tag optional">бонус, не чек-лист</span>
+    <p class="cat-intro">Если в Катманду будет 2–3 свободных дня перед треком — мастерские с швейными машинками в районе Тамеля дёшево допиливают готовую одежду. Конкретный адрес уточним на месте.</p>
+    <div class="custom-list">
+      <ul>
+        <li><b>Pit Zips</b> подмышками на мембране — ≈$25. Критично, если на треке много затяжных подъёмов.</li>
+        <li><b>Внутренний сетчатый карман</b> для телефона у тела — ≈$15. Электроника греется и не садится на холоде.</li>
+        <li><b>Паракордовые пуллеры</b> на все молнии — символическая цена. Не мёрзнут пальцы, расстёгивая куртку в перчатках.</li>
+        <li><b>Санитарная молния</b> в треккинговых штанах — по запросу мастера. Можно сходить в туалет не снимая слои на морозе.</li>
+      </ul>
+      <p class="custom-note">Это необязательный бонус-уровень, не влияет на калькулятор ниже — просто держите в уме, если будет время в Катманду.</p>
+    </div>
+  </section>
+
+  <footer class="note">Магазины Тамеля — по данным ресёрча выше, Сайлеш и Андрей проверят и дополнят на месте.<br>Отметки сохраняются только в этом браузере.</footer>
+</div>
+
+<div class="bar">
+  <div class="bar-inner">
+    <div class="bar-sums">
+      <div><span class="n" id="sum-nepal">$0</span><span class="k">докупить в Непале</span></div>
+      <div><span class="n" id="sum-home">0 ₽</span><span class="k">докупить дома</span></div>
+    </div>
+    <div class="bar-msg" id="bar-msg"></div>
+  </div>
+</div>
+
+<script>
+const CUR = {ru:'₽', th:'฿', eu:'€'};
+
+const ITEMS = [
+  // --- БАЗА ---
+  {id:'boots', cat:'base', name:'Треккинговые ботинки', why:'Если уже есть разношенные — просто берите их с собой, это лучший вариант.',
+    note:'Можно и в Непале (Алина брала пару за ≈15 000 ₨, ~$110) или вообще взять в аренду ($1–3/день). Разнашивать не обязательно драматично: пара дней прогулок по Патану в начале поездки вполне хватает.',
+    rec:'either', nepalUsd:125, nepalLabel:'аренда $1–3/день · покупка $50–200',
+    home:{ru:{v:25000,l:'15 000–35 000 ₽'}, th:{v:3750,l:'2 500–5 000 ฿'}, eu:{v:190,l:'130–250 €'}},
+    picks:[
+      {role:'топ-пик', name:'Lowa Tibet GTX', sub:'мужской', verdict:'Цельный нубук, минимум швов, жёсткая Vibram под кошки', photo:'img/lowa_tibet.jpg'},
+      {role:'топ-пик', name:'Lowa Mauria GTX Ws', sub:'женский', verdict:'Мягче задник — не давит на икру на морозе', photo:'img/lowa_mauria.jpg'},
+      {role:'на месте', name:'Decathlon Quechua/Forclaz', verdict:'Бюджетный достаточный уровень, от $50', photo:'img/forclaz_boots.jpg'}
+    ],
+    guide:{
+      points:['Альтернатива: Salomon Quest 4 GTX — легче, меньше времени на разнашивание, есть обе колодки','Жёсткий задник — сожмите рукой, не должен проминаться; протектор агрессивный (вибрам или аналог)','Берите на полразмера больше обычного — ноги отекают на высоте и с тёплым носком','Не хотите покупать вообще — в Тамеле можно взять в аренду'],
+      example:'Алина брала пару в Непале за ≈15 000 ₨ (~$110) — удобные, дешевле тоже можно найти. Совет из чата треккеров: «ботинки — единственное, на чём не стоит экономить».',
+      svg:'<svg viewBox="0 0 240 145" xmlns="http://www.w3.org/2000/svg"><path d="M25 92 Q18 80 32 74 L42 48 Q48 32 68 28 L135 28 Q150 28 150 44 L150 82 Q150 92 140 92 Z" style="fill:none;stroke:var(--heading);stroke-width:2;stroke-linejoin:round"/><rect x="18" y="92" width="138" height="10" rx="3" style="fill:none;stroke:var(--heading);stroke-width:2"/><line x1="35" y1="98" x2="35" y2="103" style="stroke:var(--heading);stroke-width:1.5"/><line x1="55" y1="98" x2="55" y2="103" style="stroke:var(--heading);stroke-width:1.5"/><line x1="75" y1="98" x2="75" y2="103" style="stroke:var(--heading);stroke-width:1.5"/><line x1="95" y1="98" x2="95" y2="103" style="stroke:var(--heading);stroke-width:1.5"/><line x1="115" y1="98" x2="115" y2="103" style="stroke:var(--heading);stroke-width:1.5"/><line x1="135" y1="98" x2="135" y2="103" style="stroke:var(--heading);stroke-width:1.5"/><line x1="40" y1="60" x2="12" y2="60" style="stroke:var(--warn);stroke-width:1"/><circle cx="40" cy="60" r="2.5" style="fill:var(--warn)"/><text x="10" y="50" style="font-family:var(--ui);font-size:10px;fill:var(--text-soft)">жёсткий</text><text x="10" y="61" style="font-family:var(--ui);font-size:10px;fill:var(--text-soft)">задник</text><line x1="90" y1="106" x2="90" y2="120" style="stroke:var(--warn);stroke-width:1"/><circle cx="90" cy="106" r="2.5" style="fill:var(--warn)"/><text x="90" y="132" text-anchor="middle" style="font-family:var(--ui);font-size:10px;fill:var(--text-soft)">протектор</text><line x1="145" y1="35" x2="175" y2="20" style="stroke:var(--warn);stroke-width:1"/><circle cx="145" cy="35" r="2.5" style="fill:var(--warn)"/><text x="170" y="16" text-anchor="end" style="font-family:var(--ui);font-size:10px;fill:var(--text-soft)">+полразмера</text></svg>'
+    }},
+  {id:'socks', cat:'base', name:'Треккинговые носки (мериносовые, 3–4 пары)', why:'Идут в комплекте с ботинками — без правильных носков даже хорошие ботинки натрут.',
+    note:'Хлопок — главный враг: впитывает пот, не сохнет на треке и гарантирует мозоли. Только шерсть/синтетика, от хлопковых носков стоит избавиться ещё дома.',
+    rec:'either', nepalUsd:5, nepalLabel:'$3–6 за пару',
+    home:{ru:{v:1200,l:'800–2 000 ₽ за пару'}, th:{v:250,l:'150–400 ฿ за пару'}, eu:{v:12,l:'8–18 € за пару'}},
+    picks:[
+      {role:'топ-пик', name:'Darn Tough Hiker Micro Crew', sub:'меринос+нейлон+лайкра, муж/жен', verdict:'Бесшовная зональная вязка, пожизненная гарантия — почти исключает мозоли', photo:'img/darntough_socks.jpg'},
+      {role:'альтернатива', name:'Smartwool Mountaineer', verdict:'Максимально толстые — для холодных ночей и штурма перевала', photo:'img/smartwool_mountaineer.jpg'}
+    ],
+    guide:{
+      points:['Состав — шерсть мериноса или синтетика (Coolmax/полипропилен), хлопок исключить полностью','3–4 пары: на треке их не всегда высушить за ночь','На месте в Тамеле есть носки из шерсти яка — тёплые, но грубая вязка: только для сна в лодже, не для ходьбы']
+    }},
+  {id:'thermo', cat:'base', name:'Термобельё (дневное + ночное)', why:'Два комплекта: один в пути, другой сухой на ночь в лодже.',
+    note:'В уличных лавках Тамеля под видом мериноса часто продают хлопок с акрилом — берите только в проверенном магазине (см. список ниже), не с лотка.',
+    rec:'either', nepalUsd:45, nepalLabel:'$20–100 (только в проверенном магазине)',
+    home:{ru:{v:8000,l:'4 000–12 000 ₽'}, th:{v:1750,l:'1 000–2 500 ฿'}, eu:{v:80,l:'40–120 €'}},
+    picks:[
+      {role:'топ-пик', name:'Smartwool Classic Thermal 250', sub:'100% меринос, муж/жен', verdict:'Греет даже влажным, 10–14 дней без запаха', photo:'img/smartwool_thermal.jpg'},
+      {role:'на месте', name:'Sonam Gear Shedir Thermal', verdict:'Отличное качество/цена, ~$35–40 за комплект', photo:'img/sonam_thermal.jpg'}
+    ],
+    guide:{
+      points:['Альтернатива: Patagonia Capilene Midweight (синтетика) — сохнет быстрее, лучше для жарких низовий','Состав ≥85–90% шерсть (меринос) или хороший синтетик — хлопок мокнет и не греет','Шов плоский (flatlock) — обычный шов натирает под рюкзаком'],
+      example:'Алина брала такой комплект в Тамеле (район Ботани) за ≈7 000 ₨ (~$50) — плотный, держит тепло. Дешевле тоже есть, смотрите на состав, а не только на цену.',
+      svg:'<svg viewBox="0 0 240 130" xmlns="http://www.w3.org/2000/svg"><path d="M95 14 L78 8 L55 20 L62 38 L78 32 L78 112 L142 112 L142 32 L158 38 L165 20 L142 8 L125 14 Q110 22 95 14 Z" style="fill:none;stroke:var(--heading);stroke-width:2;stroke-linejoin:round"/><line x1="110" y1="45" x2="146" y2="45" style="stroke:var(--warn);stroke-width:1"/><circle cx="110" cy="45" r="2.5" style="fill:var(--warn)"/><text x="148" y="48" style="font-family:var(--ui);font-size:10px;fill:var(--text-soft)">≥85% шерсть</text><line x1="80" y1="70" x2="146" y2="70" style="stroke:var(--warn);stroke-width:1"/><circle cx="80" cy="70" r="2.5" style="fill:var(--warn)"/><text x="148" y="73" style="font-family:var(--ui);font-size:10px;fill:var(--text-soft)">плоский шов</text><line x1="100" y1="95" x2="146" y2="95" style="stroke:var(--warn);stroke-width:1"/><circle cx="100" cy="95" r="2.5" style="fill:var(--warn)"/><text x="148" y="98" style="font-family:var(--ui);font-size:10px;fill:var(--text-soft)">плотная ткань</text></svg>'
+    }},
+  {id:'fleece', cat:'base', name:'Флиска или тонкий утеплённый анорак', why:'Средний слой — важнее пухового, его носите почти весь день.',
+    note:'Простая физика ткани — переплачивать за бренд не нужно, проверьте только молнии (лучше YKK).',
+    rec:'nepal', nepalUsd:20, nepalLabel:'$15–25',
+    home:{ru:{v:4750,l:'2 500–7 000 ₽'}, th:{v:850,l:'500–1 200 ฿'}, eu:{v:32,l:'15–50 €'}},
+    shop:'Setapathar / Kala Patthar',
+    picks:[
+      {role:'топ-пик', name:'Patagonia R1 Air Full-Zip', verdict:'Канальный флис отводит пар на подъёме, держит тепло под хардшеллом', photo:'img/patagonia_r1air.jpg'},
+      {role:'на месте', name:'Sonam Gears', verdict:'Купить в Катманду, хорошее качество/цена', photo:'img/sonam_fleece.jpg'},
+      {role:'на месте', name:'Decathlon Quechua', verdict:'Бюджетный международный вариант', photo:'img/decathlon_fleece.jpg'}
+    ],
+    guide:{
+      points:['Альтернатива: Arc\'teryx Atom LT Hoody — гибрид флиски и лёгкой ветровки в одном','Базовая физика ткани не меняется от бренда — тут можно не переплачивать, если бюджет ограничен','Проверяйте молнии (YKK) и отсутствие хлопка в составе','Непальский этнический вариант — Sherpa Adventure Gear Rolpa']
+    }},
+  {id:'down', cat:'base', name:'Пуховик (от 700 fill power)', why:'Вечера в лоджах выше 3000 м холодные, отопления нет.',
+    rec:'rent', nepalUsd:20, nepalLabel:'аренда ≈$1–2/день (≈$15–28 за трек)',
+    home:{ru:{v:27500,l:'15 000–40 000 ₽'}, th:{v:3000,l:'2 000–4 000 ฿'}, eu:{v:275,l:'150–400 €'}},
+    shop:"Shona's Alpine",
+    picks:[
+      {role:'топ-пик', name:'Rab Electron Pro', sub:'800 FP, если покупать', verdict:'Лучший баланс тепла и веса для ти-хаус трека', photo:'img/rab_electron.jpg'},
+      {role:'на месте', name:'Sonam Gear Shishapangma/Jigdrel', sub:'850 FP, $70–100', verdict:'Честная своя линия, не подделка под чужой логотип', photo:'img/sonam_down.jpg'}
+    ],
+    guide:{
+      points:['Альтернатива: Mountain Hardwear Ghost Whisperer/2 — экстремально лёгкий для тех, кто несёт рюкзак сам','Аренда почти всегда выгоднее покупки, если не планируете зимние горы после похода','Проверяйте, что пух «восстанавливается» после сжатия — слежавшийся не греет, даже если на бирке написано −20°']
+    }},
+  {id:'membrane', cat:'base', name:'Мембранная куртка (дождь/ветер)', why:'Главная статья расхода на снаряжение — и главный повод для путаницы.',
+    note:'Только оригинал и только в проверенном магазине — непальский noname-пошив мембраны реальные треккеры в один голос называют не вариантом. Дешёвые «мембраны» за $15–60 — это нейлон с пропиткой, которая смывается после первого дождя: на длинном переходе вы промокнете изнутри от своего же пота. Фирменные оригиналы (North Face, Mountain Hardwear, Marmot, Rab) в Тамеле и правда дешевле, чем аналоги в РФ — это не миф.',
+    rec:'nepal', nepalUsd:175, nepalLabel:'≈$150–200 (только оригинал)',
+    home:{ru:{v:30000,l:'15 000–45 000 ₽'}, th:{v:3500,l:'2 000–5 000 ฿'}, eu:{v:225,l:'100–350 €'}},
+    picks:[
+      {role:'топ-пик', name:'Arc\'teryx Beta LT', sub:'3-слойный Gore-Tex, премиум', verdict:'Выдерживает штормовой ветер на перевале, под неё влезает толстый пуховик', photo:'img/arcteryx_beta.jpg'},
+      {role:'альтернатива', name:'The North Face', sub:'фирменный оригинал', verdict:'Один из брендов, которые реально продаются в Тамеле дешевле, чем в РФ', photo:'img/tnf_venture.jpg'},
+      {role:'альтернатива', name:'Marmot PreCip / аналоги', sub:'бюджетнее Arc\'teryx', verdict:'Надёжный недорогой хардшелл, тоже встречается в фирменных магазинах Катманду', photo:'img/marmot_jacket.jpg'}
+    ],
+    guide:{
+      points:['Ещё один бюджетный вариант — Patagonia Torrentshell 3L, пакуется в собственный карман','Также встречаются фирменные Mountain Hardwear и Rab — смотрите по наличию и посадке на месте','Как читать цифры на российских маркетплейсах: водостойкость от 10 000 мм — приемлемо, от 20 000 мм — уже премиум-уровень; дышимость от 10 000 г/м²/24ч — хорошо, ниже — вспотеете на подъёме. Указаны ли цифры вообще — уже хороший знак (у подделок их обычно нет)','3-слойная мембрана прочнее и дышит лучше 2,5-слойной, но и тяжелее/дороже — для 16 дней трека 2,5-слойная тоже отработает, если бюджет ограничен','Локального непальского пошива нет — «копии Gore-Tex» это глухой полиуретан без микропор, не рекомендуется вообще','Пропитку (DWR) проверяют каплей воды: на оригинале она скатывается шариком, а не впитывается'],
+      photo:{src:'img/ykk_jacket_zipper.jpg', alt:'Молния YKK крупным планом на техничной куртке', cap:'Ищите тиснение «YKK» на бегунке — маркер нормальной фурнитуры'}
+    }},
+  {id:'pants', cat:'base', name:'Треккинговые штаны с вентиляцией', why:'Широкие/карго, под которые без проблем влезает термобельё.',
+    rec:'nepal', nepalUsd:25, nepalLabel:'$15–35',
+    home:{ru:{v:7000,l:'4 000–10 000 ₽'}, th:{v:1400,l:'800–2 000 ฿'}, eu:{v:70,l:'40–100 €'},},
+    note:'Местные штаны из софтшелла прочны — проверяйте швы под нагрузкой и молнии (YKK).',
+    picks:[
+      {role:'топ-пик', name:'Fjallraven Keb Trousers', sub:'есть женский крой Curved', verdict:'Крупные вентиляционные молнии на бёдрах и икрах под перепад −10°…+15°', photo:'img/fjallraven_keb.jpg'},
+      {role:'на месте', name:'Sonam Gear Trek Pants', sub:'~$25–30', verdict:'Локальный бренд, Катманду', photo:'img/sonam_pants.jpg'}
+    ],
+    guide:{
+      points:['Альтернатива: Prana Stretch Zion II (муж) / Halle II (жен) — легче, закатывающиеся штанины для низовий','Местный пошив (софтшелл) справляется отлично — переплачивать за бренд ради одного похода не обязательно','Проверяйте молнии (YKK) и швы на карманах под нагрузкой']
+    }},
+  {id:'poles', cat:'base', name:'Треккинговые палки', why:'Обязательны на спуске с перевала — сброс 1600 м за день.',
+    note:'Карбоновые в Непале почти не найти — под их видом часто красят алюминий. Простые алюминиевые проще и дешевле купить на месте, а в конце похода оставить портерам как чаевые.',
+    rec:'either', nepalUsd:17, nepalLabel:'$10–25 (аренда $0,5–2/день)',
+    home:{ru:{v:9000,l:'3 000–15 000 ₽'}, th:{v:1550,l:'600–2 500 ฿'}, eu:{v:90,l:'30–150 €'}},
+    picks:[
+      {role:'топ-пик', name:'Black Diamond Alpine Carbon Cork', verdict:'Карбон гасит вибрацию от ударов о камни, пробковая рукоять не дубеет на морозе', photo:'img/bd_poles.jpg'},
+      {role:'на месте', name:'Decathlon Quechua MH100', verdict:'Простой бюджетный алюминиевый вариант', photo:'img/decathlon_poles.jpg'}
+    ],
+    guide:{
+      points:['Альтернатива: Leki Khumbu Lite — алюминий тяжелее, но при перегрузке гнётся, а не ломается (можно разогнуть и идти дальше)','Важно — только рычажные (клипсовые) фиксаторы: цанговые закручивающиеся замерзают и клинят','В Катманду простые от 500–1000 ₨, на Лейксайде в Покхаре за те же модели просят в разы больше — не переплачивайте там']
+    }},
+  {id:'backpack', cat:'base', name:'Рюкзак 40–60 л', why:'Второй по важности элемент после ботинок — определяет комфорт всего похода.',
+    note:'У реплик часто не регулируется спинка, а пластиковые фастексы лопаются на морозе. Подгонка под свою спину дома — не прихоть, а важная деталь.',
+    rec:'home', nepalUsd:30, nepalLabel:'реплика $20–40 (аренда $1–1,5/день)',
+    home:{ru:{v:23500,l:'12 000–35 000 ₽'}, th:{v:4250,l:'2 500–6 000 ฿'}, eu:{v:175,l:'100–250 €'}},
+    picks:[
+      {role:'топ-пик', name:'Osprey Atmos AG 65/50', sub:'мужской — сетчатая спинка', verdict:'Натяжная сетка Anti-Gravity переносит до 80% веса со спины на таз, лучшая вентиляция в жарких низовьях', photo:'img/osprey_atmos.jpg'},
+      {role:'топ-пик', name:'Osprey Aura AG 65/50', sub:'женский — та же система', verdict:'Анатомический угол наклона бёдер, лямки уже расставлены под женскую грудную клетку', photo:'img/osprey_aura.jpg'},
+      {role:'альтернатива', name:'Deuter Aircontact Core 50+10', sub:'жёсткий каркас (есть версия SL для женщин)', verdict:'Лучше держит тяжёлый груз (от 15–18 кг), если без портера — но тяжелее и меньше вентиляции', photo:'img/deuter_aircontact.jpg'},
+      {role:'на месте', name:'Decathlon Simond MT100', sub:'50L, бюджетно', verdict:'Нормальный рабочий вариант — обязательно сравните посадку в магазине', photo:'img/decathlon_backpack.jpg'}
+    ],
+    guide:{
+      points:['Если впервые выбираете рюкзак: сначала объём и тип спинки, а бренд — потом. Сетчатая спинка (как у Osprey) дышит лучше, но держит меньший вес комфортно; жёсткий каркас с мягкой спинкой (как у Deuter) — наоборот','40–60 л, если часть вещей несёт портер; 55–65 л, если несёте сами всё — лишний объём почти всегда означает лишний вес, не берите «про запас»','Пояс должен сидеть на бёдрах (на тазовых костях), а не на талии — именно туда должен уходить вес, а не на плечи','Длина спины подбирается под рост, не под объём — у женских моделей она короче и пояс другого профиля; мерить обязательно, по возможности с реальным весом в рюкзаке','Удобно, когда есть: боковые карманы без снятия рюкзака, нижний доступ к спальнику отдельной молнией, компрессионные ремни, чтобы утянуть полупустой рюкзак','Чехол от дождя — плюс, если уже в комплекте, если нет — докупается отдельно за недорого'],
+      svg:'<svg viewBox="0 0 240 145" xmlns="http://www.w3.org/2000/svg"><rect x="65" y="22" width="70" height="86" rx="12" style="fill:none;stroke:var(--heading);stroke-width:2"/><rect x="100" y="55" width="16" height="35" rx="6" style="fill:none;stroke:var(--heading);stroke-width:1.5"/><path d="M75 22 Q70 8 85 5" style="fill:none;stroke:var(--heading);stroke-width:2"/><path d="M125 22 Q130 8 115 5" style="fill:none;stroke:var(--heading);stroke-width:2"/><path d="M65 95 Q55 112 40 108" style="fill:none;stroke:var(--heading);stroke-width:3"/><path d="M135 95 Q145 112 160 108" style="fill:none;stroke:var(--heading);stroke-width:3"/><line x1="45" y1="106" x2="14" y2="120" style="stroke:var(--warn);stroke-width:1"/><circle cx="45" cy="106" r="2.5" style="fill:var(--warn)"/><text x="10" y="134" style="font-family:var(--ui);font-size:10px;fill:var(--text-soft)">пояс — на бёдрах</text><line x1="100" y1="25" x2="100" y2="13" style="stroke:var(--warn);stroke-width:1"/><circle cx="100" cy="25" r="2.5" style="fill:var(--warn)"/><text x="100" y="11" text-anchor="middle" style="font-family:var(--ui);font-size:10px;fill:var(--text-soft)">длина спины — под рост</text><line x1="108" y1="60" x2="175" y2="55" style="stroke:var(--warn);stroke-width:1"/><circle cx="108" cy="60" r="2.5" style="fill:var(--warn)"/><text x="178" y="58" style="font-family:var(--ui);font-size:10px;fill:var(--text-soft)">чехол от</text><text x="178" y="69" style="font-family:var(--ui);font-size:10px;fill:var(--text-soft)">дождя</text></svg>'
+    }},
+  {id:'sleepbag', cat:'base', name:'Спальник (комфорт до −10…−15°)', why:'В лоджах не отапливают спальни.',
+    note:'Аренда почти всегда выгоднее покупки ради одного похода — экономит и бюджет, и место в сумке.',
+    rec:'rent', nepalUsd:22, nepalLabel:'аренда ≈$1–2/день (депозит до $250)',
+    home:{ru:{v:35000,l:'20 000–50 000 ₽'}, th:{v:6000,l:'4 000–8 000 ฿'}, eu:{v:350,l:'200–500 €'}},
+    shop:"Shona's Alpine",
+    picks:[
+      {role:'топ-пик', name:'Western Mountaineering Versalite', sub:'850+ FP, ~900г, если покупать', verdict:'Честный комфорт −12°C, инвестиция на десятилетия', photo:'img/wm_versalite.jpg'}
+    ],
+    guide:{
+      points:['Альтернатива: Sea to Summit Trek Tk3 — чуть тяжелее, зато раскрывается в одеяло для тёплых низовий','Для российских участников в продаже (АльпИндустрия): BASK Trekking V2 −19° ≈27 780 ₽ — бюджетно и ровно под нашу температуру; The North Face Blue Kazoo ≈39 500–41 250 ₽; Sivera Ирий −10° ≈44 900 ₽','Смотрите на температуру «комфорт», не «экстрим» — на этикетке это другая, более мелкая цифра','В мелких лавках температурный рейтинг завышают: сожмите спальник — слежавшийся пух не «надувается» обратно и не греет','Аренда в Shona\'s Alpine — местный пух, тяжелее (~2.5кг), но держит реальные −20°C, пух регулярно чистят','Вкладыш внутрь — следующая позиция в списке, с арендованным спальником обязателен (гигиена)'],
+      svg:'<svg viewBox="0 0 230 130" xmlns="http://www.w3.org/2000/svg"><path d="M110 8 C152 8 172 28 170 55 C168 92 150 120 110 122 C70 120 52 92 50 55 C48 28 68 8 110 8 Z" style="fill:none;stroke:var(--heading);stroke-width:2"/><path d="M110 20 C136 20 150 34 148 55 C147 80 136 104 110 106 C84 104 73 80 72 55 C70 34 84 20 110 20 Z" style="fill:none;stroke:var(--calm);stroke-width:1.5;stroke-dasharray:3,3"/><line x1="150" y1="25" x2="193" y2="15" style="stroke:var(--warn);stroke-width:1"/><circle cx="150" cy="25" r="2.5" style="fill:var(--warn)"/><text x="190" y="11" text-anchor="end" style="font-family:var(--ui);font-size:10px;fill:var(--text-soft)">«комфорт», не «экстрим»</text><text x="110" y="59" text-anchor="middle" style="font-family:var(--ui);font-size:10px;fill:var(--calm)">вкладыш</text><text x="110" y="70" text-anchor="middle" style="font-family:var(--ui);font-size:10px;fill:var(--calm)">внутри</text></svg>'
+    }},
+  {id:'gloves', cat:'base', name:'Перчатки — тонкие + тёплые', why:'Две пары: тонкие на ходьбу, тёплые на привалы и перевал.',
+    rec:'nepal', nepalUsd:17, nepalLabel:'$5–30',
+    home:{ru:{v:4500,l:'2 000–7 000 ₽'}, th:{v:1000,l:'500–1 500 ฿'}, eu:{v:40,l:'20–60 €'}},
+    picks:[
+      {role:'топ-пик', name:'Hestra Army Leather Heli Ski Mitt', sub:'тёплый слой, варежка — привезти', verdict:'Пальцы греют друг друга, кожаная ладонь не скользит на палках', photo:'img/hestra_mitt.jpg'},
+      {role:'топ-пик', name:'Outdoor Research Vigor Sensor', sub:'тонкий слой — привезти', verdict:'Сенсорные пальцы — можно пользоваться телефоном не снимая', photo:'img/or_vigor.jpg'},
+      {role:'на месте', name:'Sonam Gears', verdict:'Тонкий+тёплый слой, купить в Катманду', photo:'img/sonam_gloves.jpg'},
+      {role:'альтернатива', name:'Decathlon Forclaz/Simond', verdict:'Бюджетный интернациональный вариант — есть и в ЮВА, и в Европе', photo:'img/decathlon_gloves.jpg'}
+    ],
+    guide:{
+      points:['Система из двух слоёв: тонкий — флис/полартек, тёплый — варежка/перчатка для перевала, лучше с мембраной','На месте в Непале также встречается Sherpa Adventure Gear (шерсть+флис)']
+    }},
+  {id:'hatbuff', cat:'base', name:'Шапка + простой бафф', why:'Базовая защита от ветра на перевале и пыли в ущелье Кали-Гандаки.',
+    note:'Вязаные шапки из шерсти яка — заодно и хороший сувенир, поддерживает местных мастеров.',
+    rec:'nepal', nepalUsd:8, nepalLabel:'$3–13',
+    home:{ru:{v:2000,l:'1 000–3 000 ₽'}, th:{v:325,l:'150–500 ฿'}, eu:{v:20,l:'10–30 €'}},
+    picks:[
+      {role:'топ-пик', name:'Buff Lightweight Merino Wool', sub:'бафф — привезти', verdict:'Не копит запах дыхания за недели ношения, в отличие от синтетики', photo:'img/buff_merino.jpg'},
+      {role:'альтернатива', name:'Smartwool Beanie', sub:'тонкая шапка — привезти', verdict:'Двухслойный меринос, низкий профиль под капюшон', photo:'img/smartwool_beanie.jpg'},
+      {role:'на месте', name:'Sonam Gears', sub:'утеплённая шапка', verdict:'Купить в Катманду', photo:'img/sonam_beanie.jpg'}
+    ],
+    guide:{
+      points:['Вязаная шапка из шерсти яка — берите прямо на месте, это и сувенир тоже; есть и Sherpa Adventure Gear Handknit (с флисом у ушей)','Синтетический бафф на месте — копейки, берите минимум два (один на шею, один на лицо от пыли)']
+    }},
+  {id:'headlamp', cat:'base', name:'Налобный фонарик', why:'Выход на перевал — около 4 утра, в темноте.',
+    note:'Если совсем нет возможности привезти — в Тамеле есть аренда ($0,5–1/день) в тех же проверенных магазинах (см. список ниже); это надёжнее, чем купить дешёвую реплику с ненадёжными контактами.',
+    rec:'either', nepalUsd:1, nepalLabel:'аренда $0,5–1/день в проверенном магазине',
+    home:{ru:{v:5250,l:'2 500–8 000 ₽'}, th:{v:1250,l:'500–2 000 ฿'}, eu:{v:47,l:'25–70 €'}},
+    picks:[
+      {role:'топ-пик', name:'Petzl Actik Core', sub:'600 лм — привезти', verdict:'Гибрид: аккумулятор заряжается по USB, но при разряде на морозе меняется на 3×AAA из любого лоджа', photo:'img/petzl_actik.jpg'}
+    ],
+    guide:{
+      points:['Альтернатива: Nitecore NU25 UL (400 лм, 45г) — ультралёгкий, есть красный свет, чтобы не слепить соседей по комнате ночью','Если фонарик только на месте: честного «лучшего непальского бренда» по проверенным отзывам у нас нет данных — безопаснее взять в аренду оригинал в проверенном магазине (Makalu E-Traders, Shona\'s Alpine), чем купить непонятную копию','Проверка перед выходом на маршрут: включите все режимы (в т.ч. красный), покрутите фокусировку, пошевелите разъём батарейного отсека — люфт и окисленные контакты видны сразу; возьмите с собой запасные батарейки AAA независимо от типа фонарика']
+    }},
+  {id:'powerbank', cat:'base', name:'Пауэрбанк', why:'Розетки в лоджах платные ($3–5 за зарядку), а на холоде литиевые батареи теряют до 40% ёмкости — берите с запасом.',
+    note:'В Непале часто продают банки с завышенной в разы заявленной ёмкостью (20 000 mAh на деле — 5 000).',
+    rec:'home', nepalUsd:25, nepalLabel:'$15–40 (риск подделки ёмкости)',
+    home:{ru:{v:3000,l:'2 000–4 000 ₽'}, th:{v:900,l:'600–1 200 ฿'}, eu:{v:35,l:'20–50 €'}},
+    picks:[
+      {role:'топ-пик', name:'Nitecore NB10000 Gen 4', sub:'IPX7, 150г', verdict:'Кремний-углеродный анод стабилен на морозе — классика теряет заряд', photo:'img/nitecore_nb10000.jpg'},
+      {role:'альтернатива', name:'UGREEN / Anker 10000–20000', sub:'широко доступны, в т.ч. в России', verdict:'Без экзотики на морозе, зато легко купить и найти оригинал', photo:'img/ugreen_powerbank.jpg'}
+    ],
+    guide:{
+      points:['Сколько брать: свежий iPhone/флагман + съёмка фото-видео на треке — берите 20 000 mAh; если телефоном пользуетесь по минимуму (связь, карты) — хватит 10 000 mAh','На ночь кладите в спальник, днём — во внутренний карман пуховика: греется теплом тела, меньше теряет заряд']
+    }},
+  {id:'liner', cat:'base', name:'Шёлковый/флисовый вкладыш в спальник', why:'Со своим спальником — добавляет пару градусов. С арендованным — элементарная гигиена, спальник до вас грел кто-то другой.',
+    rec:'either', nepalUsd:10, nepalLabel:'$5–15 (аренда $0,5/день)',
+    home:{ru:{v:2750,l:'1 500–4 000 ₽'}, th:{v:700,l:'400–1 000 ฿'}, eu:{v:27,l:'15–40 €'}},
+    shop:'Makalu E-Traders'},
+
+  // --- ХОЛОДА И ВЫСОТА ---
+  {id:'microspikes', cat:'cold', name:'Микрокошки / ледоступы — только оригинал', why:'Держат сцепление до −30°C на льду перевала Торонг-Ла (5416 м).',
+    note:'Если не привезли — безопаснее взять оригинал в аренду в проверенном магазине (см. список ниже), чем купить дешёвую подделку на TPE-пластике: она хрупко рвётся ниже −10°C.',
+    rec:'either', nepalUsd:2, nepalLabel:'аренда $1–2/день оригинала в проверенном магазине',
+    home:{ru:{v:7000,l:'4 000–10 000 ₽'}, th:{v:2100,l:'1 200–3 000 ฿'}, eu:{v:60,l:'40–80 €'}},
+    picks:[
+      {role:'топ-пик', name:'Kahtoola MICROspikes', sub:'12 шипов 3/8" — привезти', verdict:'Эластомер держит эластичность до −30°C — не рвётся на морозе', photo:'img/kahtoola_microspikes.jpg'}
+    ],
+    guide:{
+      points:['Альтернатива: Snowline Chainsen Light — легче, но считается менее живучим, чем Kahtoola','Если выбирать на месте в Непале: берите только в проверенном магазине (Makalu E-Traders, Shona\'s Alpine) — оригинал в аренду, не покупку безымянной копии с лотка','Как отличить на ощупь: металлическая цепь со звеньями и острыми стальными шипами, не литая резина; толстый эластомерный харнесс с тиснёным логотипом бренда (см. фото)','Если шипы выглядят как единая резиновая форма без отдельной цепи — это подделка, не берите даже бесплатно']
+    }},
+  {id:'merinobuff', cat:'cold', name:'Бафф из 100% мериноса', why:'Греет вдыхаемый воздух и не леденеет в панцирь, как флис — защита от «кхумбу-кашля».',
+    note:'В Тамеле часто смесовая синтетика под видом шерсти — оригинальный Buff там тоже стоит не дешевле, чем дома.',
+    rec:'home', nepalUsd:30, nepalLabel:'≈$30 (только оригинал)',
+    home:{ru:{v:3750,l:'3 000–4 500 ₽'}, th:{v:1250,l:'1 000–1 500 ฿'}, eu:{v:30,l:'25–35 €'}}},
+
+  // --- КОМФОРТ ---
+  {id:'leukotape', cat:'comfort', name:'Лейкотейп на оксиде цинка (Leukotape P)', why:'Держится неделю несмотря на влагу и трение — обычный пластырь слетает в первый же день спуска.',
+    note:'В Катманду оригинал практически не найти — это из позиций «только из дома». Ищите по названию «Leukotape P» (BSN Medical/Essity) или аналог «Mueller Zinc Oxide Tape» — в России продаётся на Ozon/Wildberries под этим же названием (ищите «лейкопластырь тейп Leukotape»); в Таиланде — в аптеках Boots/Watsons под брендами Mueller или 3M; в Европе — в любой спортивной аптеке/ортопедическом отделе.',
+    rec:'home', nepalUsd:0, nepalLabel:'не найти',
+    home:{ru:{v:2000,l:'1 500–2 500 ₽'}, th:{v:600,l:'400–800 ฿ (только таблетки, не тейп)'}, eu:{v:15,l:'10–20 €'}}},
+  {id:'water', cat:'comfort', name:'Обеззараживание воды (таблетки / UV-стерилизатор)', why:'UV-стерилизатор не даёт привкуса в отличие от таблеток йода — на высоте это иногда решает, будете ли вы пить достаточно.',
+    note:'Искать по названию: таблетки «Aquatabs» или «Micropur» (Katadyn) — продаются почти везде (аптеки, спортивные магазины, Ozon/Wildberries в России, Boots/Watsons в Таиланде, любая аптека в Европе). UV-стерилизатор — модель «SteriPen» (гуглить/искать по этому названию).',
+    rec:'either', nepalUsd:15, nepalLabel:'$7–37 таблетки', homeRub:5000, homeLabel:'≈5 000 ₽ SteriPen'},
+  {id:'nasal', cat:'comfort', name:'Густой назальный гель', why:'Нулевая влажность на высоте сушит слизистую до трещин и кровотечений — спрей испаряется за минуты, гель держится.',
+    note:'В России — «Аквалор гель» или «Пиносол» (любая аптека); в Европе — «Ayr Saline Nasal Gel»; в Таиланде ищите в аптеке по-английски «moisturizing saline nasal gel» — конкретных локальных брендов не нашли, но формулировка понятна везде.',
+    rec:'home', homeRub:500, homeLabel:'≈500 ₽'},
+  {id:'kula', cat:'comfort', name:'Гигиенические салфетки/бумага', why:'Решает вопрос туалета на природе в минус на высоте, не занимает много места.',
+    note:'Многоразовая Kula Cloth — приятный вариант, но не обязательна: обычные одноразовые влажные салфетки работают так же. Берите 2 упаковки на человека — одной большой пачки хватает примерно на 6 дней.',
+    rec:'home', homeRub:600, homeLabel:'≈600 ₽ (2 упаковки) / Kula Cloth ≈2 000 ₽'},
+  {id:'drysh', cat:'comfort', name:'Сухой шампунь + детская присыпка', why:'Голову часто не моют 10–14 дней — раздеваться в неотапливаемой душевой рискованно для простуды.', rec:'either', nepalUsd:5, nepalLabel:'≈$5', homeRub:500, homeLabel:'≈500 ₽'},
+  {id:'slippers', cat:'comfort', name:'Лёгкие тапки для лоджей', why:'Полы в лоджах холодные, в санузле часто влажные — по вечерам удобнее в тапках, чем в треккинговых ботинках.',
+    note:'Не нужны тяжёлые технические чуни (как у The North Face) — в санузле промокают и в них жарко ходить. Простых лёгких сланцев, в которые влезет тёплый носок, достаточно; если хочется — берите с прорезиненной нескользящей подошвой.',
+    rec:'either', nepalUsd:4, nepalLabel:'≈$3–5', homeRub:500, homeLabel:'почти любые свои',
+    picks:[
+      {role:'топ-пик', name:'Adidas Adilette (или аналог)', sub:'слайдеры', verdict:'Лёгкие, с рифлёной нескользящей подошвой, влезает тёплый носок', photo:'img/adidas_slides.jpg'}
+    ]},
+  {id:'peebottle', cat:'comfort', name:'Бутылка для ночи (с меткой!)', why:'Диамокс от горной болезни учащает мочеиспускание — 2–3 похода в −10° за ночь ломают сон.', rec:'nepal', nepalUsd:1, nepalLabel:'любая бутылка на месте'},
+  {id:'nalgene', cat:'comfort', name:'Широкогорлая фляга-грелка', why:'Хозяин лоджа нальёт кипяток перед сном — в спальник в ноги, греет 5–6 часов.', rec:'nepal', nepalUsd:8, nepalLabel:'≈$8'},
+  {id:'flavor', cat:'comfort', name:'Саше соевого соуса / Шрирачи / бульонные кубики', why:'Высотная анорексия делает дал-бат пресным — острое и солёное возвращает аппетит.',
+    note:'Можно и на месте — в супермаркетах Катманду (Bhat Bhateni и похожие) есть и соевый соус, и бульонные кубики (Maggi/Knorr). Из дома есть смысл везти только если любите конкретный соус (например, настоящую Шрирачу — её не везде найдёшь).',
+    rec:'either', nepalUsd:3, nepalLabel:'≈$3 в супермаркете Катманду', homeRub:300, homeLabel:'≈300 ₽'},
+  {id:'protein', cat:'comfort', name:'Белковые снеки (вяленое мясо, джерки, сыровяленая колбаса)', why:'Выше Намче-Базара по буддийским традициям скот не забивают — мясо на треке дефицит, а это компактный белок без холодильника: сушёное/вяленое мясо кусочками или полосками, вроде солёной сыровяленой колбасы, только без жира.',
+    note:'Берите ≈2 пачки на человека, если хочется закрывать белок регулярно. Из дома — обычная сыровяленая колбаса/бастурма/вяленая говядина. Из Таиланда — там отличный и дешёвый сушёный говяжий/свиной джерки (продаётся на любом рынке и в 7-Eleven). В Катманду тоже можно найти перед выходом на трек — сушёное мясо яка в супермаркетах, но выбор меньше и дороже.',
+    rec:'either', nepalUsd:6, nepalLabel:'≈$6 за пачку (Катманду, перед треком)', homeRub:1500, homeLabel:'≈1 500 ₽ (2 пачки)'},
+  {id:'ereader', cat:'comfort', name:'Э-ридер без подсветки', why:'После 16:00 в холодной столовой 4–5 часов нечем заняться, связь нестабильна.', rec:'home', homeRub:8000, homeLabel:'≈8 000 ₽, если ещё нет'},
+  {id:'throat', cat:'comfort', name:'Леденцы для горла + увлажняющие капли для глаз', why:'Ротовое дыхание на высоте сушит гортань до кашля — мешает спать вам и соседям за тонкой стеной.',
+    note:'Самый распространённый вариант почти везде в мире — Strepsils/Strepsil (так и называется в России, Таиланде, Европе — его легко гуглить и узнавать на любом языке). В России альтернатива — «Доктор Мом», «Аджисепт».',
+    rec:'either', nepalUsd:3, nepalLabel:'≈$3', homeRub:300, homeLabel:'≈300 ₽'},
+  {id:'dogtreats', cat:'comfort', name:'Лакомства для местных собак', why:'Гималайские собаки часто идут с группой — угощение снижает тревожность не только у них.', rec:'nepal', nepalUsd:2, nepalLabel:'≈$2 на месте'},
+  {id:'sunglasses', cat:'comfort', name:'Горные солнцезащитные очки (категория 3)', why:'На снегу у перевала отражение бьёт по глазам даже в облачный день — но для большинства маршрута хватает обычной категории 3.',
+    note:'Тёмный пластик без реального UV-фильтра опасен: зрачок расширяется, а защиты нет — риск ожога сетчатки. Лучше взять из дома сертифицированные.',
+    rec:'home', nepalUsd:15, nepalLabel:'$10–20 (риск без UV-фильтра)',
+    home:{ru:{v:20000,l:'12 590–28 990 ₽ (Julbo, АльпИндустрия)'}, th:{v:2250,l:'1 000–3 500 ฿'}, eu:{v:100,l:'50–150 €'}},
+    picks:[
+      {role:'топ-пик', name:'Julbo Montebianco 2', sub:'муж', verdict:'Фотохром Reactiv 2-4 сам подстраивается от леса до ледника', photo:'img/julbo_montebianco.jpg'},
+      {role:'топ-пик', name:'Julbo Monterosa 2', sub:'жен', verdict:'Та же фотохромная линза, женская посадка', photo:'img/julbo_monterosa.jpg'}
+    ],
+    guide:{
+      points:['Альтернатива: Julbo Explorer 2.0/Shield — фиксированная тёмная линза Spectron 4 (5%), дешевле: в АльпИндустрии Shield ≈14 070 ₽, Camino ≈12 590 ₽','Категория 3 — хватает на большей части маршрута, Алина сама берёт такие','Категория 4 — только если планируете подолгу стоять на снегу/леднике в яркое солнце','Важно — реальный UV400, не просто тёмное стекло; боковые шторки блокируют свет сбоку'],
+      svg:'<svg viewBox="0 0 220 110" xmlns="http://www.w3.org/2000/svg"><ellipse cx="70" cy="55" rx="38" ry="28" style="fill:none;stroke:var(--heading);stroke-width:2"/><ellipse cx="150" cy="55" rx="38" ry="28" style="fill:none;stroke:var(--heading);stroke-width:2"/><path d="M108 50 Q110 45 112 50" style="fill:none;stroke:var(--heading);stroke-width:2"/><path d="M32 50 Q10 48 5 40" style="fill:none;stroke:var(--heading);stroke-width:2"/><path d="M188 50 Q210 48 215 40" style="fill:none;stroke:var(--heading);stroke-width:2"/><path d="M30 35 Q15 40 18 55" style="fill:none;stroke:var(--heading);stroke-width:1.5;stroke-dasharray:2,2"/><line x1="18" y1="55" x2="8" y2="75" style="stroke:var(--warn);stroke-width:1"/><circle cx="18" cy="55" r="2.5" style="fill:var(--warn)"/><text x="5" y="90" style="font-family:var(--ui);font-size:10px;fill:var(--text-soft)">боковая защита</text><text x="110" y="100" text-anchor="middle" style="font-family:var(--ui);font-size:10px;fill:var(--calm)">категория 3 — хватает почти везде</text></svg>'
+    }},
+];
+
+const SHOPS = [
+  {name:"Shona's Alpine", addr:'Amrit Marg, Тамель', tag:'аренда пуховиков и спальников', note:'Фиксированные цены, без торга. Собственное производство пуховых вещей — пух не слежавшийся. Аренда пуховика/спальника ≈$1–2/день.'},
+  {name:'Sonam Gears', addr:'JP Road, Kwabahal, Chhaya Centre — несколько точек', tag:'непальский бренд, покупка', note:'Собственная линия пуховиков и флиса, не копируют чужие логотипы. Пуховик ≈$55–160 — альтернатива аренде, если хочется купить и увезти.'},
+  {name:'Makalu E-Traders', addr:'Mandala Street, Тамель', tag:'аренда снаряжения целиком', note:'Прозрачная политика залога (паспорт + депозит, который реально возвращают). Скидка 20–50% при аренде от 10 дней — удобно арендовать на всю группу разом.'},
+  {name:'Setapathar Trekking Store', addr:'Saat Ghumti Marg', tag:'флиски, штаны, дождевики', note:'Дружелюбный персонал, по отзывам 2024–2025 не выдаёт контрафакт за оригинал.'},
+  {name:'Kala Patthar Trekking Store', addr:'Saat Ghumti Marg', tag:'бюджетные базовые слои', note:'Если нужно по-быстрому и дёшево — простые флиски и дождевики от $10–15.'},
+];
+
+const CATS = {base:'base', cold:'cold', comfort:'comfort'};
+const STORE_KEY = 'gf_gear_v1';
+const REGION_KEY = 'gf_region_v1';
+const badgeMap = {home:'из дома', nepal:'в Непале', either:'без разницы', rent:'аренда в Непале'};
+
+function loadState(){
+  try{ return JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); }
+  catch(e){ return {}; }
+}
+function saveState(state){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
+  catch(e){}
+}
+function loadRegion(){
+  try{ return localStorage.getItem(REGION_KEY) || 'ru'; }
+  catch(e){ return 'ru'; }
+}
+function saveRegion(r){
+  try{ localStorage.setItem(REGION_KEY, r); }
+  catch(e){}
+}
+
+let state = loadState();
+let region = loadRegion();
+
+function getHome(item){
+  if(item.home) return item.home[region] || null;
+  if(item.homeRub != null) return region === 'ru' ? {v:item.homeRub, l:item.homeLabel} : {v:null, l:item.homeLabel};
+  return null;
+}
+
+function renderItem(item){
+  const row = document.createElement('div');
+  row.className = 'row';
+  row.dataset.id = item.id;
+
+  const toggle = document.createElement('div');
+  toggle.className = 'toggle';
+  const states = [['have','✓'],['need','+'],['skip','–']];
+  states.forEach(([s, label]) => {
+    const btn = document.createElement('button');
+    btn.textContent = label;
+    btn.dataset.s = s;
+    btn.setAttribute('aria-label', s);
+    btn.onclick = () => {
+      state[item.id] = (state[item.id] === s) ? null : s;
+      saveState(state);
+      renderAll();
+    };
+    toggle.appendChild(btn);
+  });
+  row.appendChild(toggle);
+
+  const name = document.createElement('div');
+  name.className = 'item-name';
+  name.textContent = item.name;
+  row.appendChild(name);
+
+  const home = getHome(item);
+  const meta = document.createElement('div');
+  meta.className = 'meta';
+  const badge = document.createElement('span');
+  badge.className = 'badge';
+  badge.textContent = badgeMap[item.rec] || '';
+  meta.appendChild(badge);
+  const price = document.createElement('span');
+  price.className = 'price';
+  const parts = [];
+  if(item.nepalLabel) parts.push(item.nepalLabel);
+  if(home && home.l) parts.push(home.l);
+  price.textContent = parts.join(' / ');
+  meta.appendChild(price);
+  if(item.shop){
+    const sh = document.createElement('span');
+    sh.className = 'shop-hint';
+    sh.textContent = '→ ' + item.shop;
+    meta.appendChild(sh);
+  }
+  row.appendChild(meta);
+
+  const why = document.createElement('div');
+  why.className = 'item-why';
+  why.textContent = item.why;
+  row.appendChild(why);
+
+  if(item.note){
+    const note = document.createElement('div');
+    note.className = 'item-note';
+    note.textContent = item.note;
+    row.appendChild(note);
+  }
+
+  if(item.guide || item.picks){
+    const toggleBtn = document.createElement('button');
+    toggleBtn.className = 'guide-toggle';
+    toggleBtn.type = 'button';
+    toggleBtn.textContent = 'Как выбрать и проверить ▾';
+
+    const guideBox = document.createElement('div');
+    guideBox.className = 'guide';
+    guideBox.hidden = true;
+
+    if(item.picks){
+      const grid = document.createElement('div');
+      grid.className = 'pick-grid';
+      const roleMap = {'топ-пик':['top','Топ-пик'], 'альтернатива':['alt','Альтернатива'], 'на месте':['local','На месте'], 'в россии':['local','В России']};
+      item.picks.forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'pick-card';
+        const [roleClass, roleLabel] = roleMap[p.role] || ['alt', p.role || ''];
+        const ph = document.createElement('div');
+        ph.className = 'ph';
+        if(p.photo){
+          const img = document.createElement('img');
+          img.src = p.photo;
+          img.alt = p.name;
+          img.loading = 'lazy';
+          ph.appendChild(img);
+        }
+        card.appendChild(ph);
+        const bodyEl = document.createElement('div');
+        bodyEl.className = 'body';
+        bodyEl.innerHTML = `<span class="role ${roleClass}">${roleLabel}</span><div class="name">${p.name}</div>${p.sub ? `<div class="sub">${p.sub}</div>` : ''}<div class="verdict">${p.verdict}</div>${p.price ? `<div class="price">${p.price}</div>` : ''}`;
+        card.appendChild(bodyEl);
+        grid.appendChild(card);
+      });
+      guideBox.appendChild(grid);
+    }
+
+    if(item.guide){
+      const body = document.createElement('div');
+      body.className = 'guide-body';
+      if(item.guide.svg){
+        const svgWrap = document.createElement('div');
+        svgWrap.className = 'guide-svg';
+        svgWrap.innerHTML = item.guide.svg;
+        body.appendChild(svgWrap);
+      }
+      const photos = item.guide.photos || (item.guide.photo ? [item.guide.photo] : []);
+      photos.forEach(p => {
+        const photoWrap = document.createElement('div');
+        photoWrap.className = 'guide-photo';
+        const img = document.createElement('img');
+        img.src = p.src;
+        img.alt = p.alt || '';
+        img.loading = 'lazy';
+        photoWrap.appendChild(img);
+        if(p.cap){
+          const cap = document.createElement('div');
+          cap.className = 'cap';
+          cap.textContent = p.cap;
+          photoWrap.appendChild(cap);
+        }
+        body.appendChild(photoWrap);
+      });
+      if(item.guide.points){
+        const ul = document.createElement('ul');
+        ul.className = 'guide-points';
+        item.guide.points.forEach(p => {
+          const li = document.createElement('li');
+          li.textContent = p;
+          ul.appendChild(li);
+        });
+        body.appendChild(ul);
+      }
+      guideBox.appendChild(body);
+
+      if(item.guide.example){
+        const ex = document.createElement('div');
+        ex.className = 'guide-example';
+        ex.textContent = item.guide.example;
+        guideBox.appendChild(ex);
+      }
+    }
+
+    toggleBtn.onclick = () => {
+      guideBox.hidden = !guideBox.hidden;
+      toggleBtn.textContent = guideBox.hidden ? 'Как выбрать и проверить ▾' : 'Скрыть ▴';
+    };
+
+    row.appendChild(toggleBtn);
+    row.appendChild(guideBox);
+  }
+
+  return row;
+}
+
+function renderShops(){
+  const list = document.getElementById('shop-list');
+  list.innerHTML = '';
+  SHOPS.forEach(s => {
+    const row = document.createElement('div');
+    row.className = 'shop-row';
+    row.innerHTML = `<div class="shop-name">${s.name} <span class="shop-addr">${s.addr}</span></div><span class="shop-tag">${s.tag}</span><div class="shop-note">${s.note}</div>`;
+    list.appendChild(row);
+  });
+}
+
+function renderAll(){
+  document.querySelectorAll('#region-btns button').forEach(b => {
+    b.classList.toggle('active', b.dataset.r === region);
+  });
+
+  ['base','cold','comfort'].forEach(cat => {
+    const list = document.getElementById('list-' + cat);
+    list.innerHTML = '';
+    const items = ITEMS.filter(i => i.cat === cat);
+    items.forEach(item => {
+      const row = renderItem(item);
+      const s = state[item.id];
+      if(s){
+        row.querySelector(`button[data-s="${s}"]`).classList.add('active');
+      }
+      list.appendChild(row);
+    });
+    const have = items.filter(i => state[i.id] === 'have').length;
+    document.querySelector(`section[data-cat="${cat}"] .count`).textContent = `${have} / ${items.length} уже есть`;
+  });
+
+  let nepalSum = 0, homeSum = 0;
+  ITEMS.forEach(i => {
+    if(state[i.id] !== 'need') return;
+    const h = getHome(i);
+    if(i.rec === 'home'){
+      if(h && h.v != null) homeSum += h.v;
+    } else if(i.rec === 'nepal' || i.rec === 'rent'){
+      if(i.nepalUsd) nepalSum += i.nepalUsd;
+    } else if(i.rec === 'either'){
+      if(i.nepalUsd) nepalSum += i.nepalUsd;
+      else if(h && h.v != null) homeSum += h.v;
+    }
+  });
+  document.getElementById('sum-nepal').textContent = '$' + nepalSum.toFixed(0);
+  document.getElementById('sum-home').textContent = homeSum.toLocaleString('ru-RU') + ' ' + CUR[region];
+
+  const seriousItems = ITEMS.filter(i => i.cat === 'base' || i.cat === 'cold');
+  const haveCount = seriousItems.filter(i => state[i.id] === 'have').length;
+  const needCount = seriousItems.filter(i => state[i.id] === 'need').length;
+  const decided = seriousItems.filter(i => state[i.id]).length;
+  const msg = document.getElementById('bar-msg');
+  if(decided === 0){
+    msg.textContent = 'Отметьте пару позиций — и список перестанет казаться огромным.';
+  } else if(needCount === 0 && haveCount > 0){
+    msg.textContent = 'По главному списку всё закрыто.';
+  } else if(haveCount === 0){
+    msg.textContent = `Отмечено ${needCount} на докупку из ${seriousItems.length} — старт есть.`;
+  } else {
+    msg.textContent = `Уже есть ${haveCount} из ${seriousItems.length} по главному списку — осталось немного.`;
+  }
+}
+
+document.querySelectorAll('#region-btns button').forEach(b => {
+  b.onclick = () => {
+    region = b.dataset.r;
+    saveRegion(region);
+    renderAll();
+  };
+});
+
+renderShops();
+renderAll();
+</script>
+
+</body>
+</html>
