@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Звуковая открытка</title><meta name="description" content="Облачный холм: кадр и звук места">
+<meta name="robots" content="noindex">
+<style>@font-face{font-family:"Jost";src:url(../f/jost-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Golos Text";src:url(../f/golos-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Caveat";src:url(../f/caveat-cyr-500.woff2) format("woff2");unicode-range:U+0400-045F,U+2116;font-weight:500}
+@font-face{font-family:"Caveat";src:url(../f/caveat-lat-500.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F;font-weight:500}
+:root{--bg:#F4F1E8;--surface:#FCFBF6;--fg:#1C2A25;--muted:#5B6A60;--line:#CFC8B6;--accent:#B87418;--accent-ink:#1C1305;--link:#3E5A36;
+ --f-body:"Golos Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--f-disp:"Jost","Avenir Next","Helvetica Neue",system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0D1613;--surface:#15241F;--fg:#EDEADF;--muted:#A2B3A8;--line:#3C5149;--accent:#E3A548;--accent-ink:#0D1613;--link:#B5CFA4;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0D1613;--surface:#15241F;--fg:#EDEADF;--muted:#A2B3A8;--line:#3C5149;--accent:#E3A548;--accent-ink:#0D1613;--link:#B5CFA4;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html,body{background:var(--bg);color:var(--fg)}
+body{margin:0;font:400 17px/1.55 var(--f-body);-webkit-text-size-adjust:100%;overflow-x:hidden}
+h1,h2,h3,p,figure,blockquote{margin:0}
+img,video{max-width:100%;height:auto;display:block}
+a{color:var(--link);text-underline-offset:3px}
+h1,h2{font-family:var(--f-disp);font-weight:500;letter-spacing:-.005em;line-height:1.15}
+.wrap{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+.back{display:inline-block;font-size:13px;color:var(--muted);margin-bottom:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border:0;background:var(--accent);color:var(--accent-ink);
+ font:500 16px/1.2 var(--f-disp);text-decoration:none;cursor:pointer;border-radius:0}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.lnk{font:500 16px/1.2 var(--f-disp);color:var(--link);text-decoration:underline;text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center}
+.row{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+.muted{color:var(--muted);font-size:13px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.lead{margin:10px 0 18px;color:var(--muted)} h1{font-size:28px}.card{background:var(--surface);padding:0;margin:0 0 16px}.card img{width:100%}.ctl{margin-bottom:8px}.note{margin-top:14px}</style></head>
+<body><main class="wrap"><a class="back" href="../">← Все пробники</a>
+<h1>Звуковая открытка</h1>
+<p class="lead">Облачный холм, 42 секунд: голос Алины и ветер на гребне.</p>
+<figure class="card"><img src="otkrytka.jpg" width="1080" height="1350" alt="Ноги на краю Облачного холма над морем облаков, подпись Алины от руки"></figure>
+<audio id="a" src="otkrytka.mp3" preload="metadata"></audio>
+<div class="row ctl"><button class="btn" id="p" type="button">Послушать</button><span class="muted" id="t">0:00 / 0:42</span></div>
+<div class="row"><a class="lnk" href="otkrytka_telegram.mp4" download>Видео для Telegram, mp4</a><a class="lnk" href="otkrytka.mp3" download>Звук, mp3</a></div>
+<p class="muted note">В Telegram это видео-пост: картинка и звук, 1080×1350. Звук: голосовое Алины с тропы и ветер из видео 28 ноября.</p>
+</main>
+<script>
+(function(){var a=document.getElementById('a'),b=document.getElementById('p'),t=document.getElementById('t');
+function f(s){s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
+b.addEventListener('click',function(){if(a.paused){a.play();}else{a.pause();}});
+a.addEventListener('play',function(){b.textContent='Пауза'});a.addEventListener('pause',function(){b.textContent='Послушать'});
+a.addEventListener('ended',function(){b.textContent='Ещё раз'});
+a.addEventListener('timeupdate',function(){t.textContent=f(a.currentTime)+' / '+f(a.duration||42)});})();
+</script></body></html>
