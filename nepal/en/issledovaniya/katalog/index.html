@@ -35,6 +35,7 @@ button:focus-visible{outline:2px solid var(--ember);outline-offset:2px}
 .dot{width:8px;height:8px;border-radius:50%;display:inline-block}
 section.cat{margin-top:44px}
 section.cat h2{font-family:var(--label);font-weight:500;font-size:clamp(22px,3vw,30px);letter-spacing:.06em;text-transform:uppercase;margin:0 0 4px}
+.more{margin:20px 0 0;font-family:var(--label);font-size:15px;letter-spacing:.04em}.more a{color:var(--ember);text-underline-offset:3px}
 section.cat .sub{font-family:var(--hand);font-size:15px;color:var(--mist);margin:0 0 16px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px 18px}
 .card{background:url("img/lokta_sheet.png") center/100% 100% no-repeat;padding:20px 20px 22px;display:flex;flex-direction:column;gap:6px;filter:drop-shadow(0 4px 8px rgba(30,36,33,.12));color:var(--egg-ink)}
@@ -81,7 +82,7 @@ function card(it){ var c=D.credits[it.id]||{}, s=ST[it.nov]||[it.nov,"--mist"];
 function render(){ var box=document.getElementById("list"); box.innerHTML="";
   CATS.slice(1).forEach(function(c){ if(cur!=="all" && cur!==c[0]) return; var its=D.items.filter(function(i){ return i.cat===c[0]; }); if(!its.length) return;
     var g=el("div",{class:"grid"}); its.forEach(function(i){ g.appendChild(card(i)); });
-    box.appendChild(el("section",{class:"cat",id:c[0]},[el("h2",{text:c[1]}), el("p",{class:"sub",text:SUB[c[0]]}), g])); });
+    box.appendChild(el("section",{class:"cat",id:c[0]},[el("h2",{text:c[1]}), el("p",{class:"sub",text:SUB[c[0]]}), g].concat(c[0]==="birds" ? [el("p",{class:"more"},[el("a",{href:"../../en/issledovaniya/pticy/",text:"All birds of Annapurna →"})])] : []))); });
   [].forEach.call(document.querySelectorAll("#cats button"), function(b){ b.setAttribute("aria-pressed", String(b.dataset.c===cur)); }); }
 var nav=document.getElementById("cats");
 CATS.forEach(function(c){ var n = c[0]==="all" ? D.items.length : D.items.filter(function(i){ return i.cat===c[0]; }).length;
