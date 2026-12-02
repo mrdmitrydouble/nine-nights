@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="en">
+<head>
+<base href="../../../issledovaniya/par/">
+<script>/* <base> points to the Russian folder: keep in-page anchors on this page */addEventListener("click",function(e){if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var a=e.target&&e.target.closest&&e.target.closest("a[href^='#']");if(!a||(a.getAttribute("target")||"_self")!=="_self")return;e.preventDefault();var h=a.getAttribute("href");if(h==="#"){scrollTo(0,0);return;}if(location.hash===h){var el=document.getElementById(decodeURIComponent(h.slice(1)));if(el)el.scrollIntoView();}else location.hash=h.slice(1);});</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Steam in Kathmandu</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap&subset=cyrillic">
+<style>
+:root{
+  --bg:#f5efe7; --surface:#fffaf4; --surface-2:#efe6da; --fg:#2b211b; --muted:#76695e; --line:#e3d6c6;
+  --accent:#b2512b; --accent-soft:#f6dfd2; --on-accent:#fffaf4;
+  --yes:#2c7348; --yes-bg:#e1f0e6; --likely:#8d5f0c; --likely-bg:#f7ead0;
+  --split:#365a8a; --split-bg:#e1e9f4; --unk:#6b6159; --unk-bg:#ebe4dc;
+  --on-cover:#fffaf4; --shadow:0 1px 2px rgba(60,35,20,.06),0 8px 24px -12px rgba(60,35,20,.25);
+  --wood-1:#a8673a; --wood-2:#7d4524; --glow:#ffb36b;
+  --steam-1:#8fa3a0; --steam-2:#c9d4cf;
+  --pool-1:#1f7a8c; --pool-2:#5fb2bf;
+  --ham-1:#1e6a6a; --ham-2:#e9dcc3;
+  --serif:"Playfair Display",Georgia,"Times New Roman",serif;
+  --sans:"Manrope",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#15100d; --surface:#201914; --surface-2:#2a211b; --fg:#f2e8dd; --muted:#b3a598; --line:#382d25;
+  --accent:#e57c4e; --accent-soft:#3b2318; --on-accent:#1a120d;
+  --yes:#8fd4a9; --yes-bg:#183022; --likely:#ecc172; --likely-bg:#352812;
+  --split:#a1bfe8; --split-bg:#1a2639; --unk:#c3b6aa; --unk-bg:#2a231e;
+  --on-cover:#fffaf4; --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px -14px rgba(0,0,0,.7);
+  --wood-1:#8a5230; --wood-2:#5e321a; --glow:#e8904a;
+  --steam-1:#5e716e; --steam-2:#8a9a95;
+  --pool-1:#155a68; --pool-2:#3a8e9a;
+  --ham-1:#164f50; --ham-2:#b9ab92;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#15100d; --surface:#201914; --surface-2:#2a211b; --fg:#f2e8dd; --muted:#b3a598; --line:#382d25;
+  --accent:#e57c4e; --accent-soft:#3b2318; --on-accent:#1a120d;
+  --yes:#8fd4a9; --yes-bg:#183022; --likely:#ecc172; --likely-bg:#352812;
+  --split:#a1bfe8; --split-bg:#1a2639; --unk:#c3b6aa; --unk-bg:#2a231e;
+  --on-cover:#fffaf4; --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px -14px rgba(0,0,0,.7);
+  --wood-1:#8a5230; --wood-2:#5e321a; --glow:#e8904a;
+  --steam-1:#5e716e; --steam-2:#8a9a95;
+  --pool-1:#155a68; --pool-2:#3a8e9a;
+  --ham-1:#164f50; --ham-2:#b9ab92;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.5;margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);text-wrap:balance;margin:0;line-height:1.15;font-weight:700}
+svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* hero */
+.hero{padding-block:28px 18px}
+.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 10px}
+.hero h1{font-size:clamp(32px,9vw,46px);letter-spacing:-.01em}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.lead{color:var(--muted);margin:12px 0 0;max-width:34em}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-width:0}
+.stat b{display:block;font-family:var(--serif);font-size:22px;line-height:1.1}
+.stat span{font-size:12px;color:var(--muted);line-height:1.3;display:block}
+
+/* sticky filter */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;font:600 14px/1 var(--sans);color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:10px 14px;cursor:pointer;min-height:40px}
+.chip[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.chip .n{opacity:.6;margin-left:4px;font-weight:500}
+
+/* quick answer */
+.quick{margin-top:22px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
+.quick h2{font-size:20px;margin-bottom:10px}
+.quick ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.quick li a{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;text-decoration:none;padding:10px 4px;border-radius:10px}
+.quick li + li a{border-top:1px solid var(--line);border-radius:0}
+.quick .q{font-size:13px;color:var(--muted);display:block}
+.quick .a{font-weight:700;display:block}
+.quick .dot{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
+.quick .go{color:var(--muted)}
+.quick .sum{font-weight:800;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.qnote{margin:8px 0 0;font-size:12px;color:var(--muted)}
+
+/* legend */
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.legend span{font-size:12px;font-weight:700;padding:5px 9px;border-radius:999px}
+
+/* groups */
+.group{margin-top:30px}
+.group-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.group-h h2{font-size:24px}
+.group-h p{margin:0;font-size:13px;color:var(--muted)}
+.cards{display:grid;gap:16px}
+@media (min-width:640px){.cards{grid-template-columns:1fr 1fr}}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;min-width:0;scroll-margin-top:70px}
+.card:target{outline:2px solid var(--accent);outline-offset:2px}
+.cover{position:relative;aspect-ratio:16/6;max-width:100%;color:var(--on-cover);overflow:hidden}
+.cover-word{position:absolute;right:-6px;bottom:-14px;font-family:var(--serif);font-style:italic;font-size:64px;line-height:1;opacity:.28;font-weight:700}
+.cover-meta{position:absolute;left:12px;bottom:10px;font-size:12px;font-weight:700;background:rgba(20,12,8,.42);padding:5px 9px;border-radius:999px;backdrop-filter:blur(4px)}
+.pick{position:absolute;left:12px;top:10px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;background:var(--accent);color:var(--on-accent);padding:5px 9px;border-radius:999px}
+.cover-sauna{background:
+  radial-gradient(120% 90% at 85% 110%,color-mix(in srgb,var(--glow) 75%,transparent),transparent 60%),
+  repeating-linear-gradient(0deg,var(--wood-1) 0 22px,var(--wood-2) 22px 24px)}
+.cover-steam{background:
+  radial-gradient(40% 60% at 20% 30%,color-mix(in srgb,var(--steam-2) 90%,transparent),transparent 70%),
+  radial-gradient(45% 70% at 70% 60%,color-mix(in srgb,var(--steam-2) 70%,transparent),transparent 70%),
+  radial-gradient(30% 50% at 45% 90%,color-mix(in srgb,var(--steam-2) 80%,transparent),transparent 70%),
+  linear-gradient(160deg,var(--steam-1),color-mix(in srgb,var(--steam-1) 70%,#000))}
+.cover-pool{background:
+  repeating-radial-gradient(circle at 70% 40%,transparent 0 10px,color-mix(in srgb,var(--pool-2) 55%,transparent) 10px 12px),
+  linear-gradient(180deg,var(--pool-2),var(--pool-1))}
+.cover-hammam{background:
+  radial-gradient(circle at 50% 120%,transparent 0 46%,color-mix(in srgb,var(--ham-2) 22%,transparent) 46% 48%,transparent 48%),
+  conic-gradient(from 45deg at 50% 50%,var(--ham-1) 0 25%,color-mix(in srgb,var(--ham-1) 80%,var(--ham-2)) 0 50%,var(--ham-1) 0 75%,color-mix(in srgb,var(--ham-1) 80%,var(--ham-2)) 0) 0 0/28px 28px}
+
+.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px;flex:1;min-width:0}
+.body h3{font-size:21px}
+.status{display:flex;gap:10px;align-items:flex-start;padding:9px 11px;border-radius:12px;font-size:14px;line-height:1.35}
+.status svg{width:20px;height:20px;margin-top:1px}
+.status b{display:block}
+.status span{opacity:.9;font-size:13px}
+.s-yes{background:var(--yes-bg);color:var(--yes)}
+.s-likely{background:var(--likely-bg);color:var(--likely)}
+.s-split{background:var(--split-bg);color:var(--split)}
+.s-unknown{background:var(--unk-bg);color:var(--unk)}
+.fac{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.fac li{font-size:12px;font-weight:600;padding:4px 9px;border:1px solid var(--line);border-radius:999px;color:var(--muted)}
+.price{margin:0;font-weight:800;font-size:16px}
+.meta{margin:-4px 0 0;font-size:12px;color:var(--muted);font-weight:600}
+.meta .ok{color:var(--yes);font-weight:700}
+.hours{margin:-8px 0 0;font-size:13px;color:var(--muted)}
+.note{margin:0;font-size:14px;color:var(--fg);opacity:.86}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:4px}
+.btns .btn-main{grid-column:1/-1}
+.btns .btn:nth-child(2):last-child{grid-column:1/-1}
+.btn{display:flex;align-items:center;justify-content:center;gap:6px;font-weight:700;font-size:14px;text-decoration:none;padding:10px 13px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);min-height:42px}
+.btn-main{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.phone{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px dashed var(--line);padding-top:10px}
+.num{font-variant-numeric:tabular-nums;font-weight:600;user-select:all;-webkit-user-select:all}
+.copy{font:700 13px var(--sans);color:var(--accent);background:none;border:0;padding:8px 4px;cursor:pointer}
+
+/* info blocks */
+.block{margin-top:34px}
+.block h2{font-size:24px;margin-bottom:12px}
+.avoid{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.avoid li{display:grid;grid-template-columns:auto 1fr;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px}
+.avoid li::before{content:"✕";font-weight:800;color:var(--accent)}
+.avoid b{display:block}
+.tips{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+@media (max-width:420px){.tips{grid-template-columns:1fr}}
+.tip{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px;min-width:0}
+.tip b{display:block;margin-bottom:2px}
+.msg{background:var(--fg);color:var(--bg);border-radius:18px;padding:16px;display:grid;gap:12px}
+.msg p{margin:0;font-size:15px;line-height:1.45}
+.msg .ru{font-size:13px;opacity:.7}
+.msg button{justify-self:start;font:700 14px var(--sans);background:var(--accent);color:var(--on-accent);border:0;border-radius:12px;padding:11px 16px;min-height:42px;cursor:pointer}
+.trek{display:grid;gap:8px}
+.trek div{display:flex;justify-content:space-between;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px}
+.trek b{white-space:nowrap}
+.src{font-size:13px;color:var(--muted);padding-left:18px;margin:0}
+.src li{margin:4px 0}
+footer{margin-top:34px;padding-block:20px 40px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.empty{margin-top:24px;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;background:var(--fg);color:var(--bg);font-weight:700;font-size:14px;padding:10px 16px;border-radius:999px;transition:.2s;pointer-events:none;z-index:20}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+<style id="nily-back-css">nily-bar.nily-bar{display:flex!important;align-items:center;gap:12px;box-sizing:border-box;width:100%;margin:0;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));font:500 12px/1.3 "Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;letter-spacing:.02em;color:inherit;background:none;position:relative;z-index:60;text-transform:none}.nily-back.nily-back{display:block!important;flex:1 1 auto;min-width:0;box-sizing:border-box;width:auto;margin:0;padding:7px 0!important;font:inherit!important;letter-spacing:inherit;color:inherit!important;opacity:.72;text-decoration:none!important;background:none!important;border:0!important;border-radius:0!important;text-transform:none!important}a.nily-back.nily-back:hover{opacity:1}.nily-lang.nily-lang{display:inline-block!important;flex:none;margin:0;padding:0;border:0;background:none;font:inherit;color:inherit;opacity:.72;white-space:nowrap;position:static}.nily-lang.nily-lang span,.nily-lang.nily-lang a{display:inline;padding:0!important;margin:0!important;color:inherit!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;font:inherit!important;letter-spacing:inherit!important;text-transform:none!important;text-decoration:none!important}.nily-lang.nily-lang a{display:inline-block;padding:7px 2px!important}.nily-lang.nily-lang a:hover{text-decoration:underline!important;text-underline-offset:3px}.nily-lang.nily-lang [aria-current]{font-weight:700!important}</style>
+</head>
+<body>
+<nily-bar class="nily-bar"><a class="nily-back" href="../../en/">← Nepal, I love you</a><span class="lang nily-lang" aria-label="Language"><a href="../../issledovaniya/par/" hreflang="ru" lang="ru">RU</a><span aria-hidden="true"> · </span><span aria-current="true">EN</span></span></nily-bar>
+<div class="wrap">
+  <header class="hero">
+    <p class="kicker">Kathmandu · Patan · 2026</p>
+    <h1>Where to have a steam <em>in Kathmandu</em></h1>
+    <p class="lead">Saunas, steam rooms, jacuzzis and a hammam, with prices, phone numbers and a note on where couples can go together and where men and women are separated.</p>
+    <div class="stats">
+      <div class="stat"><b>12</b><span>places in the guide</span></div>
+      <div class="stat"><b>5</b><span>definitely OK for couples</span></div>
+      <div class="stat"><b>≈150</b><span>rupees = $1</span></div>
+    </div>
+  </header>
+</div>
+
+<nav class="bar" aria-label="Filter">
+  <div class="wrap chips" role="group">
+    <button class="chip" type="button" data-f="all" aria-pressed="true">All</button>
+    <button class="chip" type="button" data-f="duo" aria-pressed="false">Couples</button>
+    <button class="chip" type="button" data-f="patan" aria-pressed="false">Near Patan</button>
+    <button class="chip" type="button" data-f="thamel" aria-pressed="false">Thamel</button>
+    <button class="chip" type="button" data-f="lux" aria-pressed="false">Hammam and luxury</button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="quick" aria-labelledby="q-h">
+    <h2 id="q-h">3–4 hour programmes for two</h2>
+    <ol>
+      <li><a href="#heritage-spa" data-jump><span class="dot">♥</span><span><span class="q">Went on 1.11 · 4/5 · a bit dated</span><span class="a">Heritage: private sauna 2 h + massage + shirodhara</span></span><span class="sum">~14 400</span></a></li>
+      <li><a href="#real-therapy-spa" data-jump><span class="dot">✦</span><span><span class="q">Reliable · until 18:00</span><span class="a">Real Therapy: couples package 3 h: sauna + bath + massage</span></span><span class="sum">15 000</span></a></li>
+      <li><a href="#paradise-spa" data-jump><span class="dot">☾</span><span><span class="q">Open in the evening · shared area</span><span class="a">Paradise: sauna 3 h + massage + shirodhara 30 min</span></span><span class="sum">~18 000</span></a></li>
+      <li><a href="#chaitanya-health-wellness" data-jump><span class="dot">⌂</span><span><span class="q">10 min from Patan · steam only</span><span class="a">Chaitanya: steam + massage + shirodhara 60 min</span></span><span class="sum">~21 000</span></a></li>
+    </ol>
+    <p class="qnote">Rs for two, based on menus and WhatsApp replies. Taxes are confirmed when booking.</p>
+  </section>
+
+  <div class="legend" aria-label="Key">
+    <span class="s-yes">OK for couples</span>
+    <span class="s-likely">Probably OK for couples · to be confirmed</span>
+    <span class="s-split">Men and women separate</span>
+    <span class="s-unknown">To be confirmed</span>
+  </div>
+
+  
+<section class="group" data-sec="thamel">
+  <header class="group-h"><h2>Thamel and the north</h2><p>30–40 min · best for a long steam session</p></header>
+  <div class="cards">
+<article class="card" id="heritage-spa" data-tags="thamel duo">
+  <div class="cover cover-sauna" aria-hidden="true">
+    <span class="cover-word">Sauna</span>
+    
+    <span class="cover-meta">Basundhara · 40 min</span>
+  </div>
+  <div class="body">
+    <h3>Heritage Spa</h3>
+    <p class="meta"><span class="ok">✓ Confirmed on WhatsApp 31.10</span> · <span>Google ★ 4.4 (124)</span></p>
+    <div class="status s-yes"><svg viewBox="0 0 24 24"><path d="M8.5 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm7 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM3 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5M11 19c0-3 1.8-5 4.5-5S21 16 21 19"/></svg><div><b>OK for couples</b><span>Private sauna for two: we went on 1.11, 4/5</span></div></div>
+    <ul class="fac"><li>Private sauna</li><li>Steam</li><li>Shirodhara</li><li>Massage</li></ul>
+    <p class="price">Sauna Rs 850 per person per hour · massage Rs 2,000 · shirodhara 45 min Rs 3,500</p>
+    <p class="hours">9:00–18:50</p>
+    <p class="note">Our review (1.11): 4/5. The massage, light and warmth were good, and the sauna gets properly hot. Downsides: everything's a bit dated, it's chilly outside the sauna, and the shirodhara felt rushed (they carried in stands mid-session, plastic sheeting rustled). They promise a renovation. Tell the taxi driver: “Kantipur Dental College”.</p>
+    <div class="btns"><a class="btn btn-main" href="https://www.google.com/maps/search/?api=1&amp;query=Heritage+Spa+Basundhara+Kathmandu&amp;query_place_id=ChIJy0nXXEkY6zkRXWVH2zzZTW0" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Photos and map</a><a class="btn" href="https://wa.me/9779849024360?text=Hi%21%20Is%20sauna%20/%20steam%20open%20today%3F%20Can%20a%20couple%20%28man%20%2B%20woman%29%20use%20it%20together%2C%20or%20is%20it%20separate%3F%20Price%20for%202%20and%20how%20long%3F%20Thank%20you%21" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19l-4 1Z"/><path d="M9 9.5c.3 2.3 2.2 4.2 4.5 4.6l1.2-1.2 1.8.8-.4 1.6c-3.8.2-7.6-3.5-7.4-7.3l1.6-.4.8 1.8L9 9.5Z"/></svg>WhatsApp</a><a class="btn" href="https://heritagespa.com.np/spa_menu.php" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>Website</a></div>
+    <div class="phone"><span class="num">+977 984-9024360</span><button type="button" class="copy" data-copy="+977 984-9024360">Copy</button></div>
+  </div>
+</article>
+<article class="card" id="real-therapy-spa" data-tags="thamel duo">
+  <div class="cover cover-sauna" aria-hidden="true">
+    <span class="cover-word">Sauna</span>
+    <span class="pick">Top pick</span>
+    <span class="cover-meta">Thamel · 30 min</span>
+  </div>
+  <div class="body">
+    <h3>Real Therapy Spa</h3>
+    <p class="meta"><span class="ok">✓ Confirmed on WhatsApp 31.10</span> · <span>Google ★ 4.9 (1 470)</span></p>
+    <div class="status s-split"><svg viewBox="0 0 24 24"><path d="M12 3v18M7 9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Zm10 0a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM3.5 19c0-3 1.6-6 3.5-6s3.5 3 3.5 6M13.5 19c0-3 1.6-6 3.5-6s3.5 3 3.5 6"/></svg><div><b>Men and women separate</b><span>Men and women separate; couples package: a private area until 18:00</span></div></div>
+    <ul class="fac"><li>Sauna</li><li>Steam</li><li>Jacuzzi</li><li>Unlimited</li></ul>
+    <p class="price">Unlimited Rs 3,000 per person · couples 3 h with massage Rs 15,000</p>
+    <p class="hours">9:00–22:00</p>
+    <p class="note">Open since 2002. Towels and slippers included. The treatment rooms are small. No bringing your own veniki.</p>
+    <div class="btns"><a class="btn btn-main" href="https://www.google.com/maps/search/?api=1&amp;query=Real+Therapy+Spa+Thamel&amp;query_place_id=ChIJKyHB3PwY6zkRMmEoA_gzFJc" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Photos and map</a><a class="btn" href="https://wa.me/9779801166651?text=Hi%21%20Is%20sauna%20/%20steam%20open%20today%3F%20Can%20a%20couple%20%28man%20%2B%20woman%29%20use%20it%20together%2C%20or%20is%20it%20separate%3F%20Price%20for%202%20and%20how%20long%3F%20Thank%20you%21" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19l-4 1Z"/><path d="M9 9.5c.3 2.3 2.2 4.2 4.5 4.6l1.2-1.2 1.8.8-.4 1.6c-3.8.2-7.6-3.5-7.4-7.3l1.6-.4.8 1.8L9 9.5Z"/></svg>WhatsApp</a><a class="btn" href="https://nepalmassage.com/pages/menu" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>Website</a></div>
+    <div class="phone"><span class="num">+977 980-1166651</span><button type="button" class="copy" data-copy="+977 980-1166651">Copy</button></div>
+  </div>
+</article>
+<article class="card" id="paradise-spa" data-tags="thamel duo">
+  <div class="cover cover-sauna" aria-hidden="true">
+    <span class="cover-word">Sauna</span>
+    <span class="pick">Top pick</span>
+    <span class="cover-meta">Thamel · 30 min</span>
+  </div>
+  <div class="body">
+    <h3>Paradise Spa</h3>
+    <p class="meta"><span class="ok">✓ Confirmed on WhatsApp 31.10</span> · <span>Google ★ 4.9 (1 730)</span></p>
+    <div class="status s-yes"><svg viewBox="0 0 24 24"><path d="M8.5 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm7 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM3 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5M11 19c0-3 1.8-5 4.5-5S21 16 21 19"/></svg><div><b>OK for couples</b><span>Together, but in the shared area with other guests</span></div></div>
+    <ul class="fac"><li>Sauna</li><li>Steam</li><li>Jacuzzi</li><li>Shirodhara</li></ul>
+    <p class="price">Sauna + steam up to 3 h: Rs 3,000 for two</p>
+    <p class="hours">8:00–22:00</p>
+    <p class="note">The only option late in the evening. Quieter during the day. Massage from Rs 3,500.</p>
+    <div class="btns"><a class="btn btn-main" href="https://www.google.com/maps/search/?api=1&amp;query=Paradise+Spa+Thamel&amp;query_place_id=ChIJWR63ZqQZ6zkRKVYdOElBJZE" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Photos and map</a><a class="btn" href="https://wa.me/9779823243082?text=Hi%21%20Is%20sauna%20/%20steam%20open%20today%3F%20Can%20a%20couple%20%28man%20%2B%20woman%29%20use%20it%20together%2C%20or%20is%20it%20separate%3F%20Price%20for%202%20and%20how%20long%3F%20Thank%20you%21" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19l-4 1Z"/><path d="M9 9.5c.3 2.3 2.2 4.2 4.5 4.6l1.2-1.2 1.8.8-.4 1.6c-3.8.2-7.6-3.5-7.4-7.3l1.6-.4.8 1.8L9 9.5Z"/></svg>WhatsApp</a><a class="btn" href="https://paradisespanepal.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>Website</a></div>
+    <div class="phone"><span class="num">+977 1-4700755</span><button type="button" class="copy" data-copy="+977 1-4700755">Copy</button></div>
+  </div>
+</article>
+<article class="card" id="horizon-spa" data-tags="thamel">
+  <div class="cover cover-steam" aria-hidden="true">
+    <span class="cover-word">Steam</span>
+    
+    <span class="cover-meta">Thamel · 30 min</span>
+  </div>
+  <div class="body">
+    <h3>Horizon Spa</h3>
+    
+    <div class="status s-unknown"><svg viewBox="0 0 24 24"><path d="M9.2 9a3 3 0 1 1 4.3 2.7c-.9.5-1.5 1.2-1.5 2.3M12 17.5v.5"/><circle cx="12" cy="12" r="9.5"/></svg><div><b>Rules to be confirmed</b><span>No WhatsApp, phone calls only</span></div></div>
+    <ul class="fac"><li>Steam</li><li>Sauna</li><li>Jacuzzi</li></ul>
+    <p class="price">Price to be confirmed</p>
+    <p class="hours">8:00–22:00</p>
+    <p class="note">Not checked.</p>
+    <div class="btns"><a class="btn btn-main" href="https://www.google.com/maps/search/?api=1&amp;query=Horizon+Spa+Thamel&amp;query_place_id=ChIJRXWSjeYZ6zkRR5csk474oFk" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Photos and map</a><a class="btn" href="https://horizonspa.com.np" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>Website</a></div>
+    <div class="phone"><span class="num">+977 980-3411222</span><button type="button" class="copy" data-copy="+977 980-3411222">Copy</button></div>
+  </div>
+</article></div>
+</section>
+<section class="group" data-sec="patan">
+  <header class="group-h"><h2>Near Patan</h2><p>10–15 min by taxi</p></header>
+  <div class="cards">
+<article class="card" id="chaitanya-health-wellness" data-tags="patan duo">
+  <div class="cover cover-steam" aria-hidden="true">
+    <span class="cover-word">Steam</span>
+    
+    <span class="cover-meta">Bakhundol · 10 min</span>
+  </div>
+  <div class="body">
+    <h3>Chaitanya Health &amp; Wellness</h3>
+    <p class="meta"><span class="ok">✓ Confirmed on WhatsApp 31.10</span> · <span>Google ★ 4.7 (494)</span></p>
+    <div class="status s-yes"><svg viewBox="0 0 24 24"><path d="M8.5 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm7 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM3 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5M11 19c0-3 1.8-5 4.5-5S21 16 21 19"/></svg><div><b>OK for couples</b><span>Steam room for two: confirmed</span></div></div>
+    <ul class="fac"><li>Steam room</li><li>Shirodhara</li><li>Ayurveda</li></ul>
+    <p class="price">Steam Rs 1,500 per person · shirodhara 60 min Rs 5,000</p>
+    <p class="hours">8:00–20:00</p>
+    <p class="note">The closest to Patan. No sauna. People praise the Ayurvedic massage.</p>
+    <div class="btns"><a class="btn btn-main" href="https://www.google.com/maps/search/?api=1&amp;query=Chaitanya+Health+%26+Wellness+Bakhundol&amp;query_place_id=ChIJuRtotEoY6zkR8L9j4auyLG4" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Photos and map</a><a class="btn" href="https://wa.me/9779801132922?text=Hi%21%20Is%20sauna%20/%20steam%20open%20today%3F%20Can%20a%20couple%20%28man%20%2B%20woman%29%20use%20it%20together%2C%20or%20is%20it%20separate%3F%20Price%20for%202%20and%20how%20long%3F%20Thank%20you%21" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19l-4 1Z"/><path d="M9 9.5c.3 2.3 2.2 4.2 4.5 4.6l1.2-1.2 1.8.8-.4 1.6c-3.8.2-7.6-3.5-7.4-7.3l1.6-.4.8 1.8L9 9.5Z"/></svg>WhatsApp</a><a class="btn" href="https://chaitanyahealth.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>Website</a></div>
+    <div class="phone"><span class="num">+977 980-1132922</span><button type="button" class="copy" data-copy="+977 980-1132922">Copy</button></div>
+  </div>
+</article>
+<article class="card" id="windy-hill" data-tags="patan duo">
+  <div class="cover cover-steam" aria-hidden="true">
+    <span class="cover-word">Steam</span>
+    
+    <span class="cover-meta">Dhobighat · 15 min</span>
+  </div>
+  <div class="body">
+    <h3>Windy Hill</h3>
+    <p class="meta"><span class="ok">✓ Confirmed on WhatsApp 31.10</span></p>
+    <div class="status s-yes"><svg viewBox="0 0 24 24"><path d="M8.5 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm7 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM3 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5M11 19c0-3 1.8-5 4.5-5S21 16 21 19"/></svg><div><b>OK for couples</b><span>Steam room for two: confirmed</span></div></div>
+    <ul class="fac"><li>Steam room</li><li>Massage</li></ul>
+    <p class="price">Rs 1,000 per person for 60 min · Rs 700 for 30–45 min</p>
+    <p class="hours">9:00–20:00</p>
+    <p class="note">No sauna at the moment. You don't need to bring anything. Too short for a long steam session.</p>
+    <div class="btns"><a class="btn btn-main" href="https://www.google.com/maps/search/?api=1&amp;query=Windy+Hill+Dhobighat+Lalitpur&amp;query_place_id=ChIJMYlUIgAZ6zkRDr9shSu0sAQ" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Photos and map</a><a class="btn" href="https://wa.me/9779767584989?text=Hi%21%20Is%20sauna%20/%20steam%20open%20today%3F%20Can%20a%20couple%20%28man%20%2B%20woman%29%20use%20it%20together%2C%20or%20is%20it%20separate%3F%20Price%20for%202%20and%20how%20long%3F%20Thank%20you%21" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19l-4 1Z"/><path d="M9 9.5c.3 2.3 2.2 4.2 4.5 4.6l1.2-1.2 1.8.8-.4 1.6c-3.8.2-7.6-3.5-7.4-7.3l1.6-.4.8 1.8L9 9.5Z"/></svg>WhatsApp</a></div>
+    <div class="phone"><span class="num">+977 976-7584989</span><button type="button" class="copy" data-copy="+977 976-7584989">Copy</button></div>
+  </div>
+</article>
+<article class="card" id="tranquility-spa" data-tags="patan">
+  <div class="cover cover-pool" aria-hidden="true">
+    <span class="cover-word">Water</span>
+    
+    <span class="cover-meta">Gwarko · 10 min</span>
+  </div>
+  <div class="body">
+    <h3>Tranquility Spa · Royal Tulip</h3>
+    <p class="meta"><span class="ok">✓ Confirmed on WhatsApp 31.10</span></p>
+    <div class="status s-split"><svg viewBox="0 0 24 24"><path d="M12 3v18M7 9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Zm10 0a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM3.5 19c0-3 1.6-6 3.5-6s3.5 3 3.5 6M13.5 19c0-3 1.6-6 3.5-6s3.5 3 3.5 6"/></svg><div><b>Men and women separate</b><span>Sauna and steam: men and women separate</span></div></div>
+    <ul class="fac"><li>Sauna</li><li>Steam</li><li>Pool</li></ul>
+    <p class="price">Sauna + steam Rs 3,000 per person · pool Rs 1,695</p>
+    <p class="hours">6:00–22:00</p>
+    <p class="note">Open to non-guests. The pool is shared but cold (unheated).</p>
+    <div class="btns"><a class="btn btn-main" href="https://www.google.com/maps/search/?api=1&amp;query=Tranquility+Spa+Royal+Tulip+Kathmandu&amp;query_place_id=ChIJ-deZYoMZ6zkR4oCOeQbJhLs" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Photos and map</a><a class="btn" href="https://wa.me/9779802371793?text=Hi%21%20Is%20sauna%20/%20steam%20open%20today%3F%20Can%20a%20couple%20%28man%20%2B%20woman%29%20use%20it%20together%2C%20or%20is%20it%20separate%3F%20Price%20for%202%20and%20how%20long%3F%20Thank%20you%21" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19l-4 1Z"/><path d="M9 9.5c.3 2.3 2.2 4.2 4.5 4.6l1.2-1.2 1.8.8-.4 1.6c-3.8.2-7.6-3.5-7.4-7.3l1.6-.4.8 1.8L9 9.5Z"/></svg>WhatsApp</a><a class="btn" href="https://www.tranquilityspa.com.np" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>Website</a></div>
+    <div class="phone"><span class="num">+977 980-2371793</span><button type="button" class="copy" data-copy="+977 980-2371793">Copy</button></div>
+  </div>
+</article>
+<article class="card" id="jasmine-fitness-club-spa" data-tags="patan">
+  <div class="cover cover-pool" aria-hidden="true">
+    <span class="cover-word">Water</span>
+    
+    <span class="cover-meta">Tripureshwor · 15 min</span>
+  </div>
+  <div class="body">
+    <h3>Jasmine Fitness Club &amp; Spa</h3>
+    
+    <div class="status s-split"><svg viewBox="0 0 24 24"><path d="M12 3v18M7 9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Zm10 0a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM3.5 19c0-3 1.6-6 3.5-6s3.5 3 3.5 6M13.5 19c0-3 1.6-6 3.5-6s3.5 3 3.5 6"/></svg><div><b>Men and women separate</b><span>Men and women separate; only the pool is mixed</span></div></div>
+    <ul class="fac"><li>Sauna</li><li>Steam</li><li>Jacuzzi</li><li>Cold shower</li></ul>
+    <p class="price">Price by phone</p>
+    <p class="hours">5:30–21:00</p>
+    <p class="note">The only cold shower nearby. No WhatsApp.</p>
+    <div class="btns"><a class="btn btn-main" href="https://www.google.com/maps/search/?api=1&amp;query=Jasmine+Fitness+Club+%26+Spa+UWTC+Tripureshwor&amp;query_place_id=ChIJHyd1rVIY6zkRWELIIui-x9I" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Photos and map</a></div>
+    <div class="phone"><span class="num">+977 1-4117115</span><button type="button" class="copy" data-copy="+977 1-4117115">Copy</button></div>
+  </div>
+</article>
+<article class="card" id="vivanta-kathmandu" data-tags="patan">
+  <div class="cover cover-pool" aria-hidden="true">
+    <span class="cover-word">Water</span>
+    
+    <span class="cover-meta">Jhamsikhel · 10 min</span>
+  </div>
+  <div class="body">
+    <h3>Vivanta Kathmandu</h3>
+    
+    <div class="status s-unknown"><svg viewBox="0 0 24 24"><path d="M9.2 9a3 3 0 1 1 4.3 2.7c-.9.5-1.5 1.2-1.5 2.3M12 17.5v.5"/><circle cx="12" cy="12" r="9.5"/></svg><div><b>Rules to be confirmed</b><span>Hotel spa: ask at reception</span></div></div>
+    <ul class="fac"><li>Sauna</li><li>Steam</li><li>Pool</li></ul>
+    <p class="price">Day pass to be confirmed</p>
+    <p class="hours">Hotel</p>
+    <p class="note">We couldn't find a WhatsApp number; easier to drop in and ask.</p>
+    <div class="btns"><a class="btn btn-main" href="https://www.google.com/maps/search/?api=1&amp;query=Vivanta+Kathmandu+Jhamsikhel" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Photos and map</a></div>
+    
+  </div>
+</article></div>
+</section>
+<section class="group" data-sec="lux">
+  <header class="group-h"><h2>Hammam and out of town</h2><p>A half-day trip</p></header>
+  <div class="cards">
+<article class="card" id="royal-moroccan-steam-bath" data-tags="lux duo lux">
+  <div class="cover cover-hammam" aria-hidden="true">
+    <span class="cover-word">Hammam</span>
+    
+    <span class="cover-meta">Boudha · 40 min</span>
+  </div>
+  <div class="body">
+    <h3>Royal Moroccan Steam Bath</h3>
+    <p class="meta"><span class="ok">✓ Confirmed on WhatsApp 31.10</span> · <span>Google ★ 5.0 (4)</span></p>
+    <div class="status s-yes"><svg viewBox="0 0 24 24"><path d="M8.5 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm7 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM3 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5M11 19c0-3 1.8-5 4.5-5S21 16 21 19"/></svg><div><b>OK for couples</b><span>Private room for couples</span></div></div>
+    <ul class="fac"><li>Steam</li><li>Moroccan scrub</li></ul>
+    <p class="price">Steam + scrub: Rs 2,000 per person per hour</p>
+    <p class="hours">8:00–20:00</p>
+    <p class="note">The closest thing to a hammam, but there are hardly any reviews, so it's a gamble.</p>
+    <div class="btns"><a class="btn btn-main" href="https://www.google.com/maps/search/?api=1&amp;query=Royal+Moroccan+Steam+Bath+Hamam+Boudha&amp;query_place_id=ChIJc1fwqLgZ6zkR8l_57VNy8Ug" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Photos and map</a><a class="btn" href="https://wa.me/9779845364333?text=Hi%21%20Is%20sauna%20/%20steam%20open%20today%3F%20Can%20a%20couple%20%28man%20%2B%20woman%29%20use%20it%20together%2C%20or%20is%20it%20separate%3F%20Price%20for%202%20and%20how%20long%3F%20Thank%20you%21" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19l-4 1Z"/><path d="M9 9.5c.3 2.3 2.2 4.2 4.5 4.6l1.2-1.2 1.8.8-.4 1.6c-3.8.2-7.6-3.5-7.4-7.3l1.6-.4.8 1.8L9 9.5Z"/></svg>WhatsApp</a></div>
+    <div class="phone"><span class="num">+977 984-5364333</span><button type="button" class="copy" data-copy="+977 984-5364333">Copy</button></div>
+  </div>
+</article>
+<article class="card" id="meraki-wellness-retreat" data-tags="lux duo lux">
+  <div class="cover cover-pool" aria-hidden="true">
+    <span class="cover-word">Water</span>
+    
+    <span class="cover-meta">Budhanilkantha · 1 h</span>
+  </div>
+  <div class="body">
+    <h3>Meraki Wellness Retreat</h3>
+    <p class="meta"><span class="ok">✓ Confirmed on WhatsApp 31.10</span></p>
+    <div class="status s-likely"><svg viewBox="0 0 24 24"><path d="M8.5 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm7 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM3 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5M11 19c0-3 1.8-5 4.5-5S21 16 21 19"/></svg><div><b>Probably OK for couples · to be confirmed</b><span>Spa day, also for non-guests</span></div></div>
+    <ul class="fac"><li>Infrared sauna</li><li>Cold water</li><li>Massage</li><li>Lunch</li></ul>
+    <p class="price">Spa day Rs 4,000 per person, all included</p>
+    <p class="hours">Spa 9:00–17:00, by appointment</p>
+    <p class="note">60-min massage + sauna or cold hydrotherapy + lunch. No hammam.</p>
+    <div class="btns"><a class="btn btn-main" href="https://www.google.com/maps/search/?api=1&amp;query=Meraki+Wellness+Retreat+Budhanilkantha&amp;query_place_id=ChIJJ0qogcYd6zkRS-FkfJTNUN8" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Photos and map</a><a class="btn" href="https://wa.me/9779801234900?text=Hi%21%20Is%20sauna%20/%20steam%20open%20today%3F%20Can%20a%20couple%20%28man%20%2B%20woman%29%20use%20it%20together%2C%20or%20is%20it%20separate%3F%20Price%20for%202%20and%20how%20long%3F%20Thank%20you%21" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19l-4 1Z"/><path d="M9 9.5c.3 2.3 2.2 4.2 4.5 4.6l1.2-1.2 1.8.8-.4 1.6c-3.8.2-7.6-3.5-7.4-7.3l1.6-.4.8 1.8L9 9.5Z"/></svg>WhatsApp</a><a class="btn" href="https://merakiwellness.life" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>Website</a></div>
+    <div class="phone"><span class="num">+977 980-1234900</span><button type="button" class="copy" data-copy="+977 980-1234900">Copy</button></div>
+  </div>
+</article>
+<article class="card" id="dwarika-s" data-tags="lux duo lux">
+  <div class="cover cover-steam" aria-hidden="true">
+    <span class="cover-word">Steam</span>
+    
+    <span class="cover-meta">Battisputali · 20 min</span>
+  </div>
+  <div class="body">
+    <h3>Dwarika&#x27;s · Pancha Kosha Spa</h3>
+    
+    <div class="status s-likely"><svg viewBox="0 0 24 24"><path d="M8.5 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm7 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM3 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5M11 19c0-3 1.8-5 4.5-5S21 16 21 19"/></svg><div><b>Probably OK for couples · to be confirmed</b><span>Couples' rooms, according to the description</span></div></div>
+    <ul class="fac"><li>Sauna</li><li>Steam</li><li>Hot tub</li><li>Pool</li></ul>
+    <p class="price">Luxury, prices on request</p>
+    <p class="hours">Hotel</p>
+    <p class="note">The most beautiful hotel in the city. For a special occasion.</p>
+    <div class="btns"><a class="btn btn-main" href="https://www.google.com/maps/search/?api=1&amp;query=Dwarika%27s+Hotel+Kathmandu" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Photos and map</a><a class="btn" href="https://www.dwarikas.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>Website</a></div>
+    
+  </div>
+</article></div>
+</section>
+
+  <p class="empty" hidden>Nothing found: choose “All”.</p>
+
+  <section class="block" aria-labelledby="msg-h">
+    <h2 id="msg-h">Message before you go</h2>
+    <div class="msg">
+      <p id="wa-text">Hi! Is sauna / steam open today? Can a couple (man + woman) use it together, or is it separate? Price for 2 and how long? Thank you!</p>
+      <p class="ru">“Are the sauna/steam room working today? Can a couple go in together, or is it separate? What's the price for two and how long is it?” The WhatsApp button on each card pastes this text for you.</p>
+      <button type="button" class="copy-msg">Copy text</button>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="tips-h">
+    <h2 id="tips-h">Good to know</h2>
+    <div class="tips">
+      <div class="tip"><b>No Russian banya</b>We didn't find any wood-fired stoves with hot stones; the saunas are electric, ~70–75°. Real Therapy doesn't allow your own veniki.</div>
+      <div class="tip"><b>No cold plunge pool</b>At most a cold shower (Jasmine). Go for hot-and-cold showers instead.</div>
+      <div class="tip"><b>“1 hour” = 45 min?</b>Check the length in advance; it's a common trick.</div>
+      <div class="tip"><b>Cash</b>Some places add 3% for cards. Prices are in rupees.</div>
+      <div class="tip"><b>Bring along</b>Swim trunks, a swimsuit, flip-flops. Towels are usually provided.</div>
+      <div class="tip"><b>Steam ≤15 min</b>At 1,400 m altitude and in the heat, drink water between sessions.</div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="avoid-h">
+    <h2 id="avoid-h">Skip these</h2>
+    <ul class="avoid">
+      <li><span><b>Himali Sauna</b>An old sauna; they tried to charge us twice.</span></li>
+      <li><span><b>King Moroccan Steam Bath, Boudha</b>People smoke inside, it's dirty.</span></li>
+      <li><span><b>Hyatt · Club Oasis</b>Expensive (massage from ~$70), cramped area.</span></li>
+      <li><span><b>Hotel Himalaya</b>The spa area is closed 5 days a week.</span></li>
+      <li><span><b>Turkey Hammam Spa, Lalitpur</b>The number isn't on WhatsApp and there are hardly any reviews: not checked.</span></li>
+      <li><span><b>“Spas” with touts in Thamel</b>In 2026 there have been city inspections and police raids. Stick to the places on this list.</span></li>
+    </ul>
+  </section>
+
+  <section class="block" aria-labelledby="trek-h">
+    <h2 id="trek-h">After the Annapurna trek</h2>
+    <div class="trek">
+      <div><span>Tatopani: hot springs</span><b>Rs 150 · 6–22</b></div>
+      <div><span>Jhinu Danda: springs by the river</span><b>Rs 200</b></div>
+      <div><span>Chame: a spring on the route</span><b>inexpensive</b></div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="src-h">
+    <h2 id="src-h">Sources</h2>
+    <ul class="src">
+      <li><a href="https://paradisespanepal.com" target="_blank" rel="noopener">Paradise Spa: sauna and jacuzzi prices</a></li>
+      <li><a href="https://nepalmassage.com" target="_blank" rel="noopener">Real Therapy Spa: Rs 3,999 offer</a></li>
+      <li><a href="https://lokalee.app/tours/6-hours-spa-package-in-kathmandu-massage-sauna-steam-jacuzzi" target="_blank" rel="noopener">Real Therapy: 6 h package, men's and women's areas</a></li>
+      <li><a href="https://www.travelocity.com/things-to-do/spa-treatment-experience-in-kathmandu.a48666088.activity-details" target="_blank" rel="noopener">Travelocity: spa package in Thamel</a></li>
+      <li><a href="https://heritagespa.com.np/spa_menu.php" target="_blank" rel="noopener">Heritage Spa: menu and prices</a></li>
+      <li><a href="https://nepalmassage.com/pages/menu" target="_blank" rel="noopener">Real Therapy: menu and prices</a></li>
+      <li><a href="https://merakiwellness.life" target="_blank" rel="noopener">Meraki Wellness</a></li>
+      <li>Reviews and opening hours: Google Maps (the “Photos and map” button on each card)</li>
+    </ul>
+  </section>
+
+  <footer>Prices and rules marked “✓ Confirmed on WhatsApp” come from messaging the places on 31 October 2026. Everything else is from websites and Google Maps. Photos: the “Photos and map” button.</footer>
+</main>
+
+<div class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var chips=[].slice.call(document.querySelectorAll('.chip'));
+  var cards=[].slice.call(document.querySelectorAll('.card'));
+  var groups=[].slice.call(document.querySelectorAll('.group'));
+  var empty=document.querySelector('.empty');
+  var KEY='banya-filter';
+  function apply(f){
+    chips.forEach(function(c){c.setAttribute('aria-pressed',String(c.dataset.f===f))});
+    cards.forEach(function(c){c.hidden=!(f==='all'||c.dataset.tags.split(' ').indexOf(f)>-1)});
+    var any=false;
+    groups.forEach(function(g){var v=[].some.call(g.querySelectorAll('.card'),function(c){return !c.hidden});g.hidden=!v;any=any||v});
+    empty.hidden=any;
+    try{localStorage.setItem(KEY,f)}catch(e){}
+  }
+  chips.forEach(function(c){c.addEventListener('click',function(){apply(c.dataset.f)})});
+  [].forEach.call(document.querySelectorAll('[data-jump]'),function(a){a.addEventListener('click',function(){apply('all')})});
+  var saved='all';try{saved=localStorage.getItem(KEY)||'all'}catch(e){}
+  if(!chips.some(function(c){return c.dataset.f===saved}))saved='all';
+  apply(saved);
+
+  var toast=document.querySelector('.toast'),tt;
+  function say(t){toast.textContent=t;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('on')},1600)}
+  function selectEl(el){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r)}
+  function copy(text,el){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){say('Copied')},function(){selectEl(el);say('Selected, now tap “Copy”')});
+    }else{selectEl(el);say('Selected, now tap “Copy”')}
+  }
+  [].forEach.call(document.querySelectorAll('.copy'),function(b){b.addEventListener('click',function(){copy(b.dataset.copy,b.parentNode.querySelector('.num'))})});
+  var mb=document.querySelector('.copy-msg');
+  mb.addEventListener('click',function(){var p=document.getElementById('wa-text');copy(p.textContent,p)});
+})();
+</script>
+
+</body>
+</html>

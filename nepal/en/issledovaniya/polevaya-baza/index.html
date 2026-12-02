@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<base href="../../../issledovaniya/polevaya-baza/">
+<script>/* <base> points to the Russian folder: keep in-page anchors on this page */addEventListener("click",function(e){if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var a=e.target&&e.target.closest&&e.target.closest("a[href^='#']");if(!a||(a.getAttribute("target")||"_self")!=="_self")return;e.preventDefault();var h=a.getAttribute("href");if(h==="#"){scrollTo(0,0);return;}if(location.hash===h){var el=document.getElementById(decodeURIComponent(h.slice(1)));if(el)el.scrollIntoView();}else location.hash=h.slice(1);});</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Field base</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Lora:ital,wght@0,400;0,600;1,400&family=PT+Mono&display=swap">
+<style>
+
+:root{
+  color-scheme:dark;
+  --night:#0D1613; --moss:#15241F; --moss-2:#1C2F28; --line:#3C5149; --mist:#9DB2A6; --chalk:#EDEADF; --chalk-soft:#C9CDBF;
+  --ember:#96402C; --ember-hi:#E29A7C; --paper:#E8DEC5; --paper-2:#DCCFAF; --paper-ink:#2B241B; --paper-pencil:#6A5B47;
+  --ok:#8FCB8A; --city:#4E8C7E; --trek:#D9A441;
+  --display:"Amatic SC","Marker Felt",cursive; --body:"Lora",Georgia,serif; --mono:"PT Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+body{background:var(--night);color:var(--chalk);font-family:var(--body);font-size:17px;line-height:1.55}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--ember-hi)}
+h1,h2,h3{margin:0;text-wrap:balance}
+h1{font-family:var(--display);font-size:clamp(3.4rem,9vw,6rem);line-height:.95;letter-spacing:.01em}
+h2{font-family:var(--display);font-size:clamp(2.3rem,5vw,3.2rem);line-height:1}
+h3{font-family:var(--body);font-weight:600;font-size:1.05rem}
+.mono{font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mist)}
+p{margin:0}
+.lead{max-width:62ch;color:var(--chalk-soft)}
+button,input{font:inherit}
+:focus-visible{outline:2px solid var(--ember-hi);outline-offset:2px}
+
+.top{background:linear-gradient(180deg,var(--moss) 0%,var(--night) 100%);border-bottom:1px solid var(--line)}
+.top .wrap{padding-block:44px 30px;display:grid;gap:18px}
+.now{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.tagcard{flex:1 1 280px;min-width:0;background:var(--paper);color:var(--paper-ink);padding:12px 16px 14px;border-radius:3px;transform:rotate(-.4deg);box-shadow:0 6px 18px rgba(0,0,0,.35);text-decoration:none;display:block}
+.tagcard:nth-child(2){transform:rotate(.5deg)}
+.tagcard .mono{color:var(--paper-pencil)}
+.tagcard b{display:block;font-family:var(--display);font-size:1.9rem;line-height:1.05}
+.tagcard span{font-size:.92rem;color:var(--paper-pencil)}
+nav.jump{display:flex;flex-wrap:wrap;gap:8px 18px}
+nav.jump a{font-family:var(--mono);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--chalk-soft);text-decoration:none;border-bottom:1px dashed var(--line);padding-bottom:2px}
+nav.jump a:hover{color:var(--chalk);border-color:var(--ember-hi)}
+
+section .wrap{padding-block:48px 8px}
+.sec-head{display:grid;gap:10px;margin-bottom:22px}
+
+
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.presets button{background:var(--moss-2);color:var(--chalk);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;font-size:.92rem}
+.presets button[aria-pressed="true"]{background:var(--ember);border-color:var(--ember)}
+.presets button:hover{border-color:var(--ember-hi)}
+.build{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:26px;align-items:start}
+.blocks{display:grid;gap:10px;min-width:0}
+.blk{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:start;background:var(--moss);border:1px solid var(--line);border-radius:6px;padding:12px 14px;cursor:pointer}
+.blk:hover{border-color:var(--mist)}
+.blk.on{background:var(--moss-2);border-color:var(--trek)}
+.blk input{margin:5px 0 0;width:18px;height:18px;accent-color:var(--trek)}
+.blk .nm{font-weight:600}
+.blk .sb{display:block;font-family:var(--mono);font-size:.72rem;letter-spacing:.04em;color:var(--mist);text-transform:uppercase}
+.blk .tx{grid-column:2/4;font-size:.93rem;color:var(--chalk-soft)}
+.blk .pr{font-family:var(--mono);font-size:.86rem;color:var(--chalk);white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+.blk .pr small{display:block;color:var(--mist);font-size:.7rem}
+.sub-h{margin:16px 0 2px}
+.ex{grid-template-columns:auto minmax(0,1fr) auto;padding:9px 14px}
+.ex.on{border-color:var(--city)}
+.ex input{accent-color:var(--city)}
+
+.sum{position:sticky;top:calc(env(safe-area-inset-top,0px) + 14px);background:var(--paper);color:var(--paper-ink);border-radius:4px;padding:18px 18px 20px;box-shadow:0 10px 30px rgba(0,0,0,.45);display:grid;gap:14px;min-width:0}
+.sum .mono{color:var(--paper-pencil)}
+.total{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.total b{font-family:var(--display);font-size:4.2rem;line-height:.9;font-variant-numeric:tabular-nums}
+.total span{font-size:.95rem;color:var(--paper-pencil)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--paper-pencil);border-radius:999px;overflow:hidden}
+.seg button{background:transparent;border:0;padding:6px 4px;cursor:pointer;color:var(--paper-ink);font-size:.86rem}
+.seg button[aria-pressed="true"]{background:var(--paper-ink);color:var(--paper)}
+.daysbar{display:grid;grid-template-columns:repeat(17,1fr);gap:2px}
+.daysbar i{height:14px;border-radius:2px;background:var(--city)}
+.daysbar i.t{background:var(--trek)}
+.daysbar i.r{background:var(--paper-pencil)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.82rem;color:var(--paper-pencil)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;background:var(--city)}
+.legend i.t{background:var(--trek)} .legend i.r{background:var(--paper-pencil)}
+.rows{display:grid;gap:4px;font-size:.93rem}
+.rows div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dotted var(--paper-2);padding-bottom:3px}
+.rows div span:last-child{font-family:var(--mono);font-size:.86rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.facts div{background:var(--paper-2);border-radius:3px;padding:7px 9px;min-width:0}
+.facts b{display:block;font-family:var(--mono);font-size:.95rem;font-variant-numeric:tabular-nums}
+.facts small{font-size:.74rem;color:var(--paper-pencil);line-height:1.25;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chips span{font-size:.8rem;padding:2px 9px;border-radius:999px;border:1px dashed var(--paper-pencil);color:var(--paper-pencil)}
+.chips span.y{background:var(--paper-ink);color:var(--paper);border:1px solid var(--paper-ink)}
+.warn{font-size:.88rem;color:var(--ember);font-weight:600}
+.risks{margin:0;padding-left:18px;font-size:.88rem;display:grid;gap:5px}
+.note{font-size:.84rem;color:var(--paper-pencil)}
+
+.daylist{margin-top:26px;background:var(--moss);border:1px solid var(--line);border-radius:6px;padding:16px 18px}
+.daylist h3{margin-bottom:10px}
+.daylist ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.daylist li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;font-size:.95rem}
+.daylist li b{font-family:var(--mono);font-size:.82rem;color:var(--trek);padding-top:2px}
+.src{margin-top:16px;font-size:.88rem;color:var(--mist);max-width:75ch}
+
+
+.group{margin-top:26px}
+.group-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.card{display:grid;gap:4px;align-content:start;background:var(--moss);border:1px solid var(--line);border-radius:6px;padding:12px 14px;text-decoration:none;color:var(--chalk);min-width:0}
+.card:hover{border-color:var(--ember-hi);background:var(--moss-2)}
+.card b{font-weight:600}
+.card span{font-size:.9rem;color:var(--chalk-soft)}
+.card i{font-style:normal;font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ember-hi);margin-top:4px}
+
+
+.march{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.box{background:var(--moss);border:1px solid var(--line);border-radius:6px;padding:16px 18px;display:grid;gap:8px;align-content:start}
+.btn{display:inline-block;background:var(--ember);color:var(--chalk);text-decoration:none;padding:8px 16px;border-radius:999px;justify-self:start;font-size:.95rem}
+.btn:hover{filter:brightness(1.15)}
+.soon{font-family:var(--mono);font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mist)}
+footer .wrap{padding-block:40px 48px;font-size:.86rem;color:var(--mist);display:grid;gap:6px;max-width:1120px}
+
+@media (max-width:860px){
+  .build{grid-template-columns:minmax(0,1fr)}
+  .sum{position:static}
+  .blk{grid-template-columns:auto minmax(0,1fr)}
+  .blk .pr{grid-column:2;text-align:left}
+  .blk .pr small{display:inline;margin-left:6px}
+  .blk .tx{grid-column:2}
+  .daylist li{grid-template-columns:78px minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:no-preference){.blk,.card,.presets button{transition:border-color .15s,background .15s}}
+</style>
+<style id="nily-back-css">nily-bar.nily-bar{display:flex!important;align-items:center;gap:12px;box-sizing:border-box;width:100%;margin:0;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));font:500 12px/1.3 "Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;letter-spacing:.02em;color:inherit;background:none;position:relative;z-index:60;text-transform:none}.nily-back.nily-back{display:block!important;flex:1 1 auto;min-width:0;box-sizing:border-box;width:auto;margin:0;padding:7px 0!important;font:inherit!important;letter-spacing:inherit;color:inherit!important;opacity:.72;text-decoration:none!important;background:none!important;border:0!important;border-radius:0!important;text-transform:none!important}a.nily-back.nily-back:hover{opacity:1}.nily-lang.nily-lang{display:inline-block!important;flex:none;margin:0;padding:0;border:0;background:none;font:inherit;color:inherit;opacity:.72;white-space:nowrap;position:static}.nily-lang.nily-lang span,.nily-lang.nily-lang a{display:inline;padding:0!important;margin:0!important;color:inherit!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;font:inherit!important;letter-spacing:inherit!important;text-transform:none!important;text-decoration:none!important}.nily-lang.nily-lang a{display:inline-block;padding:7px 2px!important}.nily-lang.nily-lang a:hover{text-decoration:underline!important;text-underline-offset:3px}.nily-lang.nily-lang [aria-current]{font-weight:700!important}</style>
+</head>
+<body>
+<nily-bar class="nily-bar"><a class="nily-back" href="../../en/">← Nepal, I love you</a><span class="lang nily-lang" aria-label="Language"><a href="../../issledovaniya/polevaya-baza/" hreflang="ru" lang="ru">RU</a><span aria-hidden="true"> · </span><span aria-current="true">EN</span></span></nily-bar>
+<header class="top"><div class="wrap">
+  <p class="mono">Annapurna · open field data</p>
+  <h1>Field base</h1>
+  <p class="lead">Everything we've gathered about the mountains around Annapurna: routes, prices, maps, catalogues of finds and gear lists. Checked against 2025–2026 sources. Use it even if you're not coming with us.</p>
+  <div class="now">
+    <a class="tagcard" href="#constructor"><span class="mono">now · 18.11 – 4.12.2026</span><b>Pokhara and the mountains around it</b><span>Short treks travelling light: build your own route and see what it costs</span></a>
+    <a class="tagcard" href="#march"><span class="mono">March 2027</span><b>Annapurna Circuit</b><span>A 16-day expedition over a 5,416 m pass. You can come with us</span></a>
+  </div>
+  <nav class="jump" aria-label="Sections"><a href="#constructor">Route builder</a><a href="#shelf">Materials</a><a href="#march">Join and support</a></nav>
+</div></header>
+
+<section id="constructor"><div class="wrap">
+  <div class="sec-head">
+    <p class="mono">Route builder</p>
+    <h2>17 days around Pokhara: what to choose and what it costs</h2>
+    <p class="lead">Tick the hikes you want. The other days you live in Pokhara: the lake, caves, Tibetan settlements. Prices for two, including the bus from Kathmandu and back.</p>
+  </div>
+  <div class="presets" id="presets" role="group" aria-label="Ready-made options"></div>
+  <div class="build">
+    <div class="blocks">
+      <p class="mono">Mountain hikes</p>
+      <div id="blocks" class="blocks"></div>
+      <p class="mono sub-h">In town</p>
+      <div id="extras" class="blocks"></div>
+    </div>
+    <aside class="sum" aria-live="polite">
+      <p class="mono">The whole trip for two</p>
+      <div class="total"><b id="tot">$0</b><span id="pp"></span></div>
+      <div class="seg" role="group" aria-label="Spending mode">
+        <button type="button" data-m="0" aria-pressed="false">frugal</button><button type="button" data-m="1" aria-pressed="true">normal</button><button type="button" data-m="2" aria-pressed="false">generous</button>
+      </div>
+      <p class="note" id="modeNote"></p>
+      <div>
+        <div class="daysbar" id="daysbar"></div>
+        <div class="legend" id="legend" style="margin-top:6px"></div>
+        <p class="warn" id="warn" hidden></p>
+      </div>
+      <div class="rows" id="rows"></div>
+      <div class="facts" id="facts"></div>
+      <div><p class="mono" style="margin-bottom:6px">The result</p><div class="chips" id="chips"></div></div>
+      <div id="riskbox"><p class="mono" style="margin-bottom:6px">Check on the spot</p><ul class="risks" id="risks"></ul></div>
+    </aside>
+  </div>
+  <div class="daylist" id="daylist" hidden><h3 id="dayh"></h3><ol id="dayol"></ol></div>
+  <p class="src">Where the numbers come from: the official rate on 13.11.2026 (150.5 rupees to the dollar), lodge, bus and entry prices from travellers' reports and Nepali news from 2025–2026. “Frugal” means a 1,500-rupee room and local eateries; “normal” leaves a margin for lodge prices; “generous” means taxis and restaurants. The Annapurna Conservation Area permit: 3,000 rupees per person, single entry. Checkpoints don't ask about a guide, but formally the guide rule has been in force since 2023.</p>
+</div></section>
+
+<section id="shelf"><div class="wrap">
+  <div class="sec-head">
+    <p class="mono">Materials</p>
+    <h2>It's all open: look and take what you need</h2>
+    <p class="lead">Maps, catalogues, calculators and guides we made for our own expeditions. Links open in a new tab. If a page asks for access, its author hasn't opened it yet.</p>
+  </div>
+  <div id="shelfbox"></div>
+</div></section>
+
+<section id="march"><div class="wrap">
+  <div class="sec-head">
+    <p class="mono">March 2027</p>
+    <h2>The Annapurna Circuit: come with us or support us</h2>
+    <p class="lead">The autumn expedition was postponed: the group didn't fill up. In spring we're walking the same route, while the rhododendrons are in bloom. What we're testing now around Pokhara will go into the programme.</p>
+  </div>
+  <div class="march">
+    <div class="box"><h3>Come along</h3><p>A small group of up to eight people, 16 days, the Thorong La pass at 5,416 m, a banya in Muktinath. Programme, price and terms are on the expedition page.</p><a class="btn" href="../../en/issledovaniya/programma/">Expedition page</a><p class="soon">March dates and pre-registration will appear there too</p></div>
+    <div class="box"><h3>Support</h3><p>This data is free. If it saved you time or money, you can support the expedition.</p><p class="soon"><a href="../../en/#support">Support the project →</a></p></div>
+    <div class="box"><h3>Get ready on your own</h3><p>The backpack builder will tell you what to bring, what to rent in Nepal and what it costs.</p><a class="btn" href="../../en/issledovaniya/rjukzak/">Open the backpack</a></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <p>Prices and rules checked on 13 November 2026. On the ground they may differ: roads and springs were damaged by floods this autumn, so ask at the lodge or the conservation area office before setting off.</p>
+  <p>Collecting plants, minerals and fossils in the Annapurna Conservation Area is not allowed. We look, sketch and take photos.</p>
+</div></footer>
+
+<script>
+const C={"rate": 150.5, "nights": 16, "reserve": 0.1, "fixed": {"road": [31.89, 39.87, 47.84], "misc": [33.89, 56.48, 90.37], "fun": [9.96, 15.29, 26.58]}, "night": [9.97, 13.29, 16.61], "food": [13.29, 19.93, 29.9], "local": [1.99, 3.99, 7.97], "extras": [{"id": "massage", "name": "Massage", "sub": "an hour, for two", "on": true, "wish": "massage", "cost": [23.92, 29.9, 37.21]}, {"id": "steam", "name": "Sauna and steam room in Lakeside", "sub": "45 minutes, for two", "on": true, "wish": "steam", "cost": [10.63, 15.95, 19.93]}, {"id": "massage2", "name": "A second massage", "sub": "if you're lucky", "on": false, "wish": "massage", "cost": [23.92, 29.9, 37.21]}, {"id": "panorama", "name": "The Panorama Inn banya without staying the night", "sub": "whether they let you in is unconfirmed", "on": false, "wish": "steam", "cost": [70.0, 70.0, 70.0]}], "blocks": [{"id": "aus", "name": "Australian Camp", "sub": "a night above the valley, 2,060 m", "text": "The easiest view of Annapurna and Machapuchare: the climb via Dhampus, a night, sunrise. The lodges themselves light a fire in the evenings.", "sleep": 2060, "top": 2060, "cold": "+3…+8 °C", "permit": 0, "wishes": ["hike", "view", "fire"], "risks": [], "conflicts": [], "cost": [61.8, 88.7, 132.56], "nights": 1}, {"id": "poon", "name": "Poon Hill and the Jhinu springs", "sub": "the classic, 5 days, up to 3,210 m", "text": "Stone steps, lodges with a stove, sunrise over Dhaulagiri, then down to the hot pools by the river.", "sleep": 2870, "top": 3210, "cold": "around 0 °C", "permit": 1, "wishes": ["hike", "view", "cocoa", "spring"], "risks": ["The bridge at Ghurjung between Tadapani and Chhomrong was washed away in July: ask in Tadapani; the backup route goes via Ghandruk.", "Ask at the lodge whether the Jhinu pools are working after the July flood."], "conflicts": ["through"], "cost": [233.23, 295.35, 409.64], "nights": 4}, {"id": "mardi", "name": "Mardi and the Jhinu springs", "sub": "the ridge below Machapuchare, 6 days, sleeping up to 3,550 m", "text": "The closest mountains of all the short treks. A full-moon night on the ridge, the viewpoint at sunrise, then down via Landruk to the springs.", "sleep": 3550, "top": 4200, "cold": "−5…−10 °C", "permit": 1, "wishes": ["hike", "close", "view", "cocoa", "spring", "monal"], "risks": ["After the late-October snow there may be ice above 3,600 m: ask at the Low Camp lodges and take microspikes.", "The dining rooms are cold: firewood is banned in the conservation area. You can stop at Badal Danda (3,250 m).", "Ask at the lodge whether the Jhinu pools are working after the July flood."], "conflicts": ["warm"], "cost": [275.08, 367.12, 501.33], "nights": 5}, {"id": "through", "name": "Poon Hill → Tatopani → Muktinath", "sub": "a traverse, 7 days, one permit", "text": "Sunrise on Poon Hill, on foot down to the Tatopani springs, by bus to Kagbeni and Muktinath, back through Marpha and its apples.", "sleep": 2870, "top": 3800, "cold": "down to −5 °C in Kagbeni", "permit": 1, "wishes": ["hike", "view", "cocoa", "spring", "stones"], "risks": ["The Beni–Jomsom road has single-lane sections since the September flood: Jomsom–Pokhara takes 10–13 hours.", "No flights from Jomsom until spring. If a landslide closes the road, you wait it out.", "Sleep in Kagbeni (2,810 m) and go up to Muktinath in the daytime; otherwise the altitude gain is double the norm.", "Descent Ghorepani → Tatopani: 1,750 m down in a day; look after your knees or spend a night in Sikha."], "conflicts": ["poon", "mustbus", "mustjeep"], "cost": [306.97, 412.29, 564.46], "nights": 6}, {"id": "mustbus", "name": "Mustang by bus from Pokhara", "sub": "4 days, Kagbeni and Muktinath", "text": "A separate trip: Tatopani with its springs, Kagbeni, Muktinath temple with its 108 spouts, shaligrams in the Kali Gandaki riverbed.", "sleep": 2810, "top": 3800, "cold": "down to −5 °C in Kagbeni", "permit": 1, "wishes": ["spring", "stones"], "risks": ["The Beni–Jomsom road after the flood: allow 10–13 hours and a spare day.", "No flights from Jomsom until spring.", "The ACAP permit is single entry: after another trek you need a new one."], "conflicts": ["through", "mustjeep"], "cost": [199.99, 268.11, 351.16], "nights": 3}, {"id": "mustjeep", "name": "Mustang by jeep with the Panorama Inn banya", "sub": "6 days, as in the first plan", "text": "The same direction by jeep, with a night and a banya at Panorama Inn. The most expensive way.", "sleep": 3700, "top": 3800, "cold": "down to −12 °C", "permit": 1, "wishes": ["spring", "stones", "steam"], "risks": ["A night in Muktinath after one night in Jomsom: +980 m of sleeping altitude when the norm is 500 m.", "The Beni–Jomsom road after the flood; no flights."], "conflicts": ["through", "mustbus"], "cost": [439.1, 536.45, 654.73], "nights": 5}, {"id": "warm", "name": "Landruk loop – Jhinu – Ghandruk", "sub": "warm, 4 days, up to 2,100 m", "text": "No cold, and trainers are fine: Gurung villages, the Jhinu springs, the Ghandruk museum and weavers.", "sleep": 1940, "top": 2100, "cold": "+3…+8 °C", "permit": 1, "wishes": ["hike", "view", "spring", "wool"], "risks": ["Ask at the lodge whether the Jhinu pools are working after the July flood."], "conflicts": ["mardi"], "cost": [184.06, 232.23, 310.64], "nights": 3}, {"id": "panchase", "name": "Panchase", "sub": "a quiet ridge above the lake, 3 days, 2,500 m", "text": "It starts with a boat from the lakeshore. A panorama from Dhaulagiri to Manaslu, a forest with orchids, hardly anyone around. Apparently no permit is needed.", "sleep": 2065, "top": 2500, "cold": "+3…+7 °C", "permit": 0, "wishes": ["hike", "view", "boat"], "risks": ["A faint trail in the forest: you need an offline map.", "Lodges may be closed on weekdays: call ahead."], "conflicts": [], "cost": [37.21, 57.81, 98.01], "nights": 2}], "presets": [{"id": "v", "name": "C. Mardi + Jhinu", "blocks": ["mardi"], "extras": ["massage", "steam"], "note": "Mountains up close for the price of the classic."}, {"id": "g", "name": "D. With Muktinath", "blocks": ["aus", "through"], "extras": ["massage", "steam"], "note": "Shaligrams and the 108 spouts without a jeep tour."}, {"id": "a", "name": "A. The classic", "blocks": ["aus", "poon"], "extras": ["massage", "steam"], "note": "Poon Hill and Jhinu, as in the first plan."}, {"id": "e", "name": "E. Warm", "blocks": ["warm", "panchase"], "extras": ["massage", "steam"], "note": "Everything below 2,500 m; trainers are fine."}, {"id": "d", "name": "F. Everything at once", "blocks": ["mardi", "mustbus"], "extras": ["massage"], "note": "Mardi, the springs and Mustang by bus."}], "wishes": [["hike", "Hikes"], ["close", "Mountains up close"], ["view", "Sunrise with a panorama"], ["cocoa", "Cacao at full moon"], ["spring", "Hot springs"], ["steam", "Sauna and steam room"], ["massage", "Massage"], ["boat", "Boat"], ["stones", "Shaligrams and stones"], ["wool", "Wool and nettle"], ["monal", "Monal"], ["fire", "Campfire"], ["caves", "Caves"], ["herbs", "Herbs and tea"], ["stars", "Stars"]], "city_wishes": ["boat", "caves", "herbs", "stars", "wool"], "days": {"v": [["18.11", "Bus from Kathmandu, 9–12 hours"], ["19.11", "Rest and work. ACAP permit, renting down jackets"], ["20.11", "Warm-up: a boat across Phewa → World Peace Pagoda → Pumdikot"], ["21.11", "Caves, a Tibetan settlement, a massage in the evening"], ["22.11", "Bus to Kande → Australian Camp → Forest Camp"], ["23.11", "Low Camp, 3,000 m: sunset over Machapuchare"], ["24.11", "High Camp, 3,550 m. Moonrise at 16:44, a full-moon night on the ridge"], ["25.11", "Sunrise with cacao, the full moon over the ridge. Up to the viewpoint if it's dry. Down to Forest Camp"], ["26.11", "Landruk → Jhinu Danda, springs in the evening"], ["27.11", "The springs again in the morning, jeep to Pokhara"], ["28.11", "Rest and work"], ["29.11–3.12", "Pokhara: sauna and steam room, Sarangkot, Begnas Lake, the weavers of Tashi Palkhiel, stars"], ["4.12", "Bus to Kathmandu"]], "g": [["18.11", "Bus from Kathmandu, 9–12 hours"], ["19.11", "Rest and work. ACAP permit, renting down jackets"], ["20.11", "Phedi → Dhampus → Australian Camp, a campfire by the lodge in the evening"], ["21.11", "Sunrise, descent. A massage in the evening"], ["22.11", "Bus to Nayapul → Ulleri"], ["23.11", "Ghorepani, an evening by the stove"], ["24.11", "Poon Hill: leave at 05:00, cacao at sunrise. Down to Tatopani, springs under the full moon in the evening"], ["25.11", "Bus to Jomsom and Kagbeni; on the way, garnet schists near Dana"], ["26.11", "Muktinath in the daytime: the 108 spouts, the Jwala Mai fire. Down on foot, gravel banks with shaligrams"], ["27.11", "Marpha: apples, brandy, a Tibetan village"], ["28.11", "Bus to Pokhara, 10–13 hours"], ["29.11", "Rest and work"], ["30.11–3.12", "Pokhara: sauna and steam room, boat, caves, Begnas, stars"], ["4.12", "Bus to Kathmandu"]], "a": [["18.11", "Bus from Kathmandu"], ["19.11", "Rest and work. Permit, rentals"], ["20.11", "Dhampus → Australian Camp"], ["21.11", "Sunrise, descent. A massage in the evening"], ["22.11", "Nayapul → Ulleri"], ["23.11", "Ghorepani, an evening by the stove"], ["24.11", "Poon Hill: leave at 05:00, cacao. Then on to Tadapani"], ["25.11", "Chhomrong → Jhinu, springs in the evening. If the bridge is closed, go via Ghandruk"], ["26.11", "Springs in the morning, jeep to Pokhara"], ["27.11", "Rest and work"], ["28.11–3.12", "Pokhara: sauna and steam room, boat, caves, Begnas, Panchase if you like"], ["4.12", "Bus to Kathmandu"]], "e": [["18.11", "Bus from Kathmandu"], ["19.11", "Rest and work. Permit"], ["20–21.11", "Pokhara: boat, caves, massage"], ["22.11", "Kande → Australian Camp → Tolka"], ["23.11", "Landruk → Jhinu, springs"], ["24.11", "Springs in the morning, climb to Ghandruk: the museum, the weavers, the full moon over Annapurna South"], ["25.11", "Bus to Pokhara"], ["26–27.11", "Rest and work"], ["28–30.11", "Panchase: boat → World Peace Pagoda → Bhumdi → sunrise on the peak → Bhadaure"], ["1–3.12", "Pokhara: sauna and steam room, Begnas, stars"], ["4.12", "Bus to Kathmandu"]], "d": [["18–21.11", "Pokhara: rest, permit, warm-up walk to Pumdikot, massage"], ["22–27.11", "Mardi and Jhinu, as in option C"], ["28.11", "Rest and work"], ["29.11", "Bus to Tatopani, springs in the evening"], ["30.11", "Jomsom → Kagbeni"], ["1.12", "Muktinath in the daytime, night in Kagbeni"], ["2.12", "Bus to Pokhara, 10–13 hours"], ["3.12", "Pokhara, spare day"], ["4.12", "Bus to Kathmandu"]]}, "shelf": [{"group": "Now: Pokhara and the mountains around it", "note": "18 November – 4 December 2026", "items": [["“Bichevskoe Ring” map v6", "Nine routes, days, altitudes, 52 finds and wishes on one map; after the 13.11 audit", ""], ["“Bichevskoe Ring” map v5", "The earlier version from 12.11, before the audit: six routes, 46 finds", ""], ["Mountains around Pokhara", "Six places in photos: what you'll see, how you walk, what to wear", "../../en/issledovaniya/gory-pokhary/"], ["Finds around Pokhara", "Birds, animals, caves, stones: where to look and how to find them", "../../en/issledovaniya/nahodki/"]]}, {"group": "March 2027: Annapurna Circuit", "note": "the same expedition, moved to spring", "items": [["Annapurna Circuit", "The expedition's main page: route, programme, price, how to join", "../../en/issledovaniya/programma/"], ["Annapurna Circuit", "The same page in English", ""], ["Presentation", "The dream expedition in brief, with pictures", ""], ["Hour-by-hour schedule", "When we walk, eat and sleep; what to wear each day", "../../en/issledovaniya/rasporyadok/"], ["Sketchbook map", "A little figure walks the Circuit day by day", ""], ["What lives on the Circuit", "A field catalogue: herbs, stones, birds, animals, crafts", "../../en/issledovaniya/katalog/"], ["Pokhara showcase", "Where to stay and what to do in town before the trail", "../../en/issledovaniya/pokhara-oteli/"]]}, {"group": "Builders and money", "note": "work it out yourself", "items": [["Backpack", "What to bring, what to rent, how much it weighs and costs", "../../en/issledovaniya/rjukzak/"], ["Annapurna HQ", "Expedition calculator: participants, costs, price per place", ""], ["Economics made simple", "Where a participant's money goes, without spreadsheets", ""], ["Transparent economics", "Offers and a breakdown of costs", ""]]}, {"group": "Other routes", "note": "idea archive", "items": [["Mardi Himal", "The expedition page below Machapuchare", "../../en/issledovaniya/mardi-himal/"], ["EBC HQ", "Everest Base Camp, spring 2027: the numbers", ""]]}]};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=n=>'$'+String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+const S={sel:new Set(['mardi']),ext:new Set(C.extras.filter(e=>e.on).map(e=>e.id)),mode:1,preset:'v'};
+try{const v=JSON.parse(localStorage.getItem('base-v1')||'null');if(v&&Array.isArray(v.sel)){S.sel=new Set(v.sel.filter(id=>C.blocks.some(b=>b.id===id)));S.ext=new Set(v.ext||[]);S.mode=[0,1,2].includes(v.mode)?v.mode:1;S.preset=v.preset||null}}catch(e){}
+const save=()=>{try{localStorage.setItem('base-v1',JSON.stringify({sel:[...S.sel],ext:[...S.ext],mode:S.mode,preset:S.preset}))}catch(e){}};
+const B=Object.fromEntries(C.blocks.map(b=>[b.id,b]));
+
+function calc(m){
+  const blocks=C.blocks.filter(b=>S.sel.has(b.id));
+  const trekN=blocks.reduce((a,b)=>a+b.nights,0), n=C.nights-trekN;
+  const road=C.fixed.road[m], misc=C.fixed.misc[m];
+  const city=C.night[m]*n+C.food[m]*Math.max(0,n-1)+C.local[m]*n/2+C.fixed.fun[m];
+  const trek=blocks.reduce((a,b)=>a+b.cost[m],0);
+  const fun=C.extras.filter(e=>S.ext.has(e.id)).reduce((a,e)=>a+e.cost[m],0);
+  return {n,trekN,road,misc,city,trek,fun,total:road+misc+city+trek+fun,blocks};
+}
+function render(){
+  const r=calc(S.mode), lo=calc(0).total, hi=calc(2).total;
+  $('#tot').textContent=fmt(r.total);
+  $('#pp').textContent=fmt(r.total/2)+' per person';
+  $('#modeNote').textContent='From '+fmt(lo)+' frugal to '+fmt(hi)+' generous. A 10% contingency reserve: another '+fmt(r.total*C.reserve)+'.';
+  document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.m===S.mode)));
+  
+  const trekDays=r.blocks.reduce((a,b)=>a+b.nights+1,0);
+  let cells='';const cityDays=Math.max(0,17-2-trekDays);
+  cells+='<i class="r"></i>'+'<i></i>'.repeat(Math.min(cityDays,2));
+  cells+='<i class="t"></i>'.repeat(Math.min(trekDays,15));
+  cells+='<i></i>'.repeat(Math.max(0,cityDays-2))+'<i class="r"></i>';
+  $('#daysbar').innerHTML=cells;
+  $('#legend').innerHTML='<span><i class="t"></i>in the mountains: '+trekDays+'</span><span><i></i>in Pokhara: '+cityDays+'</span><span><i class="r"></i>road: 2</span>';
+  const w=$('#warn');
+  if(r.n<3){w.hidden=false;w.textContent='It doesn\'t fit: fewer than three nights are left for Pokhara. Remove one hike.'}
+  else if(r.n<5){w.hidden=false;w.textContent='Tight: almost no margin for landslides and rest.'}
+  else w.hidden=true;
+  $('#rows').innerHTML=[['Bus Kathmandu ↔ Pokhara',r.road],['Pokhara: '+r.n+' nights, food, boat, caves',r.city],['Mountain hikes',r.trek],['Massage and steam',r.fun],['Water, SIM card, small stuff',r.misc]]
+    .map(x=>'<div><span>'+x[0]+'</span><span>'+fmt(x[1])+'</span></div>').join('');
+  const sleep=Math.max(820,...r.blocks.map(b=>b.sleep)), top=Math.max(1590,...r.blocks.map(b=>b.top));
+  const perm=r.blocks.reduce((a,b)=>a+b.permit,0);
+  const cold=r.blocks.slice().sort((a,b)=>b.sleep-a.sleep)[0];
+  $('#facts').innerHTML='<div><b>'+sleep.toLocaleString('ru-RU')+' m</b><small>highest overnight stop'+(cold?', '+esc(cold.cold):'')+'</small></div><div><b>'+top.toLocaleString('ru-RU')+' m</b><small>highest point</small></div><div><b>'+perm+'</b><small>'+(perm===1?'permit':'permits')+' ACAP, '+fmt(perm*C.pc)+'</small></div>';
+  const got=new Set(C.city_wishes);r.blocks.forEach(b=>b.wishes.forEach(x=>got.add(x)));
+  C.extras.forEach(e=>{if(S.ext.has(e.id)&&e.wish)got.add(e.wish)});
+  $('#chips').innerHTML=C.wishes.map(x=>'<span class="'+(got.has(x[0])?'y':'')+'">'+esc(x[1])+'</span>').join('');
+  const risks=[...new Set(r.blocks.flatMap(b=>b.risks))];
+  $('#riskbox').hidden=!risks.length;
+  $('#risks').innerHTML=risks.map(x=>'<li>'+esc(x)+'</li>').join('');
+  
+  document.querySelectorAll('#blocks .blk').forEach(el=>{const on=S.sel.has(el.dataset.id);el.classList.toggle('on',on);el.querySelector('input').checked=on;
+    el.querySelector('.pr').innerHTML='+'+fmt(B[el.dataset.id].cost[S.mode])+'<small>'+(B[el.dataset.id].nights+1)+' d.</small>'});
+  document.querySelectorAll('#extras .blk').forEach(el=>{const e=C.extras.find(x=>x.id===el.dataset.id),on=S.ext.has(e.id);el.classList.toggle('on',on);el.querySelector('input').checked=on;el.querySelector('.pr').textContent='+'+fmt(e.cost[S.mode])});
+  document.querySelectorAll('#presets button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.p===S.preset)));
+  const dl=$('#daylist'),p=C.presets.find(x=>x.id===S.preset);
+  if(p&&C.days[p.id]){dl.hidden=false;$('#dayh').textContent=p.name+': by day. '+p.note;$('#dayol').innerHTML=C.days[p.id].map(d=>'<li><b>'+esc(d[0])+'</b><span>'+esc(d[1])+'</span></li>').join('')}else dl.hidden=true;
+  save();
+}
+function matchPreset(){const k=a=>[...a].sort().join();const p=C.presets.find(p=>k(p.blocks)===k(S.sel));S.preset=p?p.id:null}
+function init(){
+  C.pc=6000/C.rate;
+  $('#presets').innerHTML=C.presets.map(p=>'<button type="button" data-p="'+p.id+'" aria-pressed="false">'+esc(p.name)+'</button>').join('');
+  $('#blocks').innerHTML=C.blocks.map(b=>'<label class="blk" data-id="'+b.id+'"><input type="checkbox" id="b-'+b.id+'"><span><span class="nm">'+esc(b.name)+'</span><span class="sb">'+esc(b.sub)+'</span></span><span class="pr"></span><span class="tx">'+esc(b.text)+'</span></label>').join('');
+  $('#extras').innerHTML=C.extras.map(e=>'<label class="blk ex" data-id="'+e.id+'"><input type="checkbox" id="e-'+e.id+'"><span><span class="nm">'+esc(e.name)+'</span><span class="sb">'+esc(e.sub)+'</span></span><span class="pr"></span></label>').join('');
+  $('#blocks').addEventListener('change',ev=>{const id=ev.target.closest('.blk').dataset.id;
+    if(ev.target.checked){S.sel.add(id);B[id].conflicts.forEach(c=>S.sel.delete(c))}else S.sel.delete(id);matchPreset();render()});
+  $('#extras').addEventListener('change',ev=>{const id=ev.target.closest('.blk').dataset.id;ev.target.checked?S.ext.add(id):S.ext.delete(id);render()});
+  $('#presets').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const p=C.presets.find(x=>x.id===b.dataset.p);S.sel=new Set(p.blocks);S.ext=new Set(p.extras);S.preset=p.id;render()});
+  document.querySelector('.seg').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;S.mode=+b.dataset.m;render()});
+  $('#shelfbox').innerHTML=C.shelf.map(g=>'<div class="group"><div class="group-h"><h3>'+esc(g.group)+'</h3><span class="mono">'+esc(g.note)+'</span></div><div class="cards">'+
+    g.items.map(i=>i[2]?'<a class="card" href="'+esc(i[2])+'"><b>'+esc(i[0])+'</b><span>'+esc(i[1])+'</span><i>open</i></a>':'<div class="card"><b>'+esc(i[0])+'</b><span>'+esc(i[1])+'</span></div>').join('')+'</div></div>').join('');
+  render();
+}
+init();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<base href="../../../issledovaniya/pokupki/">
+<script>/* <base> points to the Russian folder: keep in-page anchors on this page */addEventListener("click",function(e){if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var a=e.target&&e.target.closest&&e.target.closest("a[href^='#']");if(!a||(a.getAttribute("target")||"_self")!=="_self")return;e.preventDefault();var h=a.getAttribute("href");if(h==="#"){scrollTo(0,0);return;}if(location.hash===h){var el=document.getElementById(decodeURIComponent(h.slice(1)));if(el)el.scrollIntoView();}else location.hash=h.slice(1);});</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Shopping at Bhatbhateni</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&family=Unbounded:wght@600&display=swap">
+<style>
+/* Layout: one narrow column for a phone in the store; items grouped by store section, big tap targets */
+:root{
+  --bg:#f6f4f1; --surface:#ffffff; --fg:#1f2326; --muted:#6b6f72; --line:#e3ded7;
+  --accent:#e08a12; --accent-ink:#7a4a05; --done:#9aa0a3;
+  --display:"Unbounded", "Rubik", system-ui, sans-serif;
+  --body:"Rubik", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#141617; --surface:#1d2022; --fg:#ecebe8; --muted:#a2a5a7; --line:#2e3234;
+  --accent:#f2a336; --accent-ink:#f7c77f; --done:#6b7073; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#141617; --surface:#1d2022; --fg:#ecebe8; --muted:#a2a5a7; --line:#2e3234;
+  --accent:#f2a336; --accent-ink:#f7c77f; --done:#6b7073; color-scheme:dark }
+
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.4}
+.wrap{max-width:560px;margin:0 auto;padding-block:20px 40px;
+  padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:18px}
+header{display:flex;flex-direction:column;gap:6px}
+h1{font-family:var(--display);font-weight:600;font-size:1.35rem;margin:0;text-wrap:balance;letter-spacing:-.01em}
+.meta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:.9rem}
+.count{font-variant-numeric:tabular-nums;color:var(--accent-ink);font-weight:600}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.bar>i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+.legend{font-size:.85rem;color:var(--muted)}
+.tag{display:inline-block;font-size:.72rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;
+  color:var(--accent-ink);border:1px solid var(--accent);border-radius:4px;padding:0 5px;margin-left:6px;vertical-align:2px}
+section{display:flex;flex-direction:column;gap:2px}
+h2{font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+ul{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+li+li{border-top:1px solid var(--line)}
+label{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;cursor:pointer;min-height:48px;box-sizing:border-box}
+input[type=checkbox]{appearance:none;flex:none;width:22px;height:22px;margin:1px 0 0;border:2px solid var(--muted);border-radius:6px;
+  display:grid;place-content:center;cursor:pointer;background:transparent}
+input[type=checkbox]:checked{background:var(--accent);border-color:var(--accent)}
+input[type=checkbox]:checked::after{content:"";width:6px;height:11px;border:solid var(--surface);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+input[type=checkbox]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.name{font-weight:500}
+.note{font-size:.85rem;color:var(--muted)}
+input:checked + .txt .name{color:var(--done);text-decoration:line-through}
+input:checked + .txt .note{color:var(--done)}
+.foot{display:flex;justify-content:flex-end}
+button{font:inherit;font-size:.9rem;color:var(--muted);background:none;border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){.bar>i{transition:none}}
+</style>
+<style id="nily-back-css">nily-bar.nily-bar{display:flex!important;align-items:center;gap:12px;box-sizing:border-box;width:100%;margin:0;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));font:500 12px/1.3 "Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;letter-spacing:.02em;color:inherit;background:none;position:relative;z-index:60;text-transform:none}.nily-back.nily-back{display:block!important;flex:1 1 auto;min-width:0;box-sizing:border-box;width:auto;margin:0;padding:7px 0!important;font:inherit!important;letter-spacing:inherit;color:inherit!important;opacity:.72;text-decoration:none!important;background:none!important;border:0!important;border-radius:0!important;text-transform:none!important}a.nily-back.nily-back:hover{opacity:1}.nily-lang.nily-lang{display:inline-block!important;flex:none;margin:0;padding:0;border:0;background:none;font:inherit;color:inherit;opacity:.72;white-space:nowrap;position:static}.nily-lang.nily-lang span,.nily-lang.nily-lang a{display:inline;padding:0!important;margin:0!important;color:inherit!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;font:inherit!important;letter-spacing:inherit!important;text-transform:none!important;text-decoration:none!important}.nily-lang.nily-lang a{display:inline-block;padding:7px 2px!important}.nily-lang.nily-lang a:hover{text-decoration:underline!important;text-underline-offset:3px}.nily-lang.nily-lang [aria-current]{font-weight:700!important}</style>
+</head>
+<body>
+<nily-bar class="nily-bar"><a class="nily-back" href="../../en/">← Nepal, I love you</a><span class="lang nily-lang" aria-label="Language"><a href="../../issledovaniya/pokupki/" hreflang="ru" lang="ru">RU</a><span aria-hidden="true"> · </span><span aria-current="true">EN</span></span></nily-bar>
+<div class="wrap">
+  <header>
+    <h1>Shopping at Bhatbhateni</h1>
+    <div class="meta"><span>Grouped by store section</span><span class="count" id="count">0 of 0</span></div>
+    <div class="bar" aria-hidden="true"><i id="fill"></i></div>
+    <div class="legend">Unmarked items are the essentials. <span class="tag">optional</span> — useful extras for living in a rented studio.</div>
+  </header>
+
+  <section>
+    <h2>Bathroom and hygiene</h2>
+    <ul>
+      <li><label><input type="checkbox" id="soap"><span class="txt"><span class="name">Liquid soap</span></span></label></li>
+      <li><label><input type="checkbox" id="shampoo"><span class="txt"><span class="name">Shampoo</span></span></label></li>
+      <li><label><input type="checkbox" id="conditioner"><span class="txt"><span class="name">Conditioner</span></span></label></li>
+      <li><label><input type="checkbox" id="masks"><span class="txt"><span class="name">KN95 masks<span class="tag">optional</span></span><span class="note">for dust and smog; the air gets worse towards winter</span></span></label></li>
+      <li><label><input type="checkbox" id="cream"><span class="txt"><span class="name">Hand cream and lip balm<span class="tag">optional</span></span><span class="note">the air is dry</span></span></label></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Home and clothes</h2>
+    <ul>
+      <li><label><input type="checkbox" id="slippers"><span class="txt"><span class="name">Slippers</span></span></label></li>
+      <li><label><input type="checkbox" id="hotbottle"><span class="txt"><span class="name">Hot water bottle<span class="tag">optional</span></span><span class="note">November nights are cold and there's no heating</span></span></label></li>
+      <li><label><input type="checkbox" id="earplugs"><span class="txt"><span class="name">Earplugs<span class="tag">optional</span></span><span class="note">dogs bark at night</span></span></label></li>
+      <li><label><input type="checkbox" id="power"><span class="txt"><span class="name">Power strip or extension cord<span class="tag">optional</span></span><span class="note">laptop + phone + kettle</span></span></label></li>
+      <li><label><input type="checkbox" id="laundry"><span class="txt"><span class="name">Hand-wash detergent and clothes pegs<span class="tag">optional</span></span></span></label></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Kitchen</h2>
+    <ul>
+      <li><label><input type="checkbox" id="dish"><span class="txt"><span class="name">Sponge and dish soap<span class="tag">optional</span></span></span></label></li>
+      <li><label><input type="checkbox" id="trash"><span class="txt"><span class="name">Bin bags and paper towels<span class="tag">optional</span></span></span></label></li>
+      <li><label><input type="checkbox" id="strainer"><span class="txt"><span class="name">Tea strainer or a small French press<span class="tag">optional</span></span><span class="note">for loose-leaf tea; and a mug if the room doesn't have one</span></span></label></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Food</h2>
+    <ul>
+      <li><label><input type="checkbox" id="snacks"><span class="txt"><span class="name">Snacks</span><span class="note">nuts, dried fruit, fresh fruit</span></span></label></li>
+      <li><label><input type="checkbox" id="breakfast"><span class="txt"><span class="name">For breakfasts in your room<span class="tag">optional</span></span><span class="note">oats, honey, yoghurt, bananas</span></span></label></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Stationery</h2>
+    <ul>
+      <li><label><input type="checkbox" id="sketchbook"><span class="txt"><span class="name">Sketchbook</span></span></label></li>
+      <li><label><input type="checkbox" id="pens"><span class="txt"><span class="name">A couple of pens</span><span class="note">or fineliners if you draw</span></span></label></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Not here: at an optician</h2>
+    <ul>
+      <li><label><input type="checkbox" id="lenses"><span class="txt"><span class="name">Contact lenses</span><span class="note">Bhatbhateni usually doesn't have them; look for an optician nearby</span></span></label></li>
+    </ul>
+  </section>
+
+  <div class="foot"><button type="button" id="reset">Untick everything</button></div>
+</div>
+
+<script>
+(function(){
+  var KEY = "bhatbhateni-list-v1";
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('input[type=checkbox]'));
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch(e) { state = {}; }
+  boxes.forEach(function(b){ if (state[b.id]) b.checked = true; });
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {} }
+  function update(){
+    var done = boxes.filter(function(b){ return b.checked; }).length;
+    document.getElementById('count').textContent = done + " of " + boxes.length;
+    document.getElementById('fill').style.width = (boxes.length ? done / boxes.length * 100 : 0) + "%";
+  }
+  boxes.forEach(function(b){ b.addEventListener('change', function(){ state[b.id] = b.checked; save(); update(); }); });
+  document.getElementById('reset').addEventListener('click', function(){
+    boxes.forEach(function(b){ b.checked = false; }); state = {}; save(); update();
+  });
+  update();
+})();
+</script>
+
+</body>
+</html>
