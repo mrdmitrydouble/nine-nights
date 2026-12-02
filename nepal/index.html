@@ -248,13 +248,23 @@ nav.top a.l.on,nav.top a.l[aria-current="page"]{background:none;color:var(--fg);
 .totop:hover{border-color:var(--accent);color:var(--accent)}
 .totop svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 @media (prefers-reduced-motion:reduce){.totop{transition:none;transform:none}html{scroll-behavior:auto}}   /* у неё правило smooth стоит после reduce и перебивало его */
+/* v11 (02.12, задача Алины: английская версия): «RU · EN» рядом с меню — тихий текст её моноширинным, без плашки; ведёт на ту же страницу другой версии */
+nav.top .lang{flex:none;margin-left:10px;font-family:var(--mono);font-size:13px;letter-spacing:.02em;color:var(--mist);white-space:nowrap}
+nav.top .lang [aria-current]{color:var(--fg)}
+nav.top .lang a{color:var(--soft);text-decoration:none;display:inline-block;padding:10px 2px;margin:-10px 0}
+nav.top .lang a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+@media (max-width:640px){nav.top .lang{margin-left:auto}nav.top a.cta{margin-left:14px}}
+.ru-only{font-weight:400;font-size:.82em;color:var(--mist);white-space:nowrap}   /* у ссылки на страницу без английской версии — «(in Russian)» */
 </style>
 
+<link rel="alternate" hreflang="ru" href="https://mrdmitrydouble.github.io/nine-nights/nepal/">
+<link rel="alternate" hreflang="en" href="https://mrdmitrydouble.github.io/nine-nights/nepal/en/">
 </head>
 <body>
 <nav class="top" aria-label="Разделы"><div class="wrap">
   <a class="brand" href="#top">Nepal, I love you</a>
   <div class="nav-l"><a class="l" href="#start">Начать</a><a class="l" href="marshruty/">Маршруты</a><a class="l" href="priroda/">Природа</a><a class="l" href="podgotovka/">Подготовка</a><a class="l" href="zhizn/">Жизнь</a></div>
+  <span class="lang" aria-label="Язык"><span aria-current="true">RU</span><span aria-hidden="true"> · </span><a href="en/" hreflang="en" lang="en">EN</a></span>
   <a class="cta" href="#support">Поддержать</a>
 </div></nav>
 
