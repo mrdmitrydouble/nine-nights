@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Звуковая открытка</title><meta name="description" content="Облачный холм: кадр и звук места">
-<meta name="robots" content="noindex">
+<title>Звуковая открытка</title><meta name="description" content="Облачный холм: два кадра и голос Алины">
+<meta name="robots" content="noindex,nofollow">
 <style>@font-face{font-family:"Jost";src:url(../f/jost-500.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:"Golos Text";src:url(../f/golos-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Caveat";src:url(../f/caveat-cyr-500.woff2) format("woff2");unicode-range:U+0400-045F,U+2116;font-weight:500}
@@ -18,30 +18,49 @@ h1,h2,h3,p,figure,blockquote{margin:0}
 img,video{max-width:100%;height:auto;display:block}
 a{color:var(--link);text-underline-offset:3px}
 h1,h2{font-family:var(--f-disp);font-weight:500;letter-spacing:-.005em;line-height:1.15}
-.wrap{max-width:640px;margin:0 auto;padding:20px 16px 48px}
-.back{display:inline-block;font-size:13px;color:var(--muted);margin-bottom:22px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border:0;background:var(--accent);color:var(--accent-ink);
- font:500 16px/1.2 var(--f-disp);text-decoration:none;cursor:pointer;border-radius:0}
-.btn:focus-visible,a:focus-visible{outline:2px solid var(--link);outline-offset:2px}
-.lnk{font:500 16px/1.2 var(--f-disp);color:var(--link);text-decoration:underline;text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center}
-.row{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
-.muted{color:var(--muted);font-size:13px}
+.wrap{max-width:560px;margin:0 auto;padding:18px 16px 48px}
+.back{display:inline-flex;align-items:center;min-height:44px;font-size:15px;color:var(--muted);text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border:0;background:var(--accent);color:var(--accent-ink);
+ font:500 17px/1.2 var(--f-disp);text-decoration:none;cursor:pointer;border-radius:0}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.muted{color:var(--muted);font-size:15px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-.lead{margin:10px 0 18px;color:var(--muted)} h1{font-size:28px}.card{background:var(--surface);padding:0;margin:0 0 16px}.card img{width:100%}.ctl{margin-bottom:8px}.note{margin-top:14px}</style></head>
-<body><main class="wrap"><a class="back" href="../">← Все пробники</a>
-<h1>Звуковая открытка</h1>
-<p class="lead">Облачный холм, 42 секунд: голос Алины и ветер на гребне.</p>
-<figure class="card"><img src="otkrytka.jpg" width="1080" height="1350" alt="Ноги на краю Облачного холма над морем облаков, подпись Алины от руки"></figure>
-<audio id="a" src="otkrytka.mp3" preload="metadata"></audio>
-<div class="row ctl"><button class="btn" id="p" type="button">Послушать</button><span class="muted" id="t">0:00 / 0:42</span></div>
-<div class="row"><a class="lnk" href="otkrytka_telegram.mp4" download>Видео для Telegram, mp4</a><a class="lnk" href="otkrytka.mp3" download>Звук, mp3</a></div>
-<p class="muted note">В Telegram это видео-пост: картинка и звук, 1080×1350. Звук: голосовое Алины с тропы и ветер из видео 28 ноября.</p>
-</main>
-<script>
-(function(){var a=document.getElementById('a'),b=document.getElementById('p'),t=document.getElementById('t');
-function f(s){s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
-b.addEventListener('click',function(){if(a.paused){a.play();}else{a.pause();}});
-a.addEventListener('play',function(){b.textContent='Пауза'});a.addEventListener('pause',function(){b.textContent='Послушать'});
-a.addEventListener('ended',function(){b.textContent='Ещё раз'});
-a.addEventListener('timeupdate',function(){t.textContent=f(a.currentTime)+' / '+f(a.duration||42)});})();
+h1{font-size:26px;margin:2px 0 6px}.lead{color:var(--muted);font-size:16px;margin:0 0 16px}.after{margin-top:18px;color:var(--muted);font-size:16px}
+.pl{position:relative;display:block;width:100%;margin:0 auto;background:var(--surface) center/contain no-repeat;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.pl video,.pl .sl{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;max-width:none}
+.pl .sl{opacity:0;transition:opacity .7s ease}.pl .sl.on{opacity:1}
+.pl-b{position:absolute;left:50%;top:var(--by,50%);width:76px;height:76px;margin:-38px 0 0 -38px;border:0;padding:0;border-radius:50%;background:rgba(13,22,19,.6);
+ display:flex;align-items:center;justify-content:center;cursor:pointer;transition:opacity .25s ease}
+.pl-b::before{content:"";display:block;width:0;height:0;margin-left:6px;border-left:24px solid #fff;border-top:15px solid transparent;border-bottom:15px solid transparent}
+.pl.on .pl-b{opacity:0;pointer-events:none}
+.pl-t{display:flex;align-items:center;gap:12px;margin-top:10px}
+.pl-bar{flex:1;height:3px;background:var(--line);position:relative;overflow:hidden}
+.pl-bar i{position:absolute;inset:0;background:var(--accent);transform-origin:0 50%;transform:scaleX(0)}
+.pl-tm{font:400 15px/1 var(--f-body);color:var(--muted);font-variant-numeric:tabular-nums;min-width:4.6em;text-align:right}
+.pl{box-shadow:0 0 0 1px rgba(28,42,37,.10),0 2px 10px rgba(28,42,37,.10)}</style></head>
+<body><main class="wrap"><a class="back" href="../">← Черновики</a><h1>Звуковая открытка</h1>
+<div class="plw"><div class="pl" data-dur="14.64" style="aspect-ratio:1080/1350;background-image:url(kadr.jpg);--by:24.4%"><video src="otkrytka.mp4" poster="kadr.jpg" preload="metadata" playsinline webkit-playsinline></video><button class="pl-b" type="button" aria-label="Открытка со звуком"></button></div><div class="pl-t"><div class="pl-bar"><i></i></div><span class="pl-tm">0:15</span></div></div>
+<p class="after">Какао на закате и Облачный холм. Алина говорит о кадре, пока он на экране.</p>
+</main><script>
+(function(){
+function mmss(s){s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
+var all=[];
+document.querySelectorAll('.pl').forEach(function(p){
+ var m=p.querySelector('video,audio'),box=p.parentNode,bar=box.querySelector('.pl-bar i'),tm=box.querySelector('.pl-tm'),
+  dur=parseFloat(p.getAttribute('data-dur'))||0,sl=[].slice.call(p.querySelectorAll('.sl[data-t]')),cov=p.querySelector('.sl.cov'),go=false;
+ m.loop=false;m.autoplay=false;all.push(m);
+ function slide(t){if(!sl.length)return;var k=-1;if(go){for(var i=0;i<sl.length;i++){if(parseFloat(sl[i].getAttribute('data-t'))<=t+0.05)k=i;}}
+  sl.forEach(function(s,i){s.classList.toggle('on',i===k)});if(cov)cov.classList.toggle('on',k<0);}
+ function draw(){var d=m.duration||dur,t=m.currentTime||0;bar.style.transform='scaleX('+(d?Math.min(1,t/d):0)+')';
+  tm.textContent=(go?mmss(t)+' / ':'')+mmss(d);slide(t);}
+ function loop(){draw();if(!m.paused&&!m.ended)requestAnimationFrame(loop);}
+ p.addEventListener('click',function(){
+  if(m.paused||m.ended){all.forEach(function(o){if(o!==m&&!o.paused)o.pause()});if(m.ended)m.currentTime=0;go=true;
+   var r=m.play();if(r&&r.catch)r.catch(function(){p.classList.remove('on')});}
+  else m.pause();});
+ m.addEventListener('play',function(){p.classList.add('on');requestAnimationFrame(loop)});
+ m.addEventListener('pause',function(){p.classList.remove('on');draw()});
+ m.addEventListener('ended',function(){p.classList.remove('on');draw()});
+ m.addEventListener('loadedmetadata',draw);draw();
+});})();
 </script></body></html>

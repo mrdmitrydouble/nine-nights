@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Облачный холм: журнал</title><meta name="description" content="Альбом с гребня Бадал-Данда: кадры и подписи Алины">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0D1613">
+<style>@font-face{font-family:"Jost";src:url(../f/jost-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Golos Text";src:url(../f/golos-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Caveat";src:url(../f/caveat-cyr-500.woff2) format("woff2");unicode-range:U+0400-045F,U+2116;font-weight:500}
+@font-face{font-family:"Caveat";src:url(../f/caveat-lat-500.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F;font-weight:500}
+:root{--bg:#F4F1E8;--surface:#FCFBF6;--fg:#1C2A25;--muted:#5B6A60;--line:#CFC8B6;--accent:#B87418;--accent-ink:#1C1305;--link:#3E5A36;
+ --f-body:"Golos Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--f-disp:"Jost","Avenir Next","Helvetica Neue",system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0D1613;--surface:#15241F;--fg:#EDEADF;--muted:#A2B3A8;--line:#3C5149;--accent:#E3A548;--accent-ink:#0D1613;--link:#B5CFA4;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0D1613;--surface:#15241F;--fg:#EDEADF;--muted:#A2B3A8;--line:#3C5149;--accent:#E3A548;--accent-ink:#0D1613;--link:#B5CFA4;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html,body{background:var(--bg);color:var(--fg)}
+body{margin:0;font:400 17px/1.55 var(--f-body);-webkit-text-size-adjust:100%;overflow-x:hidden}
+h1,h2,h3,p,figure,blockquote{margin:0}
+img,video{max-width:100%;height:auto;display:block}
+a{color:var(--link);text-underline-offset:3px}
+h1,h2{font-family:var(--f-disp);font-weight:500;letter-spacing:-.005em;line-height:1.15}
+.wrap{max-width:560px;margin:0 auto;padding:18px 16px 48px}
+.back{display:inline-flex;align-items:center;min-height:44px;font-size:15px;color:var(--muted);text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border:0;background:var(--accent);color:var(--accent-ink);
+ font:500 17px/1.2 var(--f-disp);text-decoration:none;cursor:pointer;border-radius:0}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.muted{color:var(--muted);font-size:15px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+html{scroll-behavior:smooth}body{background:var(--bg)}
+.col{max-width:480px;margin:0 auto;position:relative;background:var(--bg)}
+.top{position:absolute;left:16px;top:10px;z-index:3;color:#fff;font-size:15px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.full{position:relative;height:100vh;height:100svh;min-height:520px;max-height:1000px;overflow:hidden;background:#0D1613}
+.full .fi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
+.full .ov{position:absolute;left:0;right:0;bottom:0;padding:120px 20px calc(28px + env(safe-area-inset-bottom));color:#fff;
+ background:linear-gradient(to top,rgba(8,12,10,.72),rgba(8,12,10,.38) 55%,rgba(8,12,10,0))}
+.cover .cv{position:absolute;left:0;right:0;bottom:0;padding:140px 20px calc(64px + env(safe-area-inset-bottom));color:#fff;
+ background:linear-gradient(to top,rgba(8,12,10,.7),rgba(8,12,10,.3) 60%,rgba(8,12,10,0))}
+.cover h1{font:500 clamp(64px,19vw,92px)/.9 var(--f-disp);letter-spacing:-.03em;margin:0 0 18px}
+.cover .sub{font:400 17px/1.45 var(--f-body);opacity:.92}
+.down{position:absolute;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);color:#fff;text-decoration:none;font:500 24px/44px var(--f-disp);width:44px;text-align:center}
+.paper{background:var(--bg);color:var(--fg)}
+.night{background:#0D1613;color:#EDEADF}
+section{padding:0 0 8px}
+.intro{padding:64px 20px 72px}
+.num{font:500 clamp(72px,22vw,108px)/.9 var(--f-disp);letter-spacing:-.04em;margin:0 0 28px}
+.intro-t{font:400 21px/1.5 var(--f-body);max-width:28em}
+.wide{margin:0 0 40px}.wide .wi{width:100%;height:auto}
+.wide figcaption{padding:14px 20px 0}
+.cap{font:500 26px/1.2 var(--f-disp);letter-spacing:-.01em}
+.cap.xl{font-size:clamp(30px,8.4vw,38px);line-height:1.1}
+.cap.long{font:400 18px/1.5 var(--f-body)}
+.full .cap{font-size:clamp(30px,8.4vw,40px);line-height:1.08}.full .cap.long{font:400 18px/1.5 var(--f-body)}
+.wh{font:500 15px/1.3 var(--f-disp);letter-spacing:.06em;text-transform:uppercase;opacity:.8;margin:0 0 8px}
+.head{padding:72px 20px 40px}.bridge{padding:88px 20px 64px}
+.big{font:500 clamp(44px,13vw,64px)/.98 var(--f-disp);letter-spacing:-.03em}
+.pair{padding-top:48px}.pair .wide{margin-bottom:10px}.pair>.wi{width:100%;height:auto}
+.punch{font:500 clamp(52px,15vw,72px)/.95 var(--f-disp);letter-spacing:-.03em;text-align:right;padding:18px 20px 48px}
+.end{padding:96px 20px calc(88px + env(safe-area-inset-bottom))}.end .sub2{font:400 17px/1.5 var(--f-body);opacity:.85;margin:16px 0 28px}
+.more{color:#E3A548;font:500 19px/1 var(--f-disp);display:inline-flex;min-height:44px;align-items:center}
+</style></head>
+<body><div class="col"><a class="top" href="../">← Черновики</a><header class="full cover"><img class="fi" src="../kadry/00.jpg" width="1200" height="1600" alt="Вершина в закатном свете, внизу пасутся мулы" loading="eager" decoding="async" style="object-position:58% 50%">
+<div class="cv"><h1>Облачный<br>холм</h1><p class="sub">Марди Химал, Непал · ноябрь 2026<br>Дима и Алина</p></div>
+<a class="down" href="#s1" aria-label="Листать вниз">↓</a></header>
+<section class="paper intro" id="s1"><p class="num">3&nbsp;250&nbsp;м</p><p class="intro-t">Четыре ночи мы прожили на гребне Бадал-Данда. В переводе это «Облачный холм», высота 3 250 метров. Подписи к кадрам Алина писала прямо с тропы.</p></section><figure class="full"><img class="fi" src="../kadry/01.jpg" width="720" height="1280" alt="Австралийский лагерь" loading="lazy" decoding="async"><div class="ov"><p class="wh">22–24 ноября, 2 060 м</p><p class="cap">Австралийский лагерь</p></div></figure><figure class="full"><img class="fi" src="../kadry/02.jpg" width="960" height="1280" alt="Гербарий мой" loading="lazy" decoding="async" style="object-position:55% 50%"><div class="ov"><p class="cap">Гербарий мой</p></div></figure><figure class="full"><img class="fi" src="../kadry/03.jpg" width="1200" height="1600" alt="Видели данфи (гималайский монал), национальная птица Непала. Редкость такое увидеть своими глазами. Шли по тропе, сказали намасте компании непальцев, и ребята показали нам на холм, куда смотрели. А там он!!!" loading="lazy" decoding="async" style="object-position:30% 50%"><div class="ov"><p class="wh">28 ноября, по дороге к смотровой</p><p class="cap long">Видели данфи (гималайский монал), национальная птица Непала. Редкость такое увидеть своими глазами. Шли по тропе, сказали намасте компании непальцев, и ребята показали нам на холм, куда смотрели. А там он!!!</p></div></figure><section class="paper pair"><figure class="wide"><img class="wi" src="../kadry/04.jpg" width="1280" height="720" alt="Понятно, что тут Рерих увидел" loading="lazy" decoding="async"><figcaption><p class="cap">Понятно, что тут Рерих увидел</p></figcaption></figure><img class="wi" src="../kadry/05.jpg" width="1280" height="720" alt="Опять Рерих" loading="lazy" decoding="async"><p class="punch">Опять Рерих</p></section><section class="paper head"><p class="big">Моя коллекция скал и лиц их духов</p></section><figure class="full"><img class="fi" src="../kadry/06.jpg" width="720" height="1280" alt="" loading="lazy" decoding="async"></figure><figure class="full"><img class="fi" src="../kadry/07.jpg" width="720" height="1280" alt="" loading="lazy" decoding="async"></figure><section class="paper"><figure class="wide"><img class="wi" src="../kadry/08.jpg" width="1280" height="720" alt="" loading="lazy" decoding="async"></figure></section><section class="paper"><figure class="wide"><img class="wi" src="../kadry/09.jpg" width="1280" height="720" alt="Стикеры на маршруте — коллекция" loading="lazy" decoding="async"><figcaption><p class="wh">навес у смотровой</p><p class="cap xl">Стикеры на маршруте — коллекция</p></figcaption></figure><figure class="wide"><img class="wi" src="../kadry/10.jpg" width="1280" height="720" alt="" loading="lazy" decoding="async"></figure></section><section class="night bridge"><p class="big">Закат.<br>Потом ночь.</p></section><figure class="full"><img class="fi" src="../kadry/11.jpg" width="900" height="1600" alt="" loading="lazy" decoding="async" style="object-position:30% 50%"><div class="ov"><p class="wh">28 ноября, закат</p></div></figure><section class="night"><figure class="wide"><img class="wi" src="../kadry/12.jpg" width="1280" height="720" alt="Радуемся, что успели после на закат" loading="lazy" decoding="async"><figcaption><p class="cap xl">Радуемся, что успели после на закат</p></figcaption></figure></section><section class="night"><figure class="wide"><img class="wi" src="../kadry/13.jpg" width="1280" height="720" alt="Вот такой закат и окна нашего номера" loading="lazy" decoding="async"><figcaption><p class="cap xl">Вот такой закат и окна нашего номера</p></figcaption></figure></section><section class="night"><figure class="wide"><img class="wi" src="../kadry/14.jpg" width="1280" height="960" alt="Мы какао-церемонию пьём вкусненькую на закате" loading="lazy" decoding="async"><figcaption><p class="cap xl">Мы какао-церемонию пьём вкусненькую на закате</p></figcaption></figure></section><section class="night"><figure class="wide"><img class="wi" src="../kadry/15.jpg" width="1280" height="720" alt="Я прям сижу на нём и как будто бы реально на облаке" loading="lazy" decoding="async"><figcaption><p class="wh">Облачный холм</p><p class="cap xl">Я прям сижу на нём и как будто бы реально на облаке</p></figcaption></figure></section><section class="night"><figure class="wide"><img class="wi" src="../kadry/16.jpg" width="1280" height="720" alt="Звёзды сегодня ночью были ярчайшие. Я завела будильник на 2:30 ночи, но отчаянно не смогла выбраться в холодрыгу и осталась в кроватке. А утром рассвет прямо из окна в одеялке смотрели" loading="lazy" decoding="async"><figcaption><p class="wh">28 ноября, 20:30</p><p class="cap long">Звёзды сегодня ночью были ярчайшие. Я завела будильник на 2:30 ночи, но отчаянно не смогла выбраться в холодрыгу и осталась в кроватке. А утром рассвет прямо из окна в одеялке смотрели</p></figcaption></figure></section><footer class="night end"><p class="big">Дима и Алина</p><p class="sub2">Марди Химал, Непал · ноябрь 2026</p>
+<p><a class="more" href="https://mrdmitrydouble.github.io/nine-nights/tropa/">Дневник с тропы →</a></p></footer></div></body></html>

@@ -199,6 +199,8 @@ a.row:hover{border-color:var(--accent)}
 :root[data-theme="dark"]{--live:#EE6A50}
 .trail-line .dot,.btn-live .dot,.status .dot{position:relative;background:var(--live);box-shadow:0 0 0 4px color-mix(in srgb,var(--live) 18%,transparent)}
 .status .dot{box-shadow:0 0 0 6px color-mix(in srgb,var(--live) 16%,transparent)}
+/* v10 (Readymag-проход 02.12): «где мы сейчас» — строка, а не плашка: белая скруглённая рамка выглядела кнопкой и не нажималась (её 27.11: «кнопки, которые не кнопки» — убрать) */
+.status{background:none;border:0;border-radius:0;padding:4px 0 0 6px}
 .trail-line .dot::after,.btn-live .dot::after,.status .dot::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:1.5px solid var(--live);opacity:0;animation:live-ring 2.6s cubic-bezier(.2,.6,.3,1) infinite}
 @keyframes live-ring{0%{transform:scale(1);opacity:.55}70%,100%{transform:scale(2.8);opacity:0}}
 @media (prefers-reduced-motion:reduce){.trail-line .dot::after,.btn-live .dot::after,.status .dot::after{animation:none;opacity:0}}
