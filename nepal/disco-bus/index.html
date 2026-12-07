@@ -272,14 +272,38 @@ nav.top .lang a:hover{color:var(--accent);text-decoration:underline;text-underli
 .sp-list{margin:0 0 14px;padding-left:1.1em;max-width:62ch;font-size:16.5px;line-height:1.6}
 .sp-list li{margin:2px 0}
 .sp-g{font-family:var(--mono);font-size:12.5px;color:var(--mist);white-space:nowrap}
-.sp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:24px 0 8px}
-@media (min-width:760px){.sp-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.sp-grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
-.sp-f{margin:0;position:relative;overflow:hidden;background:var(--surface-2);aspect-ratio:4/5}
-.sp-f.sp-wide{grid-column:span 2;aspect-ratio:16/10}
-@media (min-width:760px){.sp-f.sp-wide{grid-column:span 1;aspect-ratio:4/5}}
-.sp-f img{display:block;width:100%;height:100%;object-fit:cover}
-.sp-f figcaption,.db-card figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 9px 7px;font:400 11.5px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.01em;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.55))}
+/* v13 (07.12, отклик Димы): «картинками» — кадр → 1–3 короткие строки → кадр; длинное под кат. Референс — главная */
+.kd-top{margin-bottom:14px}
+.kd-top .tab-h{margin-bottom:6px}
+.kd-sub{font-family:var(--mono);font-size:13.5px;line-height:1.45;color:var(--soft);margin:0;max-width:44ch}
+.kd{display:grid;gap:30px;margin:28px 0 0;max-width:760px}
+.kd-f{margin:0}
+.kd-i{position:relative;overflow:hidden;background:var(--surface-2)}
+.kd-i img{display:block;width:100%;height:auto}
+.kd-sq .kd-i{aspect-ratio:1/1}.kd-sq .kd-i img{height:100%;object-fit:cover}
+.kd-hero{margin:4px 0 0;max-width:760px}
+.kd-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.kd-2 .kd-i{aspect-ratio:3/4}.kd-2 .kd-i img{height:100%;object-fit:cover}
+.kd-f figcaption{padding:10px 0 0;max-width:46ch}
+.kd-q{display:block;font-family:var(--body);font-size:20px;line-height:1.35}
+.kd-t{display:block;font-family:var(--body);font-size:16.5px;line-height:1.5}
+.kd-q+.kd-t,.kd-t+.kd-q{margin-top:4px}
+.kd-m{display:block;font-family:var(--mono);font-size:13px;line-height:1.45;color:var(--soft);margin-top:4px}
+.kd-bq{margin:4px 0;padding:6px 0 6px 18px;border-left:3px solid var(--accent);max-width:40ch}
+.kd-bq p{font-family:var(--body);font-size:clamp(23px,5.6vw,28px);line-height:1.3;margin:0}
+.kd-bq p.kd-bq-m{font-family:var(--mono);font-size:13px;color:var(--soft);margin-top:8px}
+.kd-what{list-style:none;margin:16px 0 0;padding:0;max-width:44ch}
+.kd-what li{font-family:var(--body);font-size:18px;line-height:1.4;padding:7px 0;border-bottom:1px solid var(--line)}
+.kd-what li:first-child{border-top:1px solid var(--line)}
+.kd-more{margin:40px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);max-width:68ch}
+.kd-more+.kd-more{margin-top:0;border-top:0}
+.kd-more summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;padding:16px 0;font:600 16.5px/1.3 var(--body)}
+.kd-more summary::-webkit-details-marker{display:none}
+.kd-more summary::after{content:"+";font-family:var(--mono);font-weight:400;color:var(--accent)}
+.kd-more[open] summary::after{content:"−"}
+.kd-more summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.kd-more-in{padding:0 0 18px}
+.kd-more .hk-ai h3:first-child{margin-top:8px}
 .sp-next{margin-top:28px}
 .sp-next a{color:var(--accent);font-weight:600}
 .hk-ai{max-width:62ch}
@@ -287,10 +311,9 @@ nav.top .lang a:hover{color:var(--accent);text-decoration:underline;text-underli
 .hk-ai p{font-size:16.5px;line-height:1.6;margin:0 0 10px}
 /* Disco Bus: карточка с видео и кнопка — обычный вид сайта */
 .db{position:relative;overflow:hidden;overflow:clip;transition:background-color .5s,color .5s}
-.db-card{position:relative;margin:18px 0 0;background:#000;max-width:760px}
+.db-card{position:relative;margin:4px 0 0;background:#000;max-width:760px}
 .db-card video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
-.db-card figcaption{position:static;background:none;color:var(--soft);padding:8px 0 0;background-color:var(--bg)}
-.db-act{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:18px 0 0}
+.db-act{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:14px 0 0}
 .db-go{font:600 16px/1.2 var(--body);padding:13px 20px;border:1px solid var(--fg);background:var(--fg);color:var(--bg);cursor:pointer;border-radius:0}
 .db-go:hover{background:var(--accent);border-color:var(--accent);color:var(--accent-ink,#fff)}
 .db-go:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
@@ -313,11 +336,11 @@ nav.top .lang a:hover{color:var(--accent);text-decoration:underline;text-underli
 @keyframes db-drift{to{background-position:370px 740px,-488px 610px,0 0,0 0,0 0,0 0,0 0}}
 .db.on .db-band{height:12px;margin:14px 0 0;background:linear-gradient(90deg,#EB3452 0 20%,#FF7A1A 20% 40%,#FFC83D 40% 60%,#2FB8A8 60% 80%,#3462FF 80%)}
 .db.on .tab-h,.db.on .sp-h{color:#FFF4E8;text-shadow:0 0 2px #fff,0 0 14px rgba(235,52,82,.85),0 0 34px rgba(52,98,255,.7)}
-.db.on .sp-f,.db.on .db-card{box-shadow:0 0 0 1px rgba(255,255,255,.35),0 0 26px rgba(235,52,82,.45)}
-.db.on .sp-f:nth-child(even){box-shadow:0 0 0 1px rgba(255,255,255,.35),0 0 26px rgba(52,98,255,.5)}
-.db.on .db-card figcaption{background:none}
+.db.on .db-card,.db.on .kd-i{box-shadow:0 0 0 1px rgba(255,255,255,.35),0 0 26px rgba(235,52,82,.45)}
+.db.on .kd-f:nth-child(even) .kd-i{box-shadow:0 0 0 1px rgba(255,255,255,.35),0 0 26px rgba(52,98,255,.5)}
 .db.on .db-go{background:#FFC83D;border-color:#FFC83D;color:#120B1C;box-shadow:0 0 22px rgba(255,200,61,.6)}
 .db.on .sp-next a{color:#FFC83D}
+.db.on .kd-bq{border-left-color:#FFC83D}
 .db.shake .db-in{animation:db-shake 1.5s cubic-bezier(.36,.07,.19,.97) both}
 @keyframes db-shake{0%,100%{transform:none}8%{transform:translate(-4px,2px) rotate(-.6deg)}16%{transform:translate(4px,-2px) rotate(.5deg)}24%{transform:translate(-3px,3px) rotate(-.4deg)}32%{transform:translate(3px,-1px) rotate(.4deg)}42%{transform:translate(-2px,2px) rotate(-.3deg)}52%{transform:translate(2px,-1px) rotate(.2deg)}64%{transform:translate(-1px,1px)}78%{transform:translate(1px,0)}}
 @media (prefers-reduced-motion:reduce){.db.on .db-lights{animation:none}.db.shake .db-in{animation:none}.db{transition:none}}
@@ -334,16 +357,32 @@ nav.top .lang a:hover{color:var(--accent);text-decoration:underline;text-underli
 </div></nav>
 
 <section class="sp db" id="disco-bus" aria-labelledby="db-h"><div class="db-lights" aria-hidden="true"></div><div class="db-in"><div class="wrap">
-  <div class="sec-h"><h1 class="tab-h db-h" id="db-h">Disco Bus</h1>
-  <p class="lead tab-lead">Расписной автобус из Гандрука в Покхару, 4 декабря. Мы сели в него просто доехать, а через пять минут Дима сказал: «Это диско-автобус».</p></div>
+  <div class="sec-h kd-top"><h1 class="tab-h db-h" id="db-h">Disco Bus</h1>
+  <p class="kd-sub">Гандрук → Покхара, 4 декабря. Расписной автобус с огнями и музыкой</p></div>
   <div class="db-band" aria-hidden="true"></div>
-  <figure class="db-card"><video id="db-v" src="media/disco-bus.mp4" poster="img/db-poster.jpg" width="1100" height="619" controls playsinline preload="none" aria-label="Видео из салона, 40 секунд"></video>
-  <figcaption>Салон изнутри: расписной потолок, блёстки, горы в окне. Видео Алины, 40 секунд, со звуком</figcaption></figure>
+  <figure class="db-card"><video id="db-v" src="media/disco-bus.mp4" poster="img/db-poster.jpg" width="1100" height="619" controls playsinline preload="none" aria-label="Видео из салона, 40 секунд"></video></figure>
   <p class="db-act"><button class="db-go" id="db-go" type="button" aria-pressed="false" aria-controls="disco-bus">Сесть в диско-бас</button>
-  <span class="db-hint">Свет, тряска и видео из салона со звуком</span></p>
+  <span class="db-hint">Свет, тряска и 40 секунд салона со звуком</span></p>
 
-  <h2 class="sp-h">Как это было</h2>
-  <ol class="sp-tl">
+  <div class="kd">
+  <figure class="kd-f"><div class="kd-i"><img src="img/db-1675.jpg" width="1000" height="750" alt="Дима и Алина смеются в салоне автобуса" loading="lazy" decoding="async"></div><figcaption><span class="kd-q">«Это диско-автобус. Красное, синее»</span><span class="kd-m">Дима, 12:19 — так родилось название</span></figcaption></figure>
+  <figure class="kd-f"><div class="kd-i"><img src="img/db-1631.jpg" width="1000" height="563" alt="Дима с рюкзаком в проходе автобуса, красный потолок с надписями" loading="lazy" decoding="async"></div><figcaption><span class="kd-q">«Я тут чувствую себя королём Голливуда»</span><span class="kd-m">Дима, 12:19</span></figcaption></figure>
+  <figure class="kd-f"><div class="kd-i"><img src="img/db-1677.jpg" width="1000" height="750" alt="Салон: кресла с покрывалами, жёлтые полки, расписной потолок" loading="lazy" decoding="async"></div><figcaption><span class="kd-t">Звёздный потолок, блёстки, шест. Над дверью британский флаг: «Это вообще символ диско»</span></figcaption></figure>
+  <figure class="kd-f kd-pair"><div class="kd-2"><div class="kd-i"><img src="img/db-1676.jpg" width="600" height="800" alt="Проход автобуса: барабан и плетёные табуретки на полу" loading="lazy" decoding="async"></div><div class="kd-i"><img src="img/db-1684.jpg" width="600" height="800" alt="Пожилая женщина в платке с золотой серьгой, профиль" loading="lazy" decoding="async"></div></div><figcaption><span class="kd-t">В проходе барабан и плетёные табуретки. Рядом попутчица с золотой серьгой</span></figcaption></figure>
+  <figure class="kd-f"><div class="kd-i"><img src="img/db-1680.jpg" width="1000" height="750" alt="Плетёная табуретка на красном полу автобуса" loading="lazy" decoding="async"></div><figcaption><span class="kd-q">«Это типа аттракцион. Называется „Непальский автобус“»</span><span class="kd-m">Дима, 12:27</span></figcaption></figure>
+  <figure class="kd-f"><div class="kd-i"><img src="img/db-1683.jpg" width="1000" height="750" alt="Дима и Алина в кепках в салоне автобуса" loading="lazy" decoding="async"></div><figcaption><span class="kd-q">«В целом весело». — «На спуске уши закладывает»</span><span class="kd-m">Дима и Алина, 12:44</span></figcaption></figure>
+  <figure class="kd-f"><div class="kd-i"><img src="img/db-1623.jpg" width="1000" height="563" alt="Расписной автобус у обочины горной дороги" loading="lazy" decoding="async"></div><figcaption><span class="kd-q">«Мы проехались над концом дороги»</span><span class="kd-t">Снаружи. На обрывах страшно, на постах штампуют пермиты</span></figcaption></figure>
+  </div>
+
+  <h2 class="sp-h">До этого</h2>
+  <div class="kd">
+  <figure class="kd-f kd-pair"><div class="kd-2"><div class="kd-i"><img src="img/db-566.jpg" width="600" height="800" alt="Дима в междугороднем автобусе с оранжевыми креслами" loading="lazy" decoding="async"></div><div class="kd-i"><img src="img/db-569.jpg" width="800" height="609" alt="Серебристая фигурка божества на приборной панели" loading="lazy" decoding="async"></div></div><figcaption><span class="kd-t">На трек ехали обычным автобусом: плюшевые кресла, божество на панели. Обратно сэкономили на джипе и попали на дискотеку</span></figcaption></figure>
+  </div>
+
+  <h2 class="sp-h">Откуда эта страница</h2>
+  <blockquote class="kd-bq"><p>«И там будет кнопка: „Сесть в диско-бас“. Нажимаешь, и включается диско»</p><p class="kd-bq-m">Дима, 12:48, прямо из автобуса над обрывом</p></blockquote>
+
+  <details class="kd-more"><summary>Все цитаты из автобуса</summary><div class="kd-more-in"><ol class="sp-tl">
     <li><span class="sp-tm">12:15</span><span class="sp-q">«Хороший автобус».</span><span class="sp-who">Дима</span><span class="sp-n">Алина: «Конечно, тут тесновато»</span></li>
     <li><span class="sp-tm">12:19</span><span class="sp-q">«Я тут чувствую себя королём Голливуда. Тридцатых, наверное. Смотри, какое звёздное. Всё, и шест».</span><span class="sp-who">Дима</span></li>
     <li><span class="sp-tm">12:19</span><span class="sp-q">«И у меня диско просыпается. Чуть немножко этих блестяшек, смотри. Это диско-автобус. Красное, синее. Диско-автобус».</span><span class="sp-who">Дима</span><span class="sp-n">Так родилось название</span></li>
@@ -351,46 +390,16 @@ nav.top .lang a:hover{color:var(--accent);text-decoration:underline;text-underli
     <li><span class="sp-tm">12:23</span><span class="sp-q">«Это горный диско-автобус».</span><span class="sp-who">Дима</span><span class="sp-n">Алина: «Окошечки лучше не открывай». Дима: «Пыльно будет»</span></li>
     <li><span class="sp-tm">12:27</span><span class="sp-q">«Это типа аттракцион. Надо так это воспринимать, будет тогда лучше. Ну, типа с музычкой. Аттракцион называется „Непальский автобус“».</span><span class="sp-who">Дима</span></li>
     <li><span class="sp-tm">12:30</span><span class="sp-q">«Вон британский флаг. Это вообще символ диско. Хиппи, диско, Британия. Британский флаг слева над дверью».</span><span class="sp-who">Дима</span></li>
+    <li><span class="sp-tm">12:33</span><span class="sp-q">«Это лимфодренажная поездка».</span><span class="sp-who">Дима</span></li>
     <li><span class="sp-tm">12:44</span><span class="sp-q">«В целом весело». — «Я удивляюсь, что меня не укачивает. На спуске уши закладывает».</span><span class="sp-who">Дима и Алина</span></li>
     <li><span class="sp-tm">12:46</span><span class="sp-q">«Там дорога кончилась. Мы проехались над концом дороги».</span><span class="sp-who">Дима</span></li>
     <li><span class="sp-tm">12:47</span><span class="sp-q">«Вообще атмосфера топчик. Смотрите, водопады».</span><span class="sp-who">Дима</span></li>
-  </ol>
-
-  <div class="sp-grid">
-    <figure class="sp-f sp-wide"><img src="img/db-1675.jpg" width="1000" height="750" alt="Дима и Алина смеются в салоне автобуса" loading="lazy" decoding="async"><figcaption>Селфи в диско-басе</figcaption></figure>
-    <figure class="sp-f"><img src="img/db-1631.jpg" width="1000" height="563" alt="Дима с рюкзаком в проходе автобуса, красный потолок с надписями" loading="lazy" decoding="async"><figcaption>Дима под красным потолком</figcaption></figure>
-    <figure class="sp-f"><img src="img/db-1677.jpg" width="1000" height="750" alt="Салон: кресла с покрывалами, жёлтые полки, расписной потолок" loading="lazy" decoding="async"><figcaption>Кресла, потолок, вещи</figcaption></figure>
-    <figure class="sp-f"><img src="img/db-1676.jpg" width="750" height="1000" alt="Проход автобуса: барабан и плетёные табуретки на полу" loading="lazy" decoding="async"><figcaption>Барабан в проходе</figcaption></figure>
-    <figure class="sp-f"><img src="img/db-1680.jpg" width="1000" height="750" alt="Плетёная табуретка на красном полу автобуса" loading="lazy" decoding="async"><figcaption>Плетёная табуретка: лишнее место</figcaption></figure>
-    <figure class="sp-f"><img src="img/db-1684.jpg" width="750" height="1000" alt="Пожилая женщина в платке с золотой серьгой, профиль" loading="lazy" decoding="async"><figcaption>Попутчица с золотой серьгой</figcaption></figure>
-    <figure class="sp-f sp-wide"><img src="img/db-1683.jpg" width="1000" height="750" alt="Дима и Алина в кепках в салоне автобуса" loading="lazy" decoding="async"><figcaption>Ещё одно селфи, уже в кепках</figcaption></figure>
-    <figure class="sp-f sp-wide"><img src="img/db-1623.jpg" width="1000" height="563" alt="Расписной автобус у обочины горной дороги" loading="lazy" decoding="async"><figcaption>«Наш автобус в Покхару», снаружи</figcaption></figure>
-  </div>
-
-  <h2 class="sp-h">Что внутри</h2>
-  <ul class="sp-list">
-    <li>Огни и блёстки, красное и синее, звёздный потолок и шест.</li>
-    <li>Британский флаг над дверью и музыка всю дорогу.</li>
-    <li>Плетёные табуретки и барабан прямо в проходе.</li>
-    <li>Тряска такая, что Дима назвал поездку «лимфодренажной».</li>
-    <li>На обрывах страшно, на спусках закладывает уши, на постах проверяют пермиты и ставят штампы.</li>
-  </ul>
-
-  <h2 class="sp-h">Предыстория</h2>
-  <p class="sp-p">На трек мы ехали обычным автобусом из Катманду в Покхару: оранжевые плюшевые кресла, пробки, фигурка божества на панели водителя. Обратно могли взять джип, но решили беречь деньги. Дима, 2 декабря: «Джип мы не будем брать, мы поедем на автобусе». Так мы и попали на дискотеку.</p>
-  <div class="sp-grid sp-grid-2">
-    <figure class="sp-f"><img src="img/db-566.jpg" width="750" height="1000" alt="Дима в междугороднем автобусе с оранжевыми креслами" loading="lazy" decoding="async"><figcaption>Ноябрь: автобус на трек</figcaption></figure>
-    <figure class="sp-f"><img src="img/db-569.jpg" width="1000" height="762" alt="Серебристая фигурка божества на приборной панели" loading="lazy" decoding="async"><figcaption>Божество на панели водителя</figcaption></figure>
-  </div>
-
-  <h2 class="sp-h">Откуда этот раздел</h2>
-  <p class="sp-p">Его заказали прямо из автобуса, в 12:48, пока ехали над обрывом:</p>
-  <ol class="sp-tl">
-    <li><span class="sp-tm">12:48</span><span class="sp-q">«Туда нажимаешь, и всё, дизайн меняется на диско с такими кругами. И цветами вот этими. Аналоговая электроника, шестидесятые».</span><span class="sp-who">Дима</span></li>
+    <li><span class="sp-tm">12:48</span><span class="sp-q">«Туда нажимаешь, и всё, дизайн меняется на диско с такими кругами. И цветами вот этими. Аналоговая электроника, шестидесятые».</span><span class="sp-who">Дима</span><span class="sp-n">Так заказали эту страницу</span></li>
     <li><span class="sp-tm">12:48</span><span class="sp-q">«Будет этот раздел с дизайном именно под дискобас».</span><span class="sp-who">Алина</span></li>
     <li><span class="sp-tm">12:48</span><span class="sp-q">«И там будет кнопка: „Сесть в диско-бас“. Нажимаешь, и включается диско».</span><span class="sp-who">Дима</span></li>
     <li><span class="sp-tm">12:48</span><span class="sp-q">«И потряхивало картинку». — «Как будто бы телефон превратился в диско-автобус».</span><span class="sp-who">Дима и Алина</span></li>
   </ol>
+  <p class="sp-p sp-small">На трек мы ехали обычным автобусом из Катманду в Покхару. Обратно могли взять джип, но решили беречь деньги. Дима, 2 декабря: «Джип мы не будем брать, мы поедем на автобусе».</p></div></details>
   <p class="sp-p sp-next">Через минуту после «Это диско-автобус» в салоне прозвучало ещё одно слово. <a href="nasledie-hofki/">Наследие Хофки ›</a></p>
 </div></div></section>
 <script>

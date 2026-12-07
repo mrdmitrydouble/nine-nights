@@ -273,14 +273,38 @@ nav.top .lang a:hover{color:var(--accent);text-decoration:underline;text-underli
 .sp-list{margin:0 0 14px;padding-left:1.1em;max-width:62ch;font-size:16.5px;line-height:1.6}
 .sp-list li{margin:2px 0}
 .sp-g{font-family:var(--mono);font-size:12.5px;color:var(--mist);white-space:nowrap}
-.sp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:24px 0 8px}
-@media (min-width:760px){.sp-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.sp-grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
-.sp-f{margin:0;position:relative;overflow:hidden;background:var(--surface-2);aspect-ratio:4/5}
-.sp-f.sp-wide{grid-column:span 2;aspect-ratio:16/10}
-@media (min-width:760px){.sp-f.sp-wide{grid-column:span 1;aspect-ratio:4/5}}
-.sp-f img{display:block;width:100%;height:100%;object-fit:cover}
-.sp-f figcaption,.db-card figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 9px 7px;font:400 11.5px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.01em;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.55))}
+
+.kd-top{margin-bottom:14px}
+.kd-top .tab-h{margin-bottom:6px}
+.kd-sub{font-family:var(--mono);font-size:13.5px;line-height:1.45;color:var(--soft);margin:0;max-width:44ch}
+.kd{display:grid;gap:30px;margin:28px 0 0;max-width:760px}
+.kd-f{margin:0}
+.kd-i{position:relative;overflow:hidden;background:var(--surface-2)}
+.kd-i img{display:block;width:100%;height:auto}
+.kd-sq .kd-i{aspect-ratio:1/1}.kd-sq .kd-i img{height:100%;object-fit:cover}
+.kd-hero{margin:4px 0 0;max-width:760px}
+.kd-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.kd-2 .kd-i{aspect-ratio:3/4}.kd-2 .kd-i img{height:100%;object-fit:cover}
+.kd-f figcaption{padding:10px 0 0;max-width:46ch}
+.kd-q{display:block;font-family:var(--body);font-size:20px;line-height:1.35}
+.kd-t{display:block;font-family:var(--body);font-size:16.5px;line-height:1.5}
+.kd-q+.kd-t,.kd-t+.kd-q{margin-top:4px}
+.kd-m{display:block;font-family:var(--mono);font-size:13px;line-height:1.45;color:var(--soft);margin-top:4px}
+.kd-bq{margin:4px 0;padding:6px 0 6px 18px;border-left:3px solid var(--accent);max-width:40ch}
+.kd-bq p{font-family:var(--body);font-size:clamp(23px,5.6vw,28px);line-height:1.3;margin:0}
+.kd-bq p.kd-bq-m{font-family:var(--mono);font-size:13px;color:var(--soft);margin-top:8px}
+.kd-what{list-style:none;margin:16px 0 0;padding:0;max-width:44ch}
+.kd-what li{font-family:var(--body);font-size:18px;line-height:1.4;padding:7px 0;border-bottom:1px solid var(--line)}
+.kd-what li:first-child{border-top:1px solid var(--line)}
+.kd-more{margin:40px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);max-width:68ch}
+.kd-more+.kd-more{margin-top:0;border-top:0}
+.kd-more summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;padding:16px 0;font:600 16.5px/1.3 var(--body)}
+.kd-more summary::-webkit-details-marker{display:none}
+.kd-more summary::after{content:"+";font-family:var(--mono);font-weight:400;color:var(--accent)}
+.kd-more[open] summary::after{content:"−"}
+.kd-more summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.kd-more-in{padding:0 0 18px}
+.kd-more .hk-ai h3:first-child{margin-top:8px}
 .sp-next{margin-top:28px}
 .sp-next a{color:var(--accent);font-weight:600}
 .hk-ai{max-width:62ch}
@@ -288,10 +312,9 @@ nav.top .lang a:hover{color:var(--accent);text-decoration:underline;text-underli
 .hk-ai p{font-size:16.5px;line-height:1.6;margin:0 0 10px}
 
 .db{position:relative;overflow:hidden;overflow:clip;transition:background-color .5s,color .5s}
-.db-card{position:relative;margin:18px 0 0;background:#000;max-width:760px}
+.db-card{position:relative;margin:4px 0 0;background:#000;max-width:760px}
 .db-card video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
-.db-card figcaption{position:static;background:none;color:var(--soft);padding:8px 0 0;background-color:var(--bg)}
-.db-act{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:18px 0 0}
+.db-act{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:14px 0 0}
 .db-go{font:600 16px/1.2 var(--body);padding:13px 20px;border:1px solid var(--fg);background:var(--fg);color:var(--bg);cursor:pointer;border-radius:0}
 .db-go:hover{background:var(--accent);border-color:var(--accent);color:var(--accent-ink,#fff)}
 .db-go:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
@@ -314,11 +337,11 @@ nav.top .lang a:hover{color:var(--accent);text-decoration:underline;text-underli
 @keyframes db-drift{to{background-position:370px 740px,-488px 610px,0 0,0 0,0 0,0 0,0 0}}
 .db.on .db-band{height:12px;margin:14px 0 0;background:linear-gradient(90deg,#EB3452 0 20%,#FF7A1A 20% 40%,#FFC83D 40% 60%,#2FB8A8 60% 80%,#3462FF 80%)}
 .db.on .tab-h,.db.on .sp-h{color:#FFF4E8;text-shadow:0 0 2px #fff,0 0 14px rgba(235,52,82,.85),0 0 34px rgba(52,98,255,.7)}
-.db.on .sp-f,.db.on .db-card{box-shadow:0 0 0 1px rgba(255,255,255,.35),0 0 26px rgba(235,52,82,.45)}
-.db.on .sp-f:nth-child(even){box-shadow:0 0 0 1px rgba(255,255,255,.35),0 0 26px rgba(52,98,255,.5)}
-.db.on .db-card figcaption{background:none}
+.db.on .db-card,.db.on .kd-i{box-shadow:0 0 0 1px rgba(255,255,255,.35),0 0 26px rgba(235,52,82,.45)}
+.db.on .kd-f:nth-child(even) .kd-i{box-shadow:0 0 0 1px rgba(255,255,255,.35),0 0 26px rgba(52,98,255,.5)}
 .db.on .db-go{background:#FFC83D;border-color:#FFC83D;color:#120B1C;box-shadow:0 0 22px rgba(255,200,61,.6)}
 .db.on .sp-next a{color:#FFC83D}
+.db.on .kd-bq{border-left-color:#FFC83D}
 .db.shake .db-in{animation:db-shake 1.5s cubic-bezier(.36,.07,.19,.97) both}
 @keyframes db-shake{0%,100%{transform:none}8%{transform:translate(-4px,2px) rotate(-.6deg)}16%{transform:translate(4px,-2px) rotate(.5deg)}24%{transform:translate(-3px,3px) rotate(-.4deg)}32%{transform:translate(3px,-1px) rotate(.4deg)}42%{transform:translate(-2px,2px) rotate(-.3deg)}52%{transform:translate(2px,-1px) rotate(.2deg)}64%{transform:translate(-1px,1px)}78%{transform:translate(1px,0)}}
 @media (prefers-reduced-motion:reduce){.db.on .db-lights{animation:none}.db.shake .db-in{animation:none}.db{transition:none}}
@@ -335,16 +358,32 @@ nav.top .lang a:hover{color:var(--accent);text-decoration:underline;text-underli
 </div></nav>
 
 <section class="sp db" id="disco-bus" aria-labelledby="db-h"><div class="db-lights" aria-hidden="true"></div><div class="db-in"><div class="wrap">
-  <div class="sec-h"><h1 class="tab-h db-h" id="db-h">Disco Bus</h1>
-  <p class="lead tab-lead">A painted bus from Ghandruk to Pokhara, 4 December. We got on just to get down the mountain, and five minutes later Dima said: “This is a disco bus.”</p></div>
+  <div class="sec-h kd-top"><h1 class="tab-h db-h" id="db-h">Disco Bus</h1>
+  <p class="kd-sub">Ghandruk → Pokhara, 4 December. A painted bus with lights and music</p></div>
   <div class="db-band" aria-hidden="true"></div>
-  <figure class="db-card"><video id="db-v" src="../media/disco-bus.mp4" poster="../img/db-poster.jpg" width="1100" height="619" controls playsinline preload="none" aria-label="Video from inside the bus, 40 seconds"></video>
-  <figcaption>Inside: a painted ceiling, glitter, mountains in the window. Alina's video, 40 seconds, with sound</figcaption></figure>
+  <figure class="db-card"><video id="db-v" src="../media/disco-bus.mp4" poster="../img/db-poster.jpg" width="1100" height="619" controls playsinline preload="none" aria-label="Video from inside the bus, 40 seconds"></video></figure>
   <p class="db-act"><button class="db-go" id="db-go" type="button" aria-pressed="false" aria-controls="disco-bus">Get on the disco bus</button>
-  <span class="db-hint">Lights, shaking and the video from the bus, with sound</span></p>
+  <span class="db-hint">Lights, shaking and 40 seconds of the bus, with sound</span></p>
 
-  <h2 class="sp-h">How it went</h2>
-  <ol class="sp-tl">
+  <div class="kd">
+  <figure class="kd-f"><div class="kd-i"><img src="../img/db-1675.jpg" width="1000" height="750" alt="Dima and Alina laughing inside the bus" loading="lazy" decoding="async"></div><figcaption><span class="kd-q">“This is a disco bus. Red, blue”</span><span class="kd-m">Dima, 12:19 — that's how the name was born</span></figcaption></figure>
+  <figure class="kd-f"><div class="kd-i"><img src="../img/db-1631.jpg" width="1000" height="563" alt="Dima with a backpack in the aisle, a red ceiling with lettering" loading="lazy" decoding="async"></div><figcaption><span class="kd-q">“I feel like the king of Hollywood in here”</span><span class="kd-m">Dima, 12:19</span></figcaption></figure>
+  <figure class="kd-f"><div class="kd-i"><img src="../img/db-1677.jpg" width="1000" height="750" alt="Inside: seats with covers, yellow racks, a painted ceiling" loading="lazy" decoding="async"></div><figcaption><span class="kd-t">A starry ceiling, glitter, a pole. A British flag above the door: “That's the symbol of disco”</span></figcaption></figure>
+  <figure class="kd-f kd-pair"><div class="kd-2"><div class="kd-i"><img src="../img/db-1676.jpg" width="600" height="800" alt="The aisle: a drum and wicker stools on the floor" loading="lazy" decoding="async"></div><div class="kd-i"><img src="../img/db-1684.jpg" width="600" height="800" alt="An older woman in a headscarf with a gold earring, in profile" loading="lazy" decoding="async"></div></div><figcaption><span class="kd-t">A drum and wicker stools in the aisle. Next to us, a fellow passenger with a gold earring</span></figcaption></figure>
+  <figure class="kd-f"><div class="kd-i"><img src="../img/db-1680.jpg" width="1000" height="750" alt="A wicker stool on the red floor of the bus" loading="lazy" decoding="async"></div><figcaption><span class="kd-q">“It's like a fairground ride. It's called ‘Nepali Bus’”</span><span class="kd-m">Dima, 12:27</span></figcaption></figure>
+  <figure class="kd-f"><div class="kd-i"><img src="../img/db-1683.jpg" width="1000" height="750" alt="Dima and Alina in caps inside the bus" loading="lazy" decoding="async"></div><figcaption><span class="kd-q">“All in all, it's fun.” — “My ears pop on the way down”</span><span class="kd-m">Dima and Alina, 12:44</span></figcaption></figure>
+  <figure class="kd-f"><div class="kd-i"><img src="../img/db-1623.jpg" width="1000" height="563" alt="The painted bus at the side of a mountain road" loading="lazy" decoding="async"></div><figcaption><span class="kd-q">“We drove right over the end of the road”</span><span class="kd-t">From outside. Scary on the cliffs, permits stamped at the posts</span></figcaption></figure>
+  </div>
+
+  <h2 class="sp-h">Before that</h2>
+  <div class="kd">
+  <figure class="kd-f kd-pair"><div class="kd-2"><div class="kd-i"><img src="../img/db-566.jpg" width="600" height="800" alt="Dima on an intercity bus with orange seats" loading="lazy" decoding="async"></div><div class="kd-i"><img src="../img/db-569.jpg" width="800" height="609" alt="A silver deity figurine on the dashboard" loading="lazy" decoding="async"></div></div><figcaption><span class="kd-t">We went to the trek on an ordinary bus: plush seats, a deity on the dashboard. On the way back we skipped the jeep to save money and ended up at a disco</span></figcaption></figure>
+  </div>
+
+  <h2 class="sp-h">Where this page came from</h2>
+  <blockquote class="kd-bq"><p>“And there'll be a button: ‘Get on the disco bus’. You tap it and the disco starts”</p><p class="kd-bq-m">Dima, 12:48, right from the bus, above a cliff</p></blockquote>
+
+  <details class="kd-more"><summary>All the quotes from the bus</summary><div class="kd-more-in"><ol class="sp-tl">
     <li><span class="sp-tm">12:15</span><span class="sp-q">“Good bus.”</span><span class="sp-who">Dima</span><span class="sp-n">Alina: “It's a bit cramped, of course”</span></li>
     <li><span class="sp-tm">12:19</span><span class="sp-q">“I feel like the king of Hollywood in here. The thirties, probably. Look how starry it is. Everything, even a pole.”</span><span class="sp-who">Dima</span></li>
     <li><span class="sp-tm">12:19</span><span class="sp-q">“And my disco is waking up. A little bit of this glitter, look. This is a disco bus. Red, blue. Disco bus.”</span><span class="sp-who">Dima</span><span class="sp-n">That's where the name was born</span></li>
@@ -352,46 +391,16 @@ nav.top .lang a:hover{color:var(--accent);text-decoration:underline;text-underli
     <li><span class="sp-tm">12:23</span><span class="sp-q">“It's a mountain disco bus.”</span><span class="sp-who">Dima</span><span class="sp-n">Alina: “Better not open the windows.” Dima: “It'll get dusty”</span></li>
     <li><span class="sp-tm">12:27</span><span class="sp-q">“It's like a fairground ride. That's the way to take it, it'll feel better. With music and all. The ride is called ‘Nepali Bus’.”</span><span class="sp-who">Dima</span></li>
     <li><span class="sp-tm">12:30</span><span class="sp-q">“There's a British flag. That's the symbol of disco. Hippies, disco, Britain. The British flag on the left above the door.”</span><span class="sp-who">Dima</span></li>
+    <li><span class="sp-tm">12:33</span><span class="sp-q">“This is a lymphatic drainage ride.”</span><span class="sp-who">Dima</span></li>
     <li><span class="sp-tm">12:44</span><span class="sp-q">“All in all, it's fun.” — “I'm surprised I don't get carsick. My ears pop on the way down.”</span><span class="sp-who">Dima and Alina</span></li>
     <li><span class="sp-tm">12:46</span><span class="sp-q">“The road just ended there. We drove right over the end of the road.”</span><span class="sp-who">Dima</span></li>
     <li><span class="sp-tm">12:47</span><span class="sp-q">“The vibe is top. Look, waterfalls.”</span><span class="sp-who">Dima</span></li>
-  </ol>
-
-  <div class="sp-grid">
-    <figure class="sp-f sp-wide"><img src="../img/db-1675.jpg" width="1000" height="750" alt="Dima and Alina laughing inside the bus" loading="lazy" decoding="async"><figcaption>Selfie in the disco bus</figcaption></figure>
-    <figure class="sp-f"><img src="../img/db-1631.jpg" width="1000" height="563" alt="Dima with a backpack in the aisle, a red ceiling with lettering" loading="lazy" decoding="async"><figcaption>Dima under the red ceiling</figcaption></figure>
-    <figure class="sp-f"><img src="../img/db-1677.jpg" width="1000" height="750" alt="Inside: seats with covers, yellow racks, a painted ceiling" loading="lazy" decoding="async"><figcaption>Seats, ceiling, luggage</figcaption></figure>
-    <figure class="sp-f"><img src="../img/db-1676.jpg" width="750" height="1000" alt="The aisle: a drum and wicker stools on the floor" loading="lazy" decoding="async"><figcaption>A drum in the aisle</figcaption></figure>
-    <figure class="sp-f"><img src="../img/db-1680.jpg" width="1000" height="750" alt="A wicker stool on the red floor of the bus" loading="lazy" decoding="async"><figcaption>A wicker stool: a spare seat</figcaption></figure>
-    <figure class="sp-f"><img src="../img/db-1684.jpg" width="750" height="1000" alt="An older woman in a headscarf with a gold earring, in profile" loading="lazy" decoding="async"><figcaption>A fellow passenger with a gold earring</figcaption></figure>
-    <figure class="sp-f sp-wide"><img src="../img/db-1683.jpg" width="1000" height="750" alt="Dima and Alina in caps inside the bus" loading="lazy" decoding="async"><figcaption>One more selfie, caps on</figcaption></figure>
-    <figure class="sp-f sp-wide"><img src="../img/db-1623.jpg" width="1000" height="563" alt="The painted bus at the side of a mountain road" loading="lazy" decoding="async"><figcaption>“Our bus to Pokhara”, from outside</figcaption></figure>
-  </div>
-
-  <h2 class="sp-h">What's inside</h2>
-  <ul class="sp-list">
-    <li>Lights and glitter, red and blue, a starry ceiling and a pole.</li>
-    <li>A British flag above the door and music all the way.</li>
-    <li>Wicker stools and a drum right in the aisle.</li>
-    <li>So bumpy that Dima called the ride “lymphatic drainage”.</li>
-    <li>Scary on the cliffs, ears popping on the descents, permits checked and stamped at the posts.</li>
-  </ul>
-
-  <h2 class="sp-h">Before that</h2>
-  <p class="sp-p">We got to the trek on an ordinary bus from Kathmandu to Pokhara: orange plush seats, traffic jams, a little deity on the driver's dashboard. On the way back we could have taken a jeep, but we decided to save money. Dima, 2 December: “We won't take a jeep, we'll take the bus.” That's how we ended up at the disco.</p>
-  <div class="sp-grid sp-grid-2">
-    <figure class="sp-f"><img src="../img/db-566.jpg" width="750" height="1000" alt="Dima on an intercity bus with orange seats" loading="lazy" decoding="async"><figcaption>November: the bus to the trek</figcaption></figure>
-    <figure class="sp-f"><img src="../img/db-569.jpg" width="1000" height="762" alt="A silver deity figurine on the dashboard" loading="lazy" decoding="async"><figcaption>A deity on the driver's dashboard</figcaption></figure>
-  </div>
-
-  <h2 class="sp-h">Where this page came from</h2>
-  <p class="sp-p">It was ordered right from the bus, at 12:48, while we were driving above a cliff:</p>
-  <ol class="sp-tl">
-    <li><span class="sp-tm">12:48</span><span class="sp-q">“You tap it and that's it, the design turns disco, with circles like these. And these colours. Analogue electronics, the sixties.”</span><span class="sp-who">Dima</span></li>
+    <li><span class="sp-tm">12:48</span><span class="sp-q">“You tap it and that's it, the design turns disco, with circles like these. And these colours. Analogue electronics, the sixties.”</span><span class="sp-who">Dima</span><span class="sp-n">That's how this page was ordered</span></li>
     <li><span class="sp-tm">12:48</span><span class="sp-q">“This section will have a design made just for the disco bus.”</span><span class="sp-who">Alina</span></li>
     <li><span class="sp-tm">12:48</span><span class="sp-q">“And there'll be a button: ‘Get on the disco bus’. You tap it and the disco starts.”</span><span class="sp-who">Dima</span></li>
     <li><span class="sp-tm">12:48</span><span class="sp-q">“And the picture shakes.” — “As if your phone turned into a disco bus.”</span><span class="sp-who">Dima and Alina</span></li>
   </ol>
+  <p class="sp-p sp-small">We got to the trek on an ordinary bus from Kathmandu to Pokhara. On the way back we could have taken a jeep, but we decided to save money. Dima, 2 December: “We won't take a jeep, we'll take the bus.”</p></div></details>
   <p class="sp-p sp-next">A minute after “This is a disco bus” another word was spoken in the bus. <a href="nasledie-hofki/">Hofka's Legacy ›</a></p>
 </div></div></section>
 <script>
