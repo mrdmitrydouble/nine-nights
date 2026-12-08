@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Жильё в Непале · Шорт-лист на 8 декабря</title>
+<style>
+
+:root {
+  color-scheme: light;
+  --ink: #202d2a;
+  --soft: #496157;
+  --paper: #f5f7f1;
+  --panel: #e6efe5;
+  --line: #cddacf;
+  --accent: #20544b;
+  --focus: #805122;
+  scroll-padding-top: 4.75rem;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.55 "Atkinson Hyperlegible Next", system-ui, sans-serif;
+}
+main { max-width: 54rem; margin: auto; padding: 1.5rem clamp(.75rem, 4vw, 2rem) 3.75rem; }
+header, .route { padding: clamp(1rem, 4vw, 1.5rem); border-radius: 1rem; background: var(--panel); }
+h1, h2, h3 { line-height: 1.16; overflow-wrap: anywhere; }
+h1 { margin: .25rem 0 .65rem; font-size: clamp(1.9rem, 6vw, 3rem); }
+h2 { margin: 2rem 0 .55rem; font-size: clamp(1.4rem, 4vw, 1.75rem); }
+h3 { margin: 0; font-size: clamp(1.15rem, 3vw, 1.35rem); }
+p { margin: .5rem 0; }
+a { color: var(--accent); text-underline-offset: .18em; overflow-wrap: anywhere; }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+.place, .intro, small { color: var(--soft); }
+
+.section-nav {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  gap: .25rem;
+  margin: .75rem 0 .5rem;
+  padding: .3rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 3px 12px #20544b13;
+}
+.section-nav a {
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+  padding: .25rem .5rem;
+  border-radius: 8px;
+  color: var(--ink);
+  font-weight: 650;
+  text-decoration: none;
+  text-align: center;
+}
+.section-nav a:hover, .section-nav a[aria-current="location"] { background: var(--panel); }
+.section-nav .to-top { display: flex; align-items: center; justify-content: center; gap: .25rem; color: var(--accent); background: var(--paper); min-width: 44px; }
+
+article {
+  margin: .8rem 0;
+  padding: clamp(.85rem, 3vw, 1.25rem);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+article:target, .route:target { outline: 2px solid var(--accent); outline-offset: 3px; }
+.price { color: var(--accent); font-weight: 750; font-variant-numeric: tabular-nums; }
+.price span { display: block; }
+.price span + span { color: var(--soft); font-weight: 600; }
+.rating { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .65rem; color: var(--soft); font-size: .875rem; }
+.rating b { padding: .15rem .55rem; border-radius: 6px; background: var(--panel); color: var(--accent); font-size: 1.05rem; }
+.rating span { white-space: nowrap; }
+dl { margin: .85rem 0; padding: .45rem .7rem; border-radius: 8px; background: var(--paper); }
+dl div { display: grid; grid-template-columns: minmax(4.4rem, 5.25rem) minmax(0, 1fr); gap: .65rem; padding: .35rem 0; }
+dl div + div { border-top: 1px solid var(--line); }
+dt { font-weight: 700; }
+dd { margin: 0; overflow-wrap: anywhere; }
+
+summary { cursor: pointer; color: var(--accent); font-weight: 650; min-height: 44px; padding: .57rem 0; }
+details > p { margin-block: .3rem .65rem; }
+.jump { margin: .35rem 0 .85rem; }
+.jump ul { margin: .1rem 0 .5rem; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .25rem .6rem; }
+.jump a { display: flex; justify-content: space-between; gap: .5rem; align-items: center; min-height: 44px; padding: .35rem .6rem; border-radius: 6px; background: #fff; }
+.jump span { flex-shrink: 0; font-size: .85rem; color: var(--soft); }
+.links { display: flex; flex-wrap: wrap; gap: .35rem .6rem; margin-top: .7rem; }
+.links a { display: inline-flex; align-items: center; min-height: 44px; padding: .3rem .6rem; border: 1px solid var(--line); border-radius: 7px; font-size: .9rem; }
+.route { margin-top: 1rem; }
+.route h2 { margin-top: 0; }
+.route + details { margin-top: .7rem; }
+footer { margin-top: 1.5rem; }
+
+@media (max-width: 36rem) {
+  main { padding-top: .75rem; }
+  .section-nav a { font-size: .875rem; padding-inline: .2rem; }
+  .section-nav .to-top span { display: none; }
+  .jump ul { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 24rem) {
+  dl div { grid-template-columns: minmax(0, 1fr); gap: .1rem; }
+}
+@media print {
+  .section-nav, .jump { display: none; }
+  article { break-inside: avoid; }
+}
+</style></head><body><main>
+<header id="top"><small>Покхара и окрестности</small><h1>Где жить в Непале</h1><p>10 мест с фото, картами и двумя маршрутами для просмотров.</p></header>
+<nav class="section-nav" aria-label="Разделы шорт-листа">
+  <a href="#ranking">Рейтинг</a>
+  <a href="#routes">Поездки</a>
+  <a href="#checklist">Чек-лист</a>
+  <a class="to-top" href="#top" aria-label="Наверх">↑ <span>Наверх</span></a>
+</nav>
+<section id="ranking"><h2>Места для просмотра</h2><p class="intro">Оценка отражает впечатление от видов, интерьера и общих зон по фотографиям.</p><details class="jump"><summary>Перейти к месту</summary><ul>
+<li><a href="#m17">Indralok Hotel &amp; Sky Garden<span>5/5</span></a></li>
+<li><a href="#m15">Shivalaya Yoga Ashram<span>4,5/5</span></a></li>
+<li><a href="#m4">Bajthala Traditional Homes<span>4,5/5</span></a></li>
+<li><a href="#m19">Himalaya Serene View<span>4/5</span></a></li>
+<li><a href="#m10">Greenhills Guesthouse &amp; Yoga<span>4/5</span></a></li>
+<li><a href="#m18">Peace Dragon Lodge<span>4/5</span></a></li>
+<li><a href="#m13">Pyramid Yoga Pokhara<span>3,5/5</span></a></li>
+<li><a href="#m9">BiCa Eco Village<span>3,5/5</span></a></li>
+<li><a href="#m5">Rupa View Guest House<span>3/5</span></a></li>
+<li><a href="#m3">Dinesh House<span>3/5</span></a></li>
+</ul></details>
+<article id="m17"><h3>Indralok Hotel &amp; Sky Garden</h3><p class="place">Бегнас, Мажхикуна</p><p class="rating"><b>5/5</b><span>Атмосфера по фото</span></p><p>Отель в Мажхикуне с видами, балконами и общими террасами.</p><p class="links"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Indralok%20Hotel%20Sky%20Garden%20Majhikuna%20Begnas&amp;travelmode=driving">Маршрут на карте</a> <a href="https://www.booking.com/hotel/np/indralok-and-sky-garden-pokhara.html">Фото и карточка</a> <a href="https://www.airbnb.com/rooms/1256549484152444777">Ещё фото и детали</a> </p></article>
+<article id="m15"><h3>Shivalaya Yoga Ashram</h3><p class="place">Бегнас, Пипле</p><p class="rating"><b>4,5/5</b><span>Атмосфера по фото</span></p><p>Йога-ашрам у Бегнаса. На сайте описаны занятия и программы для гостей.</p><p class="links"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Shivalaya%20Yoga%20Ashram%2C%20Begnas%20Canal%20Rd&amp;travelmode=driving">Маршрут на карте</a> <a href="https://shivalayayogaashram.com/">Фото и карточка</a> <a href="https://www.bookyogaretreats.com/shivalaya-yoga-ashram/6-days-chakra-activation-yoga-retreat-in-pokhara-nepal">Ещё фото и детали</a> </p></article>
+<article id="m4"><h3>Bajthala Traditional Homes</h3><p class="place">Танахун, над долиной Сети</p><p class="rating"><b>4,5/5</b><span>Атмосфера по фото</span></p><p>Дома над долиной Сети. На сайте есть фотографии и описание подъезда.</p><p class="links"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Bajthala%20Traditional%20Homes&amp;travelmode=driving">Маршрут на карте</a> <a href="https://www.airbnb.com/rooms/7987865591">Фото и карточка</a> <a href="https://bajthalanepal.com/where-we-are/">Ещё фото и детали</a> </p></article>
+<article id="m19"><h3>Himalaya Serene View</h3><p class="place">между Бегнасом и Рупой</p><p class="rating"><b>4/5</b><span>Атмосфера по фото</span></p><p>Гостевой дом между озёрами, с садом, видами и рестораном.</p><p class="links"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Himalaya%20Serene%20View%20Begnas%20Pokhara&amp;travelmode=driving">Маршрут на карте</a> <a href="https://www.airbnb.com/rooms/39745060">Фото и карточка</a> </p></article>
+<article id="m10"><h3>Greenhills Guesthouse &amp; Yoga</h3><p class="place">Седи</p><p class="rating"><b>4/5</b><span>Атмосфера по фото</span></p><p>Йога-центр в Седи. Программы и расписание практик опубликованы на сайте.</p><p class="links"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Green%20Hills%20Yoga%20Retreat%20Sedi%20Heights%20Pokhara&amp;travelmode=driving">Маршрут на карте</a> <a href="https://www.airbnb.com/rooms/24074682">Фото и карточка</a> <a href="https://greenhillsyogaretreatpokhara.com/sedi-height/">Ещё фото и детали</a> </p></article>
+<article id="m18"><h3>Peace Dragon Lodge</h3><p class="place">Анаду, у Ступы мира</p><p class="rating"><b>4/5</b><span>Атмосфера по фото</span></p><p>Лодж у Ступы мира. От парковки Ступы до лоджа около 7 минут пешком по данным его сайта.</p><p class="links"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=World%20Peace%20Pagoda%20Parking%2C%20Pokhara&amp;travelmode=driving">Маршрут на карте</a> <a href="https://www.peacedragonlodge.com/">Фото и карточка</a> <a href="https://www.airbnb.com/rooms/18012378">Ещё фото и детали</a> </p></article>
+<article id="m13"><h3>Pyramid Yoga Pokhara</h3><p class="place">Кхахаре, Street 20</p><p class="rating"><b>3,5/5</b><span>Атмосфера по фото</span></p><p>Йога-центр при монастыре Pema Dechenling. На сайте есть расписание групповых занятий и практик с поющими чашами.</p><p class="links"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Pyramid%20Yoga%20Pokhara%20Pema%20Dechenling&amp;travelmode=driving">Маршрут на карте</a> <a href="https://www.pyramidyogapokharanepal.com/">Фото и карточка</a> </p></article>
+<article id="m9"><h3>BiCa Eco Village</h3><p class="place">над Седи</p><p class="rating"><b>3,5/5</b><span>Атмосфера по фото</span></p><p>Экопоселение в Седи. В карточке — фотографии домиков и территории.</p><p class="links"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=BiCa%20Eco%20Village%20Pokhara&amp;travelmode=driving">Маршрут на карте</a> <a href="https://www.airbnb.com/rooms/1350004585306194573">Фото и карточка</a> </p></article>
+<article id="m5"><h3>Rupa View Guest House</h3><p class="place">Пачабхайя, над Рупой</p><p class="rating"><b>3/5</b><span>Атмосфера по фото</span></p><p>Гостевой дом над озером Рупа. Фото комнат, террасы и ресторана есть в карточке.</p><p class="links"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Rupa%20View%20Guest%20House%20Pachabhaiya%20Pokhara&amp;travelmode=driving">Маршрут на карте</a> <a href="https://www.booking.com/hotel/np/rupa-view-guest-house.html">Фото и карточка</a> </p></article>
+<article id="m3"><h3>Dinesh House</h3><p class="place">Бегнас, Пачабхайя</p><p class="rating"><b>3/5</b><span>Атмосфера по фото</span></p><p>Гостевой дом на хребте между озёрами. Фото комнат и видов в карточке.</p><p class="links"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Dinesh%20House%20Begnas%20Pachabhaiya&amp;travelmode=driving">Маршрут на карте</a> <a href="https://www.airbnb.com/rooms/4520703">Фото и карточка</a> <a href="https://ph.trip.com/hotels/lekhnath-hotel-detail-9510644/dinesh-house">Ещё фото и детали</a> </p></article></section>
+<div class="route" id="routes">
+<h2>Два маршрута из Покхары</h2>
+<p><strong>Бегнас и Рупа.</strong> <a href="#m19">Himalaya Serene</a> → <a href="#m17">Indralok</a> → <a href="#m15">Shivalaya</a>. На несколько остановок удобно взять одно такси с ожиданием и возвратом. Если есть время, можно добавить Rupa View или Dinesh. <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Shivalaya%20Yoga%20Ashram%20Begnas%20Canal%20Road&amp;travelmode=driving&amp;waypoints=Himalaya%20Serene%20View%20Begnas%20Pokhara%7CIndralok%20Hotel%20Sky%20Garden%20Majhikuna">Маршрут с остановками</a>.</p>
+<p><strong>Кхахаре и Седи.</strong> Пешком до <a href="#m13">Pyramid</a>, затем короткое такси до <a href="#m10">Greenhills</a>. При желании можно добавить <a href="#m9">BiCa</a>. <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Pyramid%20Yoga%20Pokhara%20Pema%20Dechenling%20Monastery&amp;travelmode=walking">Пешком до Pyramid</a> · <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Pyramid%20Yoga%20Pokhara%20Pema%20Dechenling%20Monastery&amp;destination=Green%20Hills%20Yoga%20Retreat%20Sedi%20Heights%20Pokhara&amp;travelmode=driving">Pyramid → Greenhills</a>.</p>
+<p>Для первого участка Google Карты подставят твою геопозицию или предложат выбрать точку старта.</p>
+</div>
+<div class="route" id="checklist"><h2>Чек-лист на месте</h2><p>1. Открыть точную комнату. Сесть за стол на 5 минут, проверить стул, свет, вид, тишину и общие зоны. При переезде увидеть обе комнаты.</p><p>2. Из-за стола замерить Wi‑Fi и свою SIM отдельно, записать download, upload и пинг. Сделать видеозвонок. Спросить про резерв при отключении света.</p><p>3. Проверить свой душ, горячую воду, обогреватель и доплату за него. Электропростынь можно рассматривать отдельно после проверки тепла. Цена и наличие в Покхаре пока неизвестны.</p><p>4. Сфотографировать меню или записать цены. Попросить фиксированную сумму за 30 ночей с тремя приёмами еды, светом, теплом и налогами. Узнать цену 1–2 пробных ночей и можно ли решить про месяц уже после них.</p><p>5. Сверить фактическую регулярную йогу, сколько минут пешком, цену за месяц, медитацию, пранаяму, чаши и традицию. Если понравится команда, отдельно обсудить возможность чайной церемонии.</p></div>
+</main>
+<script>
+  const menuLinks = [...document.querySelectorAll('.section-nav a:not(.to-top)')];
+  const sections = menuLinks.map(link => document.querySelector(link.hash));
+  function highlightSection() {
+    let active = 0;
+    for (const [index, section] of sections.entries()) {
+      if (section.getBoundingClientRect().top <= 100) active = index;
+    }
+    for (const [index, link] of menuLinks.entries()) {
+      if (index === active) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+  }
+  window.addEventListener('scroll', highlightSection, {passive: true});
+  window.addEventListener('resize', highlightSection);
+  window.addEventListener('hashchange', highlightSection);
+  highlightSection();
+</script>
+</body></html>
